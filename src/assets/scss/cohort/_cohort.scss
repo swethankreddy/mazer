@@ -135,15 +135,17 @@ a { text-underline-offset: 3px; }
 
 // ---------- Right column: at risk + weekly ----------
 .cc-risk { list-style: none; margin: 0; padding: 0 var(--cc-in); }
-.cc-risk li { display: grid; grid-template-columns: minmax(0, 1fr) 136px; gap: 0 16px; align-items: center; min-height: 60px; border-bottom: 1px solid var(--cc-rule); }
+.cc-risk li { display: grid; grid-template-columns: minmax(0, 1fr) 100px 32px; gap: 0 12px; align-items: center; min-height: 60px; border-bottom: 1px solid var(--cc-rule); }
 .cc-risk a { color: inherit; text-decoration: none; }
 .cc-risk .who { font-weight: 600; display: block; }
-.cc-risk small { color: var(--cc-ink-3); font-size: .75rem; }
+.cc-risk small { color: var(--cc-ink-3); font-size: .75rem; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-risk a { min-width: 0; }
 .cc-scale { position: relative; height: 16px; border-left: 1px solid var(--cc-rule-strong); background: repeating-linear-gradient(to right, transparent 0 calc(100% / 7 - 1px), var(--cc-rule) calc(100% / 7 - 1px) calc(100% / 7)); }
 .cc-scale i { position: absolute; inset: 3px auto 3px 0; border-radius: 0 2px 2px 0; }
-.cc-scale em { position: absolute; top: 50%; transform: translate(6px, -50%); font-style: normal; font-size: .75rem; font-weight: 650; white-space: nowrap; }
+.cc-days { text-align: right; font-size: .75rem; font-weight: 650; white-space: nowrap; }
+.cc-days.is-warn { color: var(--cc-rev); } .cc-days.is-due { color: var(--cc-due); }
 .cc-risk li.key { min-height: 28px; border-bottom: 0; }
-.cc-risk li.key span { display: flex; justify-content: space-between; color: var(--cc-ink-3); font-size: .6875rem; }
+.cc-risk li.key > span:nth-child(2) { display: flex; justify-content: space-between; color: var(--cc-ink-3); font-size: .6875rem; }
 .cc-week { border-top: 1px solid var(--cc-rule-strong); }
 .cc-week .cc-sec-head { border-bottom: 0; padding-bottom: 4px; min-height: 48px; }
 .cc-plot { padding: 0 8px 8px; min-height: 176px; }
@@ -202,7 +204,7 @@ a { text-underline-offset: 3px; }
 // ---------- Settings ----------
 .cc-form-row { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 8px 32px; padding: 20px var(--cc-in); border-bottom: 1px solid var(--cc-rule); }
 .cc-form-row:last-child { border-bottom: 0; }
-.cc-form-row h3 { font-size: .9375rem; font-weight: 700; margin: 0 0 4px; color: var(--cc-ink); }
+.cc-form-row h2 { font-size: .9375rem; font-weight: 700; margin: 0 0 4px; color: var(--cc-ink); }
 .cc-form-row p { margin: 0; font-size: .8125rem; color: var(--cc-ink-3); max-width: 42ch; }
 .cc-form-row .form-control, .cc-form-row .form-select { max-width: 420px; background-color: var(--cc-paper); border-color: var(--cc-rule); color: var(--cc-ink); }
 .cc-options { display: grid; gap: 8px; max-width: 520px; }
@@ -266,7 +268,7 @@ a { text-underline-offset: 3px; }
   .cc-chart td.cc-m-c { grid-column: 1; grid-row: 2; font-size: .8125rem; }
   .cc-chart td.cc-m-d { grid-column: 2; grid-row: 2; text-align: right; }
   .cc-chart tr.cc-state-row { display: block; }
-  .cc-risk li { grid-template-columns: minmax(0, 1fr) 112px; }
+  .cc-risk li { grid-template-columns: minmax(0, 1fr) 96px 36px; }
   .offcanvas.cc-drawer { --bs-offcanvas-width: 100%; --cc-in: 16px; }
   .cc-seg label { min-width: 56px; min-height: 44px; }
   .cc-foot { flex-direction: column; gap: 4px; }

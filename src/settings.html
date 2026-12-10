@@ -14,7 +14,7 @@
         </header>
 
         <section class="cc-form-row" aria-labelledby="src-title">
-            <div><h3 id="src-title">Data source</h3><p>Every screen reads through one API client. Switch it to a real backend that serves the same endpoints.</p></div>
+            <div><h2 id="src-title">Data source</h2><p>Every screen reads through one API client. Switch it to a real backend that serves the same endpoints.</p></div>
             <div>
                 <div class="cc-options" role="radiogroup" aria-labelledby="src-title">
                     <label class="cc-option"><input type="radio" name="source" value="mock"><span><strong>Sample data (mock API)</strong><span>Reads data.json in the browser. Reviews you make are kept in this browser only.</span></span></label>
@@ -29,7 +29,7 @@
         </section>
 
         <section class="cc-form-row" aria-labelledby="sim-title">
-            <div><h3 id="sim-title">Network simulation</h3><p>Slow the mock API down or make it fail, to check loading and error states. Applies to sample data only.</p></div>
+            <div><h2 id="sim-title">Network simulation</h2><p>Slow the mock API down or make it fail, to check loading and error states. Applies to sample data only.</p></div>
             <div class="row g-3" style="max-width:520px">
                 <div class="col-sm-6">
                     <label class="form-label fw-semibold small" for="latency">Delay per request</label>
@@ -47,7 +47,7 @@
         </section>
 
         <section class="cc-form-row" aria-labelledby="reset-title">
-            <div><h3 id="reset-title">Local reviews</h3><p>Approvals and change requests made with sample data are stored in this browser.</p></div>
+            <div><h2 id="reset-title">Local reviews</h2><p>Approvals and change requests made with sample data are stored in this browser.</p></div>
             <div>
                 <p class="mb-2" id="patch-count" style="max-width:none;color:var(--cc-ink-2)">&nbsp;</p>
                 <button type="button" class="btn cc-btn-line" id="reset">Discard local reviews</button>
@@ -55,7 +55,7 @@
         </section>
 
         <section class="cc-form-row" aria-labelledby="api-title">
-            <div><h3 id="api-title">API contract</h3><p>The endpoints a backend needs. All return JSON; the mock serves exactly these.</p></div>
+            <div><h2 id="api-title">API contract</h2><p>The endpoints a backend needs. All return JSON; the mock serves exactly these.</p></div>
             <ul class="list-unstyled cc-endpoints">
                 <li><code>GET /overview</code> totals, oldest waiting, at risk, last 7 days</li>
                 <li><code>GET /submissions?q&amp;status&amp;task&amp;mentor&amp;sort&amp;dir&amp;page&amp;per</code> one page plus counts</li>

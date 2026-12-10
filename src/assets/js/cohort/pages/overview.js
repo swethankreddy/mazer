@@ -50,13 +50,13 @@ function renderRisk(list) {
     const d = Math.min(s.lateDays, scale)
     const color = s.lateDays >= 3 ? 'var(--cc-bar-due)' : 'var(--cc-bar-warn)'
     return html`<li>
-      <a href="#" data-open="${s.id}"><span class="who">${s.intern.name}</span><small>${s.task.title}, ${s.id}</small></a>
+      <a href="#" data-open="${s.id}"><span class="who">${s.intern.name}</span><small>${s.id}, ${s.task.title}</small></a>
       <span class="cc-scale" role="img" aria-label="${plural(s.lateDays, 'day')} late">
         <i style="width:${(d / scale) * 100}%;background:${color}"></i>
-        <em style="left:${(d / scale) * 100}%;${d >= 5 ? 'transform:translate(calc(-100% - 6px),-50%);color:#fff' : `color:${color}`}">${s.lateDays > scale ? `${s.lateDays}d` : `${s.lateDays}d`}</em>
       </span>
+      <span class="cc-days ${s.lateDays >= 3 ? 'is-due' : 'is-warn'}" aria-hidden="true">${s.lateDays}d</span>
     </li>`
-  })}<li class="key" aria-hidden="true"><span></span><span><span>0</span><span>7+ days</span></span></li>`)
+  })}<li class="key" aria-hidden="true"><span></span><span><span>0</span><span>7+</span></span><span class="cc-days" style="color:var(--cc-ink-3);font-weight:500">days</span></li>`)
 }
 
 async function loadQueue() {
