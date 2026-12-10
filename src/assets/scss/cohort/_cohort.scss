@@ -1,48 +1,6 @@
-// Cohort Console: the "reservation chart" look, built on Mazer + Bootstrap 5.
-// Tokens are CSS custom properties (prefix --cc-) so light/dark swap without recompiling.
-// Spacing scale (4px base): 4 8 12 16 24 32. One inset for every sheet edge: --cc-in.
-
-:root,
-[data-bs-theme="light"] {
-  --cc-paper: #FBFBF8;      // continuous stationery
-  --cc-band: #EAF1EA;       // green-bar banding
-  --cc-ink: #1B1E24;
-  --cc-ink-2: #4B515C;
-  --cc-ink-3: #626873;
-  --cc-rule: #D8D9D2;
-  --cc-rule-strong: #1B1E24;
-  --cc-coach: #24478F;      // coach-blue enamel
-  --cc-coach-2: #C9D6F0;
-  --cc-coach-rule: rgba(255, 255, 255, .22);
-  --cc-link: #24478F;
-  --cc-apv: #2E7D4F; --cc-apv-bg: #E3F0E7;
-  --cc-rev: #8A5A0F; --cc-rev-bg: #F6ECD8;
-  --cc-due: #B42318; --cc-due-bg: #F9E3E0;
-  --cc-bar-warn: #B7791F; --cc-bar-due: #B42318;
-  --cc-focus: #24478F;
-  --cc-shadow: 0 6px 20px rgba(0, 0, 0, .16);
-  --cc-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --cc-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-}
-
-[data-bs-theme="dark"] {
-  --cc-paper: #15171B;
-  --cc-band: #1B231D;
-  --cc-ink: #E7E8EA;
-  --cc-ink-2: #B4B8C0;
-  --cc-ink-3: #8D929C;
-  --cc-rule: #2C3038;
-  --cc-rule-strong: #8D929C;
-  --cc-coach: #2A4C93;
-  --cc-coach-2: #C3D0EC;
-  --cc-link: #8FA9E6;
-  --cc-apv: #3FA06C; --cc-apv-bg: #1A2A20;
-  --cc-rev: #C98E2E; --cc-rev-bg: #2C2414;
-  --cc-due: #E04F6A; --cc-due-bg: #301A1F;
-  --cc-bar-warn: #C98E2E; --cc-bar-due: #E04F6A;
-  --cc-focus: #8FA9E6;
-  --cc-shadow: 0 6px 20px rgba(0, 0, 0, .5);
-}
+// Cohort Console component rules. Imported twice: once in app.scss, and again inside
+// html[data-bs-theme="dark"] in themes/dark/app-dark.scss, because Mazer re-emits Bootstrap
+// there with higher specificity. Tokens live in _tokens.scss.
 
 // ---------- Browser surfaces ----------
 body { font-feature-settings: "tnum" 1, "lnum" 1; }
@@ -151,6 +109,8 @@ a { text-underline-offset: 3px; }
 .cc-state strong { display: block; color: var(--cc-ink); margin-bottom: 4px; }
 .cc-state.is-error strong { color: var(--cc-due); }
 .cc-state .btn { margin-top: 12px; }
+.cc-chart td.cc-state { padding: 32px var(--cc-in); height: auto; white-space: normal; }
+.cc-facts .cc-st { flex-wrap: wrap; gap: 4px 8px; white-space: normal; }
 
 // pager
 .cc-pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px var(--cc-in); border-top: 1px solid var(--cc-rule); font-size: .8125rem; color: var(--cc-ink-2); flex-wrap: wrap; }
@@ -289,6 +249,8 @@ a { text-underline-offset: 3px; }
   .cc-totals-left .cc-total > span { font-size: .75rem; line-height: 1.3; }
   .cc-total strong { font-size: 1.25rem; }
   .cc-filters { width: 100%; }
+  .cc-filters.is-scroll { width: calc(100% + 2 * var(--cc-in)); margin: 0 calc(-1 * var(--cc-in)); padding: 0 var(--cc-in); overflow-x: auto; scrollbar-width: none; scroll-padding-inline: var(--cc-in); }
+  .cc-filters.is-scroll .btn { flex: 0 0 auto; padding-left: 12px; padding-right: 12px; }
   .cc-filters .btn { flex: 1; min-height: 44px; padding-left: 6px; padding-right: 6px; }
   .cc-toolbar .cc-search { max-width: none; flex-basis: 100%; }
   .cc-toolbar .form-select { flex: 1; min-width: 0; min-height: 44px; }

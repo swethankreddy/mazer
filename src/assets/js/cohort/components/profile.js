@@ -52,7 +52,7 @@ async function load(id) {
       <ul class="cc-history">
         ${i.submissions.map((s) => html`<li>
           <span class="id">${s.taskId}</span>
-          <a href="#" data-open="${s.id}" class="text-reset text-decoration-none">${s.task.title}<small>${s.id}, ${s.submittedAt ? `submitted ${when(s.submittedAt).toLowerCase()}` : 'not submitted'}${s.score != null ? `, ${s.score}/10` : ''}</small></a>
+          <a href="#" data-open="${s.id}" class="text-reset text-decoration-none">${s.task.title}<small>${s.id}, ${s.submittedAt ? `submitted ${when(s.submittedAt).replace(/^(Today|Yesterday)/, (w) => w.toLowerCase())}` : 'not submitted'}${s.score != null ? `, ${s.score}/10` : ''}</small></a>
           ${statusBadge(s.status)}
         </li>`)}
         ${i.progress.filter((p) => p.status === 'open').map((p) => html`<li><span class="id">${p.taskId}</span><span class="text-body-secondary">Not due yet</span>${statusBadge('open')}</li>`)}

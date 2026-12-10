@@ -1,0 +1,65 @@
+{% set title = 'Submissions' %}
+{% set filename = 'submissions.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block content %}
+<div class="page-content">
+    <div class="cc-sheet">
+        <header class="cc-head">
+            <div class="cc-head-main">
+                <h1>Submissions<small id="sub-summary">Every task hand-in this batch</small></h1>
+                <div class="cc-head-tools">
+                    <button type="button" class="cc-btn-paper is-compact" id="export"><span>Export CSV</span></button>
+                </div>
+            </div>
+        </header>
+
+        <form class="cc-toolbar" id="filters" role="search" onsubmit="return false">
+            <div class="cc-search">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <label class="visually-hidden" for="f-q">Search by intern or ID</label>
+                <input class="form-control" type="search" id="f-q" name="q" placeholder="Search by intern or ID" autocomplete="off">
+            </div>
+            <label class="visually-hidden" for="f-task">Task</label>
+            <select class="form-select" id="f-task" name="task"><option value="">All tasks</option></select>
+            <label class="visually-hidden" for="f-mentor">Mentor</label>
+            <select class="form-select" id="f-mentor" name="mentor"><option value="">All mentors</option></select>
+            <span class="cc-result" id="result" aria-live="polite"></span>
+        </form>
+
+        <div class="cc-toolbar">
+            <div class="btn-group cc-filters is-scroll" role="group" aria-label="Status">
+                <input type="radio" class="btn-check" name="status" id="s-all" value="all"><label class="btn btn-outline-secondary" for="s-all">All<span class="n" data-c="all"></span></label>
+                <input type="radio" class="btn-check" name="status" id="s-rev" value="rev"><label class="btn btn-outline-secondary" for="s-rev">Waiting<span class="n" data-c="rev"></span></label>
+                <input type="radio" class="btn-check" name="status" id="s-chg" value="chg"><label class="btn btn-outline-secondary" for="s-chg">Changes<span class="n" data-c="chg"></span></label>
+                <input type="radio" class="btn-check" name="status" id="s-due" value="due"><label class="btn btn-outline-secondary" for="s-due">Overdue<span class="n" data-c="due"></span></label>
+                <input type="radio" class="btn-check" name="status" id="s-apv" value="apv"><label class="btn btn-outline-secondary" for="s-apv">Approved<span class="n" data-c="apv"></span></label>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="cc-chart" aria-describedby="result">
+                <caption class="visually-hidden">Submissions. Column headers sort the list.</caption>
+                <thead><tr>
+                    <th scope="col" data-sort="id"><button type="button" class="cc-sort">ID<i class="bi bi-arrow-down-up" aria-hidden="true"></i></button></th>
+                    <th scope="col" data-sort="intern"><button type="button" class="cc-sort">Intern<i class="bi bi-arrow-down-up" aria-hidden="true"></i></button></th>
+                    <th scope="col" data-sort="task"><button type="button" class="cc-sort">Task<i class="bi bi-arrow-down-up" aria-hidden="true"></i></button></th>
+                    <th scope="col" class="cc-hide-lg">Mentor</th>
+                    <th scope="col" data-sort="submitted"><button type="button" class="cc-sort">Submitted<i class="bi bi-arrow-down-up" aria-hidden="true"></i></button></th>
+                    <th scope="col" class="num" data-sort="score"><button type="button" class="cc-sort">Score<i class="bi bi-arrow-down-up" aria-hidden="true"></i></button></th>
+                    <th scope="col" class="num" data-sort="wait"><button type="button" class="cc-sort">Waiting<i class="bi bi-arrow-down-up" aria-hidden="true"></i></button></th>
+                    <th scope="col" data-sort="status"><button type="button" class="cc-sort">Status<i class="bi bi-arrow-down-up" aria-hidden="true"></i></button></th>
+                </tr></thead>
+                <tbody id="rows"></tbody>
+            </table>
+        </div>
+        <nav class="cc-pager" aria-label="Pages"><span id="range">&nbsp;</span><ul class="pagination" id="pages"></ul></nav>
+    </div>
+</div>
+{% include 'src/partials/cohort-overlays.html' %}
+{% endblock %}
+
+{% block js %}
+<script type="module" src="assets/js/cohort/pages/submissions.js"></script>
+{% endblock %}

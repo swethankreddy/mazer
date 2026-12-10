@@ -1,0 +1,38 @@
+{% set title = 'Tasks' %}
+{% set filename = 'tasks.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block content %}
+<div class="page-content">
+    <div class="cc-sheet">
+        <header class="cc-head">
+            <div class="cc-head-main">
+                <h1>Tasks<small id="task-summary">The programme, week by week</small></h1>
+            </div>
+        </header>
+        <div class="table-responsive">
+            <table class="cc-chart">
+                <caption class="visually-hidden">Tasks with hand-in counts and results</caption>
+                <thead><tr>
+                    <th scope="col">Task</th>
+                    <th scope="col" class="cc-hide-lg">Skill</th>
+                    <th scope="col">Deadline</th>
+                    <th scope="col" class="num">Handed in</th>
+                    <th scope="col" class="num">Waiting</th>
+                    <th scope="col" class="num">Overdue</th>
+                    <th scope="col" class="num">Pass rate</th>
+                    <th scope="col" class="num">Average</th>
+                </tr></thead>
+                <tbody id="rows"></tbody>
+            </table>
+        </div>
+        <footer class="cc-foot"><span>Pass rate counts reviewed hand-ins only: approved out of approved plus changes requested.</span><span>Select a task to see its submissions.</span></footer>
+    </div>
+</div>
+{% include 'src/partials/cohort-overlays.html' %}
+{% endblock %}
+
+{% block js %}
+<script type="module" src="assets/js/cohort/pages/tasks.js"></script>
+{% endblock %}

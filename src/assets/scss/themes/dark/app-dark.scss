@@ -55,4 +55,7 @@ html[data-bs-theme="dark"] {
     // Additional dark-mode CSS
     @import "./mazer-dark";
     @import "~bootstrap/scss/utilities";
+
+    // Cohort Console rules again, at the same specificity as the dark Bootstrap copy above
+    @import "../../cohort/cohort";
 }
