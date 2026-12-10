@@ -1,45 +1,87 @@
-// Cohort Console: the "reservation chart" look, built on Mazer + Bootstrap 5.
-// Tokens are CSS custom properties (prefix --cc-) so light/dark swap without recompiling.
-// Spacing scale (4px base): 4 8 12 16 24 32. One inset for every sheet edge: --cc-in.
+// Cohort Console tokens. Generated in OKLCH (scratch palette.mjs) and checked:
+// every text/background pair is WCAG AA or better in both themes, and the four status
+// dots pass the dataviz colour-blind separation check. Neutrals are tinted toward the
+// iris accent (hue 268-277) so the greys feel part of the palette.
+// Status: rev = in review (iris), chg = changes requested (amber), due = overdue (crimson),
+// apv = approved (teal). Each status always ships with an icon and a word.
 
 :root,
 [data-bs-theme="light"] {
-  --cc-paper: #FBFBF8;      // continuous stationery
-  --cc-band: #EAF1EA;       // green-bar banding
-  --cc-ink: #1B1E24;
-  --cc-ink-2: #4B515C;
-  --cc-ink-3: #626873;
-  --cc-rule: #D8D9D2;
-  --cc-rule-strong: #1B1E24;
-  --cc-coach: #24478F;      // coach-blue enamel
-  --cc-coach-2: #C9D6F0;
-  --cc-coach-rule: rgba(255, 255, 255, .22);
-  --cc-link: #24478F;
-  --cc-apv: #2E7D4F; --cc-apv-bg: #E3F0E7;
-  --cc-rev: #8A5A0F; --cc-rev-bg: #F6ECD8;
-  --cc-due: #B42318; --cc-due-bg: #F9E3E0;
-  --cc-bar-warn: #B7791F; --cc-bar-due: #B42318;
-  --cc-focus: #24478F;
-  --cc-shadow: 0 6px 20px rgba(0, 0, 0, .16);
+  --cc-canvas: #F8F9FD;
+  --cc-surface: #FFFFFF;
+  --cc-fill: #F1F3F9;
+  --cc-border: #E1E4EB;
+  --cc-border-strong: #CDD1DA;
+  --cc-text: #1A1F2B;
+  --cc-text-2: #535865;
+  --cc-text-3: #6A6F7B;
+  --cc-accent: #5454DE;
+  --cc-accent-hover: #4641C7;
+  --cc-accent-soft: #ECEFFF;
+  --cc-accent-text: #4644C2;
+  --cc-apv: #007255;
+  --cc-apv-bg: #D7F9EB;
+  --cc-apv-dot: #00B793;
+  --cc-rev: #4644C2;
+  --cc-rev-bg: #ECEFFF;
+  --cc-rev-dot: #676CF4;
+  --cc-chg: #8D5406;
+  --cc-chg-bg: #FFF0D7;
+  --cc-chg-dot: #ED9E2F;
+  --cc-due: #B3203A;
+  --cc-due-bg: #FFEBEA;
+  --cc-due-dot: #CF2845;
+  --cc-chart: #686EEE;
+  --cc-chart-soft: #C5CEFF;
+  --cc-on-accent: #FFFFFF;
+  --cc-shadow-sm: 0 1px 2px rgba(26, 31, 43, .04), 0 1px 3px rgba(26, 31, 43, .04);
+  --cc-shadow-lg: 0 12px 32px -8px rgba(26, 31, 43, .18), 0 4px 8px -4px rgba(26, 31, 43, .08);
+  --cc-ring: 0 0 0 3px color-mix(in oklab, var(--cc-accent) 28%, transparent);
   --cc-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --cc-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  // Initials avatars: six soft identity tints (not status colours)
+  --cc-av-0: #ECEFFF; --cc-av-0-ink: #4644C2;
+  --cc-av-1: #E3F2FF; --cc-av-1-ink: #1D5C99;
+  --cc-av-2: #F7E8FF; --cc-av-2-ink: #7A3AA6;
+  --cc-av-3: #FFEFE4; --cc-av-3-ink: #8F4A1A;
+  --cc-av-4: #E2F6F3; --cc-av-4-ink: #1E6A60;
+  --cc-av-5: #FDE8F1; --cc-av-5-ink: #9A2E5E;
 }
 
 [data-bs-theme="dark"] {
-  --cc-paper: #15171B;
-  --cc-band: #1B231D;
-  --cc-ink: #E7E8EA;
-  --cc-ink-2: #B4B8C0;
-  --cc-ink-3: #8D929C;
-  --cc-rule: #2C3038;
-  --cc-rule-strong: #8D929C;
-  --cc-coach: #2A4C93;
-  --cc-coach-2: #C3D0EC;
-  --cc-link: #8FA9E6;
-  --cc-apv: #3FA06C; --cc-apv-bg: #1A2A20;
-  --cc-rev: #C98E2E; --cc-rev-bg: #2C2414;
-  --cc-due: #F2879A; --cc-due-bg: #301A1F; // text shade; bars keep --cc-bar-due
-  --cc-bar-warn: #C98E2E; --cc-bar-due: #E04F6A;
-  --cc-focus: #8FA9E6;
-  --cc-shadow: 0 6px 20px rgba(0, 0, 0, .5);
+  --cc-canvas: #0C0E14;
+  --cc-surface: #14171E;
+  --cc-fill: #1B1E25;
+  --cc-border: #272A32;
+  --cc-border-strong: #343842;
+  --cc-text: #EFF0F4;
+  --cc-text-2: #B6BAC5;
+  --cc-text-3: #9A9EA9;
+  --cc-accent: #585AE1;
+  --cc-accent-hover: #686EEE;
+  --cc-accent-soft: #242849;
+  --cc-accent-text: #ADB8FF;
+  --cc-apv: #6BDDB5;
+  --cc-apv-bg: #0B2D22;
+  --cc-apv-dot: #00B793;
+  --cc-rev: #ADB8FF;
+  --cc-rev-bg: #242849;
+  --cc-rev-dot: #808AFF;
+  --cc-chg: #F8BF6C;
+  --cc-chg-bg: #3A2710;
+  --cc-chg-dot: #D58800;
+  --cc-due: #FF9495;
+  --cc-due-bg: #451E1F;
+  --cc-due-dot: #DD3956;
+  --cc-chart: #818CF9;
+  --cc-chart-soft: #383D6C;
+  --cc-on-accent: #FFFFFF;
+  --cc-shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+  --cc-shadow-lg: 0 16px 40px -8px rgba(0, 0, 0, .6);
+  --cc-av-0: #242849; --cc-av-0-ink: #ADB8FF;
+  --cc-av-1: #142C42; --cc-av-1-ink: #8CC4F5;
+  --cc-av-2: #2E1D3D; --cc-av-2-ink: #D3A6F2;
+  --cc-av-3: #3A2516; --cc-av-3-ink: #F3B48A;
+  --cc-av-4: #11302C; --cc-av-4-ink: #7DD8C9;
+  --cc-av-5: #3A1A29; --cc-av-5-ink: #F4A3C6;
 }

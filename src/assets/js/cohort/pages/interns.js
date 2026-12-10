@@ -1,53 +1,42 @@
-// Interns: roster with per-task progress. Data from GET /interns; profile from GET /interns/:id.
+// Interns: roster with per-task progress. Data from GET /interns; columns from ui.json; profile from GET /interns/:id.
 import { api } from '../api/client.js'
-import { $, $$, html, setHTML, debounce } from '../core/dom.js'
-import { when, plural } from '../core/format.js'
+import { $, html, setHTML, debounce } from '../core/dom.js'
+import { plural } from '../core/format.js'
 import { readParams, writeParams, toQuery } from '../core/url.js'
 import { ready } from '../core/boot.js'
-import { berths } from '../components/status.js'
+import { loadSpec, renderHead, renderRows } from '../core/spec.js'
 import { skeletonRows, emptyRow, errorRow } from '../components/states.js'
 import { openProfile } from '../components/profile.js'
 import { bindRowKeys } from '../components/rows.js'
 
-const DEFAULTS = { q: '', mentor: '', sort: 'name', dir: 'asc' }
-const COLS = 7
+const DEFAULTS = { q: '', mentor: '', college: '', sort: 'name', dir: 'asc' }
+const NUMERIC = ['approved', 'overdue', 'score']
 const deep = new URLSearchParams(location.search).get('intern')
 let state = readParams(DEFAULTS)
 let seq = 0
+let cols = []
 const rows = $('#rows')
 
 function syncControls() {
   $('#f-q').value = state.q
   $('#f-mentor').value = state.mentor
-  $$('th[data-sort]').forEach((th) => {
-    const on = th.dataset.sort === state.sort
-    if (on) th.setAttribute('aria-sort', state.dir === 'asc' ? 'ascending' : 'descending')
-    else th.removeAttribute('aria-sort')
-    th.querySelector('i').className = `bi ${on ? (state.dir === 'asc' ? 'bi-arrow-up' : 'bi-arrow-down') : 'bi-arrow-down-up'}`
-  })
+  $('#f-college').value = state.college
+  setHTML($('#head'), renderHead(cols, { key: state.sort, dir: state.dir }))
 }
 
 async function load() {
   const mine = ++seq
   writeParams(state, DEFAULTS)
   syncControls()
-  setHTML(rows, skeletonRows(10, COLS))
+  setHTML(rows, skeletonRows(10, cols.length))
   try {
     const res = await api.get(`/interns?${toQuery(state)}`)
     if (mine !== seq) return
     $('#result').textContent = plural(res.total, 'intern')
-    if (!res.items.length) { setHTML(rows, emptyRow(COLS, 'No intern matches this search.', 'Clear search')); return }
-    setHTML(rows, html`${res.items.map((i, n) => html`<tr data-id="${i.id}" tabindex="${n === 0 ? 0 : -1}" aria-selected="false">
-      <td class="who cc-m-a">${i.name}<span class="d-block small text-body-secondary fw-normal d-md-none">${i.mentor}</span></td>
-      <td class="muted cc-hide-lg cc-m-hide">${i.mentor}</td>
-      <td class="cc-m-c">${berths(i.progress)}</td>
-      <td class="num cc-m-hide">${i.approved}</td>
-      <td class="num cc-m-hide ${i.overdue ? 'late' : ''}">${i.overdue || '–'}</td>
-      <td class="num cc-m-b">${i.avgScore ?? '–'}</td>
-      <td class="muted cc-hide-lg cc-m-hide">${when(i.lastSubmittedAt)}</td>
-    </tr>`)}`)
+    if (!res.items.length) { setHTML(rows, emptyRow(cols.length, 'No intern matches these filters.', 'Clear filters')); return }
+    setHTML(rows, renderRows(cols, res.items))
   } catch (err) {
-    if (mine === seq) setHTML(rows, errorRow(COLS, err.message))
+    if (mine === seq) setHTML(rows, errorRow(cols.length, err.message))
   }
 }
 
@@ -56,11 +45,14 @@ const open = (tr) => openProfile(tr.dataset.id, { trigger: tr, onChange: load })
 
 $('#f-q').addEventListener('input', debounce((e) => set({ q: e.target.value.trim() }), 250))
 $('#f-mentor').addEventListener('change', (e) => set({ mentor: e.target.value }))
-$$('th[data-sort] button').forEach((b) => b.addEventListener('click', () => {
-  const key = b.closest('th').dataset.sort
-  const numeric = ['approved', 'overdue', 'score'].includes(key)
-  set({ sort: key, dir: state.sort === key ? (state.dir === 'asc' ? 'desc' : 'asc') : numeric ? 'desc' : 'asc' })
-}))
+$('#f-college').addEventListener('change', (e) => set({ college: e.target.value }))
+$('#head').addEventListener('click', (e) => {
+  const th = e.target.closest('th[data-sort]')
+  if (!th) return
+  const key = th.dataset.sort
+  set({ sort: key, dir: state.sort === key ? (state.dir === 'asc' ? 'desc' : 'asc') : NUMERIC.includes(key) ? 'desc' : 'asc' })
+  $(`th[data-sort="${key}"] button`)?.focus()
+})
 rows.addEventListener('click', (e) => {
   const action = e.target.closest('[data-action]')?.dataset.action
   if (action === 'retry') return load()
@@ -74,10 +66,15 @@ bindRowKeys(rows, open)
 ;(async () => {
   await ready
   try {
-    const meta = await api.get('/meta')
+    const [spec, meta] = await Promise.all([loadSpec(), api.get('/meta')])
+    cols = spec.tables.interns
     setHTML($('#f-mentor'), html`<option value="">All mentors</option>${meta.mentors.map((m) => html`<option value="${m.id}">${m.name}</option>`)}`)
-    $('#int-summary').textContent = `${meta.cohort.batch} batch, ${meta.mentors.length} mentors, week ${meta.cohort.currentWeek} of ${meta.cohort.weeks}`
-  } catch { /* the list shows its own error */ }
+    setHTML($('#f-college'), html`<option value="">All colleges</option>${meta.colleges.map((c) => html`<option value="${c}">${c}</option>`)}`)
+    $('#int-summary').textContent = `${meta.cohort.batch} batch, ${meta.colleges.length} colleges, ${meta.mentors.length} mentors, week ${meta.cohort.currentWeek} of ${meta.cohort.weeks}`
+  } catch (err) {
+    setHTML(rows, errorRow(1, err.message))
+    return
+  }
   load()
   if (deep) openProfile(deep, { onChange: load })
 })()

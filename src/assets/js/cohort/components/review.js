@@ -4,6 +4,7 @@ import { $, $$, html, setHTML } from '../core/dom.js'
 import { when, waitLong } from '../core/format.js'
 import { refreshCounts } from '../core/boot.js'
 import { statusBadge } from './status.js'
+import { avatar } from '../core/spec.js'
 import { errorBlock } from './states.js'
 import { toast } from './toast.js'
 
@@ -46,6 +47,7 @@ export async function openReview(id, { onChange: cb, trigger } = {}) {
 }
 
 async function open(id) {
+  setHTML($('#cc-review-av'), '')
   setHTML(title, html`${id}<small>Loading…</small>`)
   setHTML(body, html`<div class="cc-state"><span class="cc-sk" style="width:60%"></span></div>`)
   try {
@@ -60,7 +62,8 @@ async function open(id) {
 
 function render() {
   const s = current
-  setHTML(title, html`${s.id}<small>${s.intern.name}, ${s.task.title}</small>`)
+  setHTML($('#cc-review-av'), avatar(s.intern.name, 'is-lg'))
+  setHTML(title, html`${s.intern.name}<small>${s.id}, ${s.task.title}</small>`)
   const waitedLabel = s.status === 'due' ? 'Past deadline' : s.status === 'chg' ? 'With intern' : 'Waiting'
   const facts = html`<dl class="cc-facts">
       <div><dt>Submitted</dt><dd>${when(s.submittedAt)}</dd></div>

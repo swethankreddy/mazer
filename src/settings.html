@@ -5,13 +5,15 @@
 
 {% block content %}
 <div class="page-content">
-    <form class="cc-sheet" id="settings" novalidate>
-        <header class="cc-head">
-            <div class="cc-head-main">
-                <h1>Settings<small>Where the data comes from, and how it behaves</small></h1>
-                <div class="cc-head-tools"><button type="submit" class="cc-btn-paper is-compact" id="save"><span>Save settings</span></button></div>
+    <form class="cc-page" id="settings" novalidate>
+        <header class="cc-page-head">
+            <div>
+                <h1>Settings</h1>
+                <p class="cc-sub">Where the data comes from, and how it behaves</p>
             </div>
+            <div class="cc-head-actions"><button type="submit" class="cc-btn cc-btn-primary" id="save">Save settings</button></div>
         </header>
+        <div class="cc-card">
 
         <section class="cc-form-row" aria-labelledby="src-title">
             <div><h2 id="src-title">Data source</h2><p>Every screen reads through one API client. Switch it to a real backend that serves the same endpoints.</p></div>
@@ -49,7 +51,7 @@
         <section class="cc-form-row" aria-labelledby="reset-title">
             <div><h2 id="reset-title">Local reviews</h2><p>Approvals and change requests made with sample data are stored in this browser.</p></div>
             <div>
-                <p class="mb-2" id="patch-count" style="max-width:none;color:var(--cc-ink-2)">&nbsp;</p>
+                <p class="mb-2" id="patch-count" style="max-width:none;color:var(--cc-text-2)">&nbsp;</p>
                 <button type="button" class="btn cc-btn-line" id="reset">Discard local reviews</button>
             </div>
         </section>
@@ -61,11 +63,12 @@
                 <li><code>GET /submissions?q&amp;status&amp;task&amp;mentor&amp;sort&amp;dir&amp;page&amp;per</code> one page plus counts</li>
                 <li><code>GET /submissions/:id</code> one submission with the rubric criteria</li>
                 <li><code>PATCH /submissions/:id</code> body <code>{ status, scores, feedback }</code></li>
-                <li><code>GET /interns?q&amp;mentor&amp;sort&amp;dir</code> and <code>GET /interns/:id</code></li>
+                <li><code>GET /interns?q&amp;mentor&amp;college&amp;sort&amp;dir</code> and <code>GET /interns/:id</code></li>
                 <li><code>GET /tasks</code> catalogue with counts, pass rate, average</li>
-                <li><code>GET /meta</code> cohort, mentors, tasks, criteria, status counts</li>
+                <li><code>GET /meta</code> cohort, mentors, tasks, criteria, colleges, status counts</li>
             </ul>
         </section>
+        </div>
     </form>
 </div>
 {% include 'src/partials/cohort-overlays.html' %}

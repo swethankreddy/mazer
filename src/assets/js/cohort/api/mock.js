@@ -32,13 +32,26 @@ const writePatches = (p) => localStorage.setItem(PATCH_KEY, JSON.stringify(p))
 export const resetData = () => localStorage.removeItem(PATCH_KEY)
 export const patchCount = () => Object.keys(readPatches()).length
 
+// ---- Tables ----------------------------------------------------------------
+// Each top-level array in data.json is a table, read with the same verbs as
+// KeshavSoft's file-based JSON store (@keshavsoft/kschema): get, findByPk, filterByColumns.
+export function table(d, name) {
+  const rows = d[name] || []
+  return {
+    get: () => rows,
+    findByPk: (id) => rows.find((r) => r.id === id),
+    filterByColumns: (cols) => rows.filter((r) => Object.entries(cols).every(([k, v]) => v === '' || v == null || r[k] === v)),
+  }
+}
+
 // ---- Derived model -------------------------------------------------------
 function model(d) {
   const asOf = new Date(d.cohort.asOf)
   const patches = readPatches()
-  const internById = new Map(d.interns.map((i) => [i.id, i]))
-  const taskById = new Map(d.tasks.map((t) => [t.id, t]))
-  const mentorById = new Map(d.mentors.map((m) => [m.id, m]))
+  const interns = table(d, 'interns'), tasks = table(d, 'tasks'), mentors = table(d, 'mentors')
+  const internById = { get: interns.findByPk }
+  const taskById = { get: tasks.findByPk }
+  const mentorById = { get: mentors.findByPk }
 
   const subs = d.submissions.map((raw) => {
     const s = { ...raw, ...(patches[raw.id] || {}) }
@@ -167,9 +180,8 @@ function internSummary(m, intern) {
 
 function listInterns(m, q) {
   const text = (q.get('q') || '').trim().toLowerCase()
-  const mentor = q.get('mentor') || ''
-  let items = m.d.interns
-    .filter((i) => (!text || i.name.toLowerCase().includes(text)) && (!mentor || i.mentorId === mentor))
+  let items = table(m.d, 'interns').filterByColumns({ mentorId: q.get('mentor') || '', college: q.get('college') || '' })
+    .filter((i) => !text || i.name.toLowerCase().includes(text))
     .map((i) => internSummary(m, i))
   const key = q.get('sort') || 'name'
   const dir = q.get('dir') === 'desc' ? -1 : 1
@@ -226,7 +238,7 @@ export async function handle(method, path, body) {
   const m = model(d)
   const q = url.searchParams
 
-  if (method === 'GET' && path === '/meta') return { cohort: d.cohort, mentors: d.mentors, tasks: d.tasks, criteria: d.criteria, counts: countStatuses(m.subs) }
+  if (method === 'GET' && path === '/meta') return { cohort: d.cohort, mentors: d.mentors, tasks: d.tasks, criteria: d.criteria, colleges: [...new Set(d.interns.map((i) => i.college))].sort(), counts: countStatuses(m.subs) }
   if (method === 'GET' && parts[0] === 'overview') return overview(m)
   if (parts[0] === 'submissions') {
     if (method === 'GET' && !parts[1]) return listSubmissions(m, q)

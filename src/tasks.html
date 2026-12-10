@@ -4,31 +4,24 @@
 {% extends 'src/layouts/master.html' %}
 
 {% block content %}
-<div class="page-content">
-    <div class="cc-sheet">
-        <header class="cc-head">
-            <div class="cc-head-main">
-                <h1>Tasks<small id="task-summary">The programme, week by week</small></h1>
-            </div>
-        </header>
+<div class="page-content cc-page">
+    <header class="cc-page-head">
+        <div>
+            <h1>Tasks</h1>
+            <p class="cc-sub" id="task-summary">The programme, week by week</p>
+        </div>
+    </header>
+
+    <section class="cc-card" aria-label="Task catalogue">
         <div class="table-responsive">
             <table class="cc-chart">
                 <caption class="visually-hidden">Tasks with hand-in counts and results</caption>
-                <thead><tr>
-                    <th scope="col">Task</th>
-                    <th scope="col" class="cc-hide-lg">Skill</th>
-                    <th scope="col">Deadline</th>
-                    <th scope="col" class="num">Handed in</th>
-                    <th scope="col" class="num">Waiting</th>
-                    <th scope="col" class="num">Overdue</th>
-                    <th scope="col" class="num">Pass rate</th>
-                    <th scope="col" class="num">Average</th>
-                </tr></thead>
+                <thead id="head"></thead>
                 <tbody id="rows"></tbody>
             </table>
         </div>
-        <footer class="cc-foot"><span>Pass rate counts reviewed hand-ins only: approved out of approved plus changes requested.</span><span>Select a task to see its submissions.</span></footer>
-    </div>
+        <div class="cc-card-foot"><span>Pass rate counts reviewed hand-ins only: approved out of approved plus changes requested.</span><span>Select a task to see its submissions.</span></div>
+    </section>
 </div>
 {% include 'src/partials/cohort-overlays.html' %}
 {% endblock %}

@@ -5,6 +5,7 @@ import { when } from '../core/format.js'
 import { statusBadge, berths } from './status.js'
 import { errorBlock } from './states.js'
 import { openReview } from './review.js'
+import { avatar } from '../core/spec.js'
 
 let drawer, body, title, lastTrigger, onChange
 
@@ -36,11 +37,13 @@ export async function openProfile(id, { trigger, onChange: cb } = {}) {
 
 async function load(id) {
   body.dataset.id = id
+  setHTML($('#cc-profile-av'), '')
   setHTML(title, html`Intern<small>Loading…</small>`)
   setHTML(body, html`<div class="cc-state"><span class="cc-sk" style="width:60%"></span></div>`)
   try {
     const i = await api.get(`/interns/${id}`)
-    setHTML(title, html`${i.name}<small>${i.branch}, ${i.year}. Mentor: ${i.mentor}</small>`)
+    setHTML($('#cc-profile-av'), avatar(i.name, 'is-lg'))
+    setHTML(title, html`${i.name}<small>${i.branch}, ${i.year}, ${i.college}. Mentor: ${i.mentor}</small>`)
     const latest = [...i.submissions].reverse().find((s) => s.feedback)
     setHTML(body, html`
       <dl class="cc-facts">
@@ -48,7 +51,7 @@ async function load(id) {
         <div><dt>Average score</dt><dd>${i.avgScore ?? '—'}${i.avgScore != null ? ' / 10' : ''}</dd></div>
         <div><dt>Overdue</dt><dd>${i.overdue}</dd></div>
       </dl>
-      <div class="cc-sec-head"><h2>Tasks</h2>${berths(i.progress)}</div>
+      <div class="cc-card-head"><h2>Tasks</h2>${berths(i.progress)}</div>
       <ul class="cc-history">
         ${i.submissions.map((s) => html`<li>
           <span class="id">${s.taskId}</span>

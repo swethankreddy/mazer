@@ -95,7 +95,9 @@
       "handle": "aarav-mehta",
       "mentorId": "M1",
       "year": "2nd year",
-      "branch": "ECE"
+      "branch": "ECE",
+      "college": "Riverside Institute of Technology",
+      "passOut": 2029
     },
     {
       "id": "I02",
@@ -103,7 +105,9 @@
       "handle": "diya-pillai",
       "mentorId": "M2",
       "year": "4th year",
-      "branch": "CSE"
+      "branch": "CSE",
+      "college": "Lakeview Engineering College",
+      "passOut": 2027
     },
     {
       "id": "I03",
@@ -111,7 +115,9 @@
       "handle": "ishaan-bose",
       "mentorId": "M3",
       "year": "3rd year",
-      "branch": "CSE"
+      "branch": "CSE",
+      "college": "Northfield University",
+      "passOut": 2028
     },
     {
       "id": "I04",
@@ -119,7 +125,9 @@
       "handle": "ananya-hegde",
       "mentorId": "M1",
       "year": "3rd year",
-      "branch": "CSE"
+      "branch": "CSE",
+      "college": "Hillcrest College of Engineering",
+      "passOut": 2028
     },
     {
       "id": "I05",
@@ -127,7 +135,9 @@
       "handle": "kabir-reddy",
       "mentorId": "M2",
       "year": "3rd year",
-      "branch": "CSE"
+      "branch": "CSE",
+      "college": "Palm Grove Technical University",
+      "passOut": 2028
     },
     {
       "id": "I06",
@@ -135,7 +145,9 @@
       "handle": "meera-qureshi",
       "mentorId": "M3",
       "year": "3rd year",
-      "branch": "ECE"
+      "branch": "ECE",
+      "college": "Riverside Institute of Technology",
+      "passOut": 2028
     },
     {
       "id": "I07",
@@ -143,7 +155,9 @@
       "handle": "vivaan-naidu",
       "mentorId": "M1",
       "year": "3rd year",
-      "branch": "ECE"
+      "branch": "ECE",
+      "college": "Lakeview Engineering College",
+      "passOut": 2028
     },
     {
       "id": "I08",
@@ -151,7 +165,9 @@
       "handle": "saanvi-nair",
       "mentorId": "M2",
       "year": "4th year",
-      "branch": "IT"
+      "branch": "IT",
+      "college": "Northfield University",
+      "passOut": 2027
     },
     {
       "id": "I09",
@@ -159,7 +175,9 @@
       "handle": "arjun-das",
       "mentorId": "M3",
       "year": "4th year",
-      "branch": "CSE"
+      "branch": "CSE",
+      "college": "Eastbrook Institute",
+      "passOut": 2027
     },
     {
       "id": "I10",
@@ -167,7 +185,9 @@
       "handle": "myra-patel",
       "mentorId": "M1",
       "year": "3rd year",
-      "branch": "ECE"
+      "branch": "ECE",
+      "college": "Palm Grove Technical University",
+      "passOut": 2028
     },
     {
       "id": "I11",
@@ -175,7 +195,9 @@
       "handle": "reyansh-kapoor",
       "mentorId": "M2",
       "year": "3rd year",
-      "branch": "CSE"
+      "branch": "CSE",
+      "college": "Riverside Institute of Technology",
+      "passOut": 2028
     },
     {
       "id": "I12",
@@ -183,7 +205,9 @@
       "handle": "anika-joshi",
       "mentorId": "M3",
       "year": "4th year",
-      "branch": "CSE"
+      "branch": "CSE",
+      "college": "Lakeview Engineering College",
+      "passOut": 2027
     },
     {
       "id": "I13",
@@ -191,7 +215,9 @@
       "handle": "advait-menon",
       "mentorId": "M1",
       "year": "3rd year",
-      "branch": "ECE"
+      "branch": "ECE",
+      "college": "Hillcrest College of Engineering",
+      "passOut": 2028
     },
     {
       "id": "I14",
@@ -199,7 +225,9 @@
       "handle": "kiara-saxena",
       "mentorId": "M2",
       "year": "2nd year",
-      "branch": "ECE"
+      "branch": "ECE",
+      "college": "Eastbrook Institute",
+      "passOut": 2029
     },
     {
       "id": "I15",
@@ -207,7 +235,9 @@
       "handle": "vihaan-verma",
       "mentorId": "M3",
       "year": "2nd year",
-      "branch": "CSE"
+      "branch": "CSE",
+      "college": "Palm Grove Technical University",
+      "passOut": 2029
     },
     {
       "id": "I16",
@@ -215,7 +245,9 @@
       "handle": "ira-iyer",
       "mentorId": "M1",
       "year": "4th year",
-      "branch": "CSE"
+      "branch": "CSE",
+      "college": "Riverside Institute of Technology",
+      "passOut": 2027
     },
     {
       "id": "I17",
@@ -223,7 +255,9 @@
       "handle": "aditya-shetty",
       "mentorId": "M2",
       "year": "3rd year",
-      "branch": "CSE"
+      "branch": "CSE",
+      "college": "Northfield University",
+      "passOut": 2028
     },
     {
       "id": "I18",
@@ -231,7 +265,9 @@
       "handle": "sana-thomas",
       "mentorId": "M3",
       "year": "3rd year",
-      "branch": "ECE"
+      "branch": "ECE",
+      "college": "Hillcrest College of Engineering",
+      "passOut": 2028
     },
     {
       "id": "I19",
@@ -239,7 +275,9 @@
       "handle": "krish-rao",
       "mentorId": "M1",
       "year": "2nd year",
-      "branch": "IT"
+      "branch": "IT",
+      "college": "Eastbrook Institute",
+      "passOut": 2029
     },
     {
       "id": "I20",
@@ -247,7 +285,9 @@
       "handle": "tara-gupta",
       "mentorId": "M2",
       "year": "4th year",
-      "branch": "ECE"
+      "branch": "ECE",
+      "college": "Palm Grove Technical University",
+      "passOut": 2027
     },
     {
       "id": "I21",
@@ -255,7 +295,9 @@
       "handle": "rudra-banerjee",
       "mentorId": "M3",
       "year": "3rd year",
-      "branch": "ECE"
+      "branch": "ECE",
+      "college": "Lakeview Engineering College",
+      "passOut": 2028
     },
     {
       "id": "I22",
@@ -263,7 +305,9 @@
       "handle": "navya-sharma",
       "mentorId": "M1",
       "year": "2nd year",
-      "branch": "CSE"
+      "branch": "CSE",
+      "college": "Northfield University",
+      "passOut": 2029
     },
     {
       "id": "I23",
@@ -271,7 +315,9 @@
       "handle": "atharv-kulkarni",
       "mentorId": "M2",
       "year": "3rd year",
-      "branch": "CSE"
+      "branch": "CSE",
+      "college": "Hillcrest College of Engineering",
+      "passOut": 2028
     },
     {
       "id": "I24",
@@ -279,7 +325,9 @@
       "handle": "pari-chopra",
       "mentorId": "M3",
       "year": "2nd year",
-      "branch": "IT"
+      "branch": "IT",
+      "college": "Eastbrook Institute",
+      "passOut": 2029
     },
     {
       "id": "I25",
@@ -287,7 +335,9 @@
       "handle": "dhruv-mehta",
       "mentorId": "M1",
       "year": "3rd year",
-      "branch": "IT"
+      "branch": "IT",
+      "college": "Riverside Institute of Technology",
+      "passOut": 2028
     },
     {
       "id": "I26",
@@ -295,7 +345,9 @@
       "handle": "riya-pillai",
       "mentorId": "M2",
       "year": "2nd year",
-      "branch": "CSE"
+      "branch": "CSE",
+      "college": "Lakeview Engineering College",
+      "passOut": 2029
     },
     {
       "id": "I27",
@@ -303,7 +355,9 @@
       "handle": "yash-bose",
       "mentorId": "M3",
       "year": "4th year",
-      "branch": "CSE"
+      "branch": "CSE",
+      "college": "Northfield University",
+      "passOut": 2027
     },
     {
       "id": "I28",
@@ -311,7 +365,9 @@
       "handle": "aisha-hegde",
       "mentorId": "M1",
       "year": "3rd year",
-      "branch": "ECE"
+      "branch": "ECE",
+      "college": "Hillcrest College of Engineering",
+      "passOut": 2028
     },
     {
       "id": "I29",
@@ -319,7 +375,9 @@
       "handle": "neel-reddy",
       "mentorId": "M2",
       "year": "4th year",
-      "branch": "CSE"
+      "branch": "CSE",
+      "college": "Palm Grove Technical University",
+      "passOut": 2027
     },
     {
       "id": "I30",
@@ -327,7 +385,9 @@
       "handle": "zoya-qureshi",
       "mentorId": "M3",
       "year": "3rd year",
-      "branch": "CSE"
+      "branch": "CSE",
+      "college": "Riverside Institute of Technology",
+      "passOut": 2028
     },
     {
       "id": "I31",
@@ -335,7 +395,9 @@
       "handle": "om-naidu",
       "mentorId": "M1",
       "year": "3rd year",
-      "branch": "CSE"
+      "branch": "CSE",
+      "college": "Lakeview Engineering College",
+      "passOut": 2028
     },
     {
       "id": "I32",
@@ -343,7 +405,9 @@
       "handle": "kavya-nair",
       "mentorId": "M2",
       "year": "4th year",
-      "branch": "IT"
+      "branch": "IT",
+      "college": "Northfield University",
+      "passOut": 2027
     },
     {
       "id": "I33",
@@ -351,7 +415,9 @@
       "handle": "arnav-das",
       "mentorId": "M3",
       "year": "3rd year",
-      "branch": "ECE"
+      "branch": "ECE",
+      "college": "Eastbrook Institute",
+      "passOut": 2028
     },
     {
       "id": "I34",
@@ -359,7 +425,9 @@
       "handle": "nisha-patel",
       "mentorId": "M1",
       "year": "3rd year",
-      "branch": "CSE"
+      "branch": "CSE",
+      "college": "Palm Grove Technical University",
+      "passOut": 2028
     },
     {
       "id": "I35",
@@ -367,7 +435,9 @@
       "handle": "shaurya-kapoor",
       "mentorId": "M2",
       "year": "2nd year",
-      "branch": "ECE"
+      "branch": "ECE",
+      "college": "Riverside Institute of Technology",
+      "passOut": 2029
     },
     {
       "id": "I36",
@@ -375,7 +445,9 @@
       "handle": "lavanya-joshi",
       "mentorId": "M3",
       "year": "3rd year",
-      "branch": "CSE"
+      "branch": "CSE",
+      "college": "Lakeview Engineering College",
+      "passOut": 2028
     },
     {
       "id": "I37",
@@ -383,7 +455,9 @@
       "handle": "aryan-menon",
       "mentorId": "M1",
       "year": "4th year",
-      "branch": "CSE"
+      "branch": "CSE",
+      "college": "Hillcrest College of Engineering",
+      "passOut": 2027
     },
     {
       "id": "I38",
@@ -391,7 +465,9 @@
       "handle": "prisha-saxena",
       "mentorId": "M2",
       "year": "3rd year",
-      "branch": "CSE"
+      "branch": "CSE",
+      "college": "Eastbrook Institute",
+      "passOut": 2028
     },
     {
       "id": "I39",
@@ -399,7 +475,9 @@
       "handle": "harsh-verma",
       "mentorId": "M3",
       "year": "3rd year",
-      "branch": "CSE"
+      "branch": "CSE",
+      "college": "Palm Grove Technical University",
+      "passOut": 2028
     },
     {
       "id": "I40",
@@ -407,7 +485,9 @@
       "handle": "tanvi-iyer",
       "mentorId": "M1",
       "year": "4th year",
-      "branch": "CSE"
+      "branch": "CSE",
+      "college": "Riverside Institute of Technology",
+      "passOut": 2027
     },
     {
       "id": "I41",
@@ -415,7 +495,9 @@
       "handle": "rehan-shetty",
       "mentorId": "M2",
       "year": "2nd year",
-      "branch": "ECE"
+      "branch": "ECE",
+      "college": "Northfield University",
+      "passOut": 2029
     },
     {
       "id": "I42",
@@ -423,7 +505,9 @@
       "handle": "ishita-thomas",
       "mentorId": "M3",
       "year": "4th year",
-      "branch": "IT"
+      "branch": "IT",
+      "college": "Hillcrest College of Engineering",
+      "passOut": 2027
     },
     {
       "id": "I43",
@@ -431,7 +515,9 @@
       "handle": "siddharth-rao",
       "mentorId": "M1",
       "year": "3rd year",
-      "branch": "IT"
+      "branch": "IT",
+      "college": "Eastbrook Institute",
+      "passOut": 2028
     },
     {
       "id": "I44",
@@ -439,7 +525,9 @@
       "handle": "pooja-gupta",
       "mentorId": "M2",
       "year": "3rd year",
-      "branch": "IT"
+      "branch": "IT",
+      "college": "Palm Grove Technical University",
+      "passOut": 2028
     },
     {
       "id": "I45",
@@ -447,7 +535,9 @@
       "handle": "varun-banerjee",
       "mentorId": "M3",
       "year": "3rd year",
-      "branch": "CSE"
+      "branch": "CSE",
+      "college": "Lakeview Engineering College",
+      "passOut": 2028
     },
     {
       "id": "I46",
@@ -455,7 +545,9 @@
       "handle": "sneha-sharma",
       "mentorId": "M1",
       "year": "2nd year",
-      "branch": "CSE"
+      "branch": "CSE",
+      "college": "Northfield University",
+      "passOut": 2029
     },
     {
       "id": "I47",
@@ -463,7 +555,9 @@
       "handle": "karthik-kulkarni",
       "mentorId": "M2",
       "year": "4th year",
-      "branch": "ECE"
+      "branch": "ECE",
+      "college": "Hillcrest College of Engineering",
+      "passOut": 2027
     },
     {
       "id": "I48",
@@ -471,7 +565,9 @@
       "handle": "divya-chopra",
       "mentorId": "M3",
       "year": "3rd year",
-      "branch": "ECE"
+      "branch": "ECE",
+      "college": "Eastbrook Institute",
+      "passOut": 2028
     }
   ],
   "submissions": [

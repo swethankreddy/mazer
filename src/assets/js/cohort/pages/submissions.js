@@ -1,41 +1,36 @@
-// Submissions: the full list. State lives in the URL; data from GET /submissions.
+// Submissions: the full list. State lives in the URL; data from GET /submissions; columns from ui.json.
 import { api } from '../api/client.js'
 import { $, $$, html, setHTML, debounce } from '../core/dom.js'
-import { when, waitShort, plural } from '../core/format.js'
+import { plural } from '../core/format.js'
 import { readParams, writeParams, toQuery } from '../core/url.js'
 import { ready } from '../core/boot.js'
-import { statusBadge, STATUS } from '../components/status.js'
+import { loadSpec, renderHead, renderRows } from '../core/spec.js'
+import { STATUS } from '../components/status.js'
 import { skeletonRows, emptyRow, errorRow } from '../components/states.js'
 import { openReview } from '../components/review.js'
 import { bindRowKeys } from '../components/rows.js'
 import { toast } from '../components/toast.js'
 
 const DEFAULTS = { q: '', status: 'all', task: '', mentor: '', sort: 'wait', dir: 'desc', page: 1 }
-const COLS = 8
 const deep = new URLSearchParams(location.search).get('review')
 let state = readParams(DEFAULTS)
 let seq = 0
+let cols = []
 const rows = $('#rows')
 
 function syncControls() {
   $('#f-q').value = state.q
   $('#f-task').value = state.task
   $('#f-mentor').value = state.mentor
-  const radio = $(`input[name="status"][value="${state.status}"]`) || $('#s-all')
-  radio.checked = true
-  $$('th[data-sort]').forEach((th) => {
-    if (th.dataset.sort === state.sort) th.setAttribute('aria-sort', state.dir === 'asc' ? 'ascending' : 'descending')
-    else th.removeAttribute('aria-sort')
-    const icon = th.querySelector('i')
-    icon.className = `bi ${th.dataset.sort === state.sort ? (state.dir === 'asc' ? 'bi-arrow-up' : 'bi-arrow-down') : 'bi-arrow-down-up'}`
-  })
+  ;($(`input[name="status"][value="${state.status}"]`) || $('#s-all')).checked = true
+  setHTML($('#head'), renderHead(cols, { key: state.sort, dir: state.dir }))
 }
 
 async function load() {
   const mine = ++seq
   writeParams(state, DEFAULTS)
   syncControls()
-  setHTML(rows, skeletonRows(8, COLS))
+  setHTML(rows, skeletonRows(8, cols.length))
   try {
     const res = await api.get(`/submissions?${toQuery({ ...state, per: 20 })}`)
     if (mine !== seq) return // a newer request superseded this one
@@ -43,22 +38,14 @@ async function load() {
     const filtered = state.q || state.task || state.mentor
     $('#result').textContent = `${plural(res.total, 'submission')}${filtered ? ' match' : ''}`
     if (!res.items.length) {
-      setHTML(rows, emptyRow(COLS, filtered || state.status !== 'all' ? 'Nothing matches these filters.' : 'No submissions yet.', filtered || state.status !== 'all' ? 'Clear filters' : ''))
+      const narrowed = filtered || state.status !== 'all'
+      setHTML(rows, emptyRow(cols.length, narrowed ? 'Nothing matches these filters.' : 'No submissions yet.', narrowed ? 'Clear filters' : ''))
     } else {
-      setHTML(rows, html`${res.items.map((s, i) => html`<tr data-id="${s.id}" tabindex="${i === 0 ? 0 : -1}" aria-selected="false">
-        <td class="id cc-m-c">${s.id}</td>
-        <td class="who cc-m-a">${s.intern.name}</td>
-        <td class="muted cc-m-hide">${s.task.title}</td>
-        <td class="muted cc-hide-lg cc-m-hide">${s.mentor}</td>
-        <td class="muted cc-m-hide">${when(s.submittedAt)}</td>
-        <td class="num cc-m-hide">${s.score ?? '–'}</td>
-        <td class="num cc-m-d ${(s.status === 'rev' || s.status === 'due') && s.waitH >= 72 ? 'late' : s.status === 'chg' ? 'muted' : ''}">${s.status === 'apv' ? '–' : waitShort(s.waitH)}</td>
-        <td class="cc-m-b">${statusBadge(s.status)}</td>
-      </tr>`)}`)
+      setHTML(rows, renderRows(cols, res.items))
     }
     renderPager(res)
   } catch (err) {
-    if (mine === seq) { setHTML(rows, errorRow(COLS, err.message)); setHTML($('#pages'), ''); $('#range').textContent = '' }
+    if (mine === seq) { setHTML(rows, errorRow(cols.length, err.message)); setHTML($('#pages'), ''); $('#range').textContent = '' }
   }
 }
 
@@ -109,10 +96,13 @@ $('#f-q').addEventListener('input', debounce((e) => set({ q: e.target.value.trim
 $('#f-task').addEventListener('change', (e) => set({ task: e.target.value }))
 $('#f-mentor').addEventListener('change', (e) => set({ mentor: e.target.value }))
 $$('input[name="status"]').forEach((r) => r.addEventListener('change', () => set({ status: r.value })))
-$$('th[data-sort] button').forEach((b) => b.addEventListener('click', () => {
-  const key = b.closest('th').dataset.sort
+$('#head').addEventListener('click', (e) => {
+  const th = e.target.closest('th[data-sort]')
+  if (!th) return
+  const key = th.dataset.sort
   set({ sort: key, dir: state.sort === key && state.dir === 'desc' ? 'asc' : 'desc' })
-}))
+  $(`th[data-sort="${key}"] button`)?.focus()
+})
 $('#pages').addEventListener('click', (e) => {
   const a = e.target.closest('[data-page]')
   if (!a) return
@@ -120,7 +110,7 @@ $('#pages').addEventListener('click', (e) => {
   if (a.closest('.disabled, .active')) return
   state.page = +a.dataset.page
   load()
-  $('.cc-sheet').scrollIntoView({ block: 'start' })
+  $('.cc-page').scrollIntoView({ block: 'start' })
 })
 rows.addEventListener('click', (e) => {
   const action = e.target.closest('[data-action]')?.dataset.action
@@ -136,11 +126,15 @@ $('#export').addEventListener('click', exportCsv)
 ;(async () => {
   await ready
   try {
-    const meta = await api.get('/meta')
+    const [spec, meta] = await Promise.all([loadSpec(), api.get('/meta')])
+    cols = spec.tables.submissions
     setHTML($('#f-task'), html`<option value="">All tasks</option>${meta.tasks.map((t) => html`<option value="${t.id}">${t.id} ${t.title}</option>`)}`)
     setHTML($('#f-mentor'), html`<option value="">All mentors</option>${meta.mentors.map((m) => html`<option value="${m.id}">${m.name}</option>`)}`)
     $('#sub-summary').textContent = `${meta.cohort.batch} batch, ${plural(meta.counts.all, 'hand-in')} across ${meta.tasks.length} tasks`
-  } catch { /* filters stay at "All"; the list below shows its own error */ }
+  } catch (err) {
+    setHTML(rows, errorRow(1, err.message))
+    return
+  }
   load()
   if (deep) openReview(deep, { onChange: load })
 })()

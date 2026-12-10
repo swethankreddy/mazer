@@ -46,6 +46,12 @@ const first = ['Aarav','Diya','Ishaan','Ananya','Kabir','Meera','Vivaan','Saanvi
 const last = ['Mehta','Nair','Verma','Sharma','Reddy','Joshi','Rao','Pillai','Das','Iyer','Kulkarni','Qureshi','Menon','Gupta','Bose','Patel','Shetty','Chopra','Naidu','Saxena','Banerjee','Hegde','Kapoor','Thomas']
 const slug = (s) => s.toLowerCase().replace(/[^a-z]+/g, '-')
 
+// College and pass-out year mirror the fields on KeshavSoft's intern registration form.
+// College names are fictional. Derived from the index so the random sequence (and every
+// other value in the file) stays the same.
+const COLLEGES = ['Riverside Institute of Technology', 'Lakeview Engineering College', 'Northfield University', 'Hillcrest College of Engineering', 'Eastbrook Institute', 'Palm Grove Technical University']
+const PASS_OUT = { '2nd year': 2029, '3rd year': 2028, '4th year': 2027 }
+
 const interns = first.map((f, i) => {
   const name = `${f} ${last[(i * 7) % last.length]}`
   return {
@@ -56,8 +62,9 @@ const interns = first.map((f, i) => {
     year: pick(['2nd year', '3rd year', '3rd year', '4th year']),
     branch: pick(['CSE', 'CSE', 'IT', 'ECE']),
     strength: Math.round(between(0.4, 1) * 100) / 100,
+    college: COLLEGES[(i * 7 + Math.floor(i / 4)) % COLLEGES.length],
   }
-})
+}).map((i) => ({ ...i, passOut: PASS_OUT[i.year] }))
 
 const CRITERIA = ['layout', 'data', 'responsive', 'code', 'readme']
 const notesGood = ['Clean structure and it works on a phone. Nice README.', 'Good use of the grid. Keep the commit messages this clear.', 'Solid. The empty and error states are a nice touch.', 'Well done. Small nit: alt text on two images.']

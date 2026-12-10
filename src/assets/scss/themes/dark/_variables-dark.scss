@@ -110,23 +110,23 @@ $accordion-button-active-icon-dark:  url("data:image/svg+xml,<svg xmlns='http://
 // scss-docs-end sass-dark-mode-vars
 
 
-$sidebar-bg:                #111317;
-$sidebar-link-color:        #B4B8C0;
-$sidebar-link-hover-bg:         #1C1F25;
+$sidebar-bg:                #14171E;
+$sidebar-link-color:        #B6BAC5;
+$sidebar-link-hover-bg:         #1B1E25;
 $sidebar-link-hover-color:      #fff;
 $sidebar-submenu-color:         $sidebar-link-color;
 $sidebar-submenu-hover-color:   $white;
-$sidebar-border-color:          #2C3038;
-$sidebar-title-color:           #8D929C;
+$sidebar-border-color:          #272A32;
+$sidebar-title-color:           #9A9EA9;
 
 $card-box-shadow:                   -8px 12px 18px 0 rgba(25,42,70,.13);
 
 // Body
-$body-bg:                   #15171B;
-$body-color:                #E7E8EA;
+$body-bg:                   #0C0E14;
+$body-color:                #EFF0F4;
 
 // Pages
-$page-auth-bg:          #15171B;
+$page-auth-bg:          #0C0E14;
 $page-auth-right-bg:    linear-gradient(90deg, #15171B, #15171B) !default;
 $page-error-bg:         $body-bg;
 

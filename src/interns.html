@@ -4,14 +4,24 @@
 {% extends 'src/layouts/master.html' %}
 
 {% block content %}
-<div class="page-content">
-    <div class="cc-sheet">
-        <header class="cc-head">
-            <div class="cc-head-main">
-                <h1>Interns<small id="int-summary">Everyone in this batch, task by task</small></h1>
-            </div>
-        </header>
+<div class="page-content cc-page">
+    <header class="cc-page-head">
+        <div>
+            <h1>Interns</h1>
+            <p class="cc-sub" id="int-summary">Everyone in this batch, task by task</p>
+        </div>
+    </header>
 
+    <section class="cc-card" aria-label="Intern roster">
+        <div class="cc-card-head">
+            <div class="cc-legend" aria-hidden="true">
+                <span><i style="background:var(--cc-apv-bg);box-shadow:inset 0 0 0 1px var(--cc-apv-dot)"></i>Approved</span>
+                <span><i style="background:var(--cc-rev-bg);box-shadow:inset 0 0 0 1px var(--cc-rev-dot)"></i>In review</span>
+                <span><i style="background:var(--cc-chg-bg);box-shadow:inset 0 0 0 1px var(--cc-chg-dot)"></i>Changes requested</span>
+                <span><i style="background:var(--cc-due-bg);box-shadow:inset 0 0 0 1px var(--cc-due-dot)"></i>Overdue</span>
+                <span><i style="box-shadow:inset 0 0 0 1px var(--cc-border-strong)"></i>Not due yet</span>
+            </div>
+        </div>
         <form class="cc-toolbar" role="search" onsubmit="return false">
             <div class="cc-search">
                 <i class="bi bi-search" aria-hidden="true"></i>
@@ -20,26 +30,18 @@
             </div>
             <label class="visually-hidden" for="f-mentor">Mentor</label>
             <select class="form-select" id="f-mentor"><option value="">All mentors</option></select>
+            <label class="visually-hidden" for="f-college">College</label>
+            <select class="form-select" id="f-college"><option value="">All colleges</option></select>
             <span class="cc-result" id="result" aria-live="polite"></span>
         </form>
-
         <div class="table-responsive">
             <table class="cc-chart" aria-describedby="result">
                 <caption class="visually-hidden">Interns. Column headers sort the list.</caption>
-                <thead><tr>
-                    <th scope="col" data-sort="name"><button type="button" class="cc-sort">Intern<i class="bi bi-arrow-down-up" aria-hidden="true"></i></button></th>
-                    <th scope="col" data-sort="mentor" class="cc-hide-lg"><button type="button" class="cc-sort">Mentor<i class="bi bi-arrow-down-up" aria-hidden="true"></i></button></th>
-                    <th scope="col">Tasks T1–T6</th>
-                    <th scope="col" class="num" data-sort="approved"><button type="button" class="cc-sort">Approved<i class="bi bi-arrow-down-up" aria-hidden="true"></i></button></th>
-                    <th scope="col" class="num" data-sort="overdue"><button type="button" class="cc-sort">Overdue<i class="bi bi-arrow-down-up" aria-hidden="true"></i></button></th>
-                    <th scope="col" class="num" data-sort="score"><button type="button" class="cc-sort">Average<i class="bi bi-arrow-down-up" aria-hidden="true"></i></button></th>
-                    <th scope="col" class="cc-hide-lg">Last hand-in</th>
-                </tr></thead>
+                <thead id="head"></thead>
                 <tbody id="rows"></tbody>
             </table>
         </div>
-        <footer class="cc-foot"><span>Each cell is one task: APV approved, REV in review, CHG changes requested, DUE overdue, dashed not due yet.</span></footer>
-    </div>
+    </section>
 </div>
 {% include 'src/partials/cohort-overlays.html' %}
 {% endblock %}

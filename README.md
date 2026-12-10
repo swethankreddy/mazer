@@ -13,7 +13,7 @@ All names and data are fictional. Nothing here is an official KeshavSoft product
 | Brief | Where |
 |---|---|
 | Fork Mazer and customise the UI (theme, layout, new components) | Theme in Mazer's own SCSS variables; five new screens; review drawer, profile drawer, toast, status badges, task strip, lateness scale |
-| Bind components to `data.json` or API endpoints | `src/assets/static/data/data.json`, served through `api/client.js` and `api/mock.js` (REST routes), switchable to a remote URL |
+| Bind components to `data.json` or API endpoints | `src/assets/static/data/data.json`, served through `api/client.js` and `api/mock.js` (REST routes), switchable to a remote URL. Table columns and stat cards are also bound to a JSON spec, `ui.json`. |
 | Bootstrap 5, ES6, responsive | Bootstrap offcanvas, btn-group, pagination and forms; ES modules with no framework; tested at 1440, 1280, 1024 and 390 px, light and dark |
 | README with changes, setup and logic | This file |
 
@@ -36,7 +36,7 @@ npm run seed         # optional: regenerate data.json (same seed gives the same 
 |---|---|---|
 | `index.html` Overview | The review chart: totals, review queue, interns at risk on a 0–7 day scale, submissions per day. **N** opens the oldest waiting submission. | `GET /overview`, `GET /submissions` |
 | `submissions.html` | Every hand-in. Search, task and mentor filters, status tabs with counts, sortable columns, 20 per page, CSV export. Filters live in the URL, so a view can be shared. | `GET /submissions?…` |
-| `interns.html` | Roster with a cell per task (approved, in review, changes, overdue, not due). A row opens the intern's profile with their history and latest feedback. | `GET /interns`, `GET /interns/:id` |
+| `interns.html` | Roster with a cell per task (approved, in review, changes, overdue, not due), filtered by mentor or college. A row opens the intern's profile with their history and latest feedback. | `GET /interns`, `GET /interns/:id` |
 | `tasks.html` | The six tasks with hand-ins, waiting, overdue, pass rate and average. A row opens its submissions. | `GET /tasks` |
 | `settings.html` | Data source (sample or remote URL), simulated delay and failures, discard local reviews, the API contract. | `localStorage` |
 | `template-dashboard.html` | Mazer's original dashboard, kept for reference. The rest of Mazer's demo pages are under "Template reference" in the sidebar. | — |
@@ -61,7 +61,9 @@ page module (pages/*.js)
          └─ source = remote → fetch(baseURL + path), JSON, readable errors
 ```
 
-Pages never know which source they are using. Every list has a loading skeleton, an empty state and an error state with **Try again**. To see them, set a delay or a failure rate in Settings.
+Pages never know which source they are using.
+
+The layout is data too. `assets/static/data/ui.json` lists the stat cards and every table's columns (label, cell type, field path, sort key, where it goes on a phone). `core/spec.js` renders them. Adding, removing or reordering a column is a JSON edit. This follows the same idea as KeshavSoft's own `json-to-dom` packages: describe the UI in JSON, render it in one place. Every list has a loading skeleton, an empty state and an error state with **Try again**. To see them, set a delay or a failure rate in Settings.
 
 Times are computed against `cohort.asOf` in the data (11 Dec 2026, 09:40 IST), so the sample reads the same whenever it is opened.
 
@@ -75,25 +77,27 @@ All endpoints return JSON. A backend serving these replaces the mock with no fro
 | GET | `/submissions?q&status&task&mentor&sort&dir&page&per` | `{ items, total, page, pages, per, counts }` |
 | GET | `/submissions/:id` | one submission plus the rubric `criteria` |
 | PATCH | `/submissions/:id` | body `{ status, scores, feedback }`, returns the updated submission |
-| GET | `/interns?q&mentor&sort&dir` | `{ items, total }` with per-task progress |
+| GET | `/interns?q&mentor&college&sort&dir` | `{ items, total }` with per-task progress |
 | GET | `/interns/:id` | intern plus their submissions |
 | GET | `/tasks` | tasks with counts, passRate, avgScore |
-| GET | `/meta` | cohort, mentors, tasks, criteria, status counts |
+| GET | `/meta` | cohort, mentors, tasks, criteria, colleges, status counts |
 
 ### data.json
 
-`scripts/seed.mjs` writes it from a fixed seed: 48 interns, 3 mentors, 6 tasks, 5 rubric criteria and about 200 submissions with statuses `rev` (in review), `apv` (approved), `chg` (changes requested) and `due` (overdue, nothing submitted). Repository and live-site links point at `example.org`.
+`scripts/seed.mjs` writes it from a fixed seed: 48 interns, 3 mentors, 6 tasks, 5 rubric criteria and 200 submissions with statuses `rev` (in review), `apv` (approved), `chg` (changes requested) and `due` (overdue, nothing submitted). Interns carry the fields from a real internship registration form (college, pass-out year, branch, year); college names are fictional. Repository and live-site links point at `example.org`.
+
+Each top-level array (`interns`, `mentors`, `tasks`, `submissions`) is treated as a table. The mock reads them through a small `table()` helper with the same verbs as KeshavSoft's file-based JSON store, `@keshavsoft/kschema` (`get`, `findByPk`, `filterByColumns`), so the same data could move behind a kschema or json-api-builder backend.
 
 ## What changed in Mazer
 
 | File | Change |
 |---|---|
-| `src/assets/scss/_variables.scss` | Palette (paper `#FBFBF8`, ink `#1B1E24`, coach blue `#24478F`, status colours), Public Sans, sidebar colours |
+| `src/assets/scss/_variables.scss` | Palette (canvas `#F8F9FD`, text `#1A1F2B`, iris accent `#5454DE`, status colours), Geist, 10px radius, white sidebar |
 | `src/assets/scss/themes/dark/_variables-dark.scss` | Matching dark values |
 | `src/assets/scss/themes/dark/app-dark.scss` | Imports the product rules again inside `html[data-bs-theme="dark"]`, because Mazer re-emits Bootstrap there with higher specificity |
-| `src/assets/scss/_fonts.scss` | Nunito replaced by self-hosted Public Sans (variable woff2) |
-| `src/assets/scss/components/_sidebar.scss` | Quieter sidebar: smaller titles, outlined active item instead of a filled blue one, faster transitions |
-| `src/assets/scss/cohort/_tokens.scss`, `_cohort.scss` | New: CSS custom properties for light and dark, and all product components |
+| `src/assets/scss/_fonts.scss` | Nunito replaced by self-hosted Geist (variable woff2) |
+| `src/assets/scss/components/_sidebar.scss` | Quieter sidebar: smaller titles, softer active item, faster transitions |
+| `src/assets/scss/cohort/_tokens.scss`, `_cohort.scss` | New: generated colour tokens for light and dark, and all product components (page heads, stat cards, cards, segmented filters, pills, avatars, drawers) |
 | `src/assets/scss/app.scss` | Imports the two files above |
 | `src/layouts/sidebar.html` | Text brand instead of the logo image; count badge for items with a `count` key; label on the theme switch |
 | `src/sidebar-items.json` | Product menu first; Mazer's demo menu kept under "Template reference" |
@@ -103,14 +107,16 @@ All endpoints return JSON. A backend serving these replaces the mock with no fro
 | `src/submissions.html`, `interns.html`, `tasks.html`, `settings.html` | New pages, each extending Mazer's `master.html` |
 | `src/assets/js/cohort/` | New: `api/` (client, mock, settings), `core/` (DOM helpers with HTML escaping, formatting, URL state, boot), `components/`, `pages/` |
 | `src/assets/static/data/data.json` | New sample data |
+| `src/assets/static/data/ui.json` | New: JSON spec for stat cards and table columns |
 | `scripts/seed.mjs` | New data generator |
 
 Mazer's own JavaScript, build and demo pages are unchanged.
 
 ## Decisions
 
-- **One look, borrowed from a printed reservation chart.** A coach-blue header band, ruled rows with green-bar banding on every second group of three, and short status codes. It suits a screen whose job is to read down a list and act on one row.
-- **Status is never colour alone.** Every badge carries an icon, a code (APV, REV, CHG, DUE) and a word. The palette was checked for colour-blind separation in both themes.
+- **Calm, light and current.** A slightly cool canvas, white cards, one iris accent and soft status pills. Titles sit on the page rather than in a coloured band, so the eye goes straight to the numbers and the queue.
+- **Colour built, not picked.** The palette was generated in OKLCH so lightness steps look even across hues, and greys are tinted toward the accent. Every text and background pair passes WCAG AA in both themes (lowest 4.5:1, most above 5:1), and the four status colours pass a colour-blind separation check (deuteranopia ΔE 13.7 light, 10.0 dark).
+- **Status is never colour alone.** Every pill carries an icon and a word. Initials avatars use six identity tints that are separate from the status colours.
 - **Hard to make a mistake.** Approve is disabled until the rubric is complete. Request changes asks for a note. Every decision can be undone from the toast.
 - **Plain ES modules, no framework.** The brief is about Bootstrap 5 and ES6, so the product code is small modules over Mazer's existing Bootstrap bundle. `html\`\`` escapes every value, so names and feedback can't inject markup.
 - **Motion is short and only where something changes.** The drawer slides in 280 ms, toasts fade in 200 ms and buttons press to 98%. Hover effects only apply to mouse pointers, and reduced-motion is respected.
@@ -125,5 +131,5 @@ Mazer's own JavaScript, build and demo pages are unchanged.
 ## Credits
 
 - [Mazer](https://github.com/zuramai/mazer) by zuramai, MIT licence.
-- [Public Sans](https://public-sans.digital.gov), SIL Open Font Licence 1.1.
+- [Geist](https://github.com/vercel/geist-font), SIL Open Font Licence 1.1.
 - Bootstrap 5, Bootstrap Icons and ApexCharts, as bundled with Mazer.

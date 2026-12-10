@@ -1,0 +1,47 @@
+{
+  "about": "Screen specs for Cohort Console. core/spec.js renders these into Bootstrap markup. Columns: key (sort key), label, cell (renderer), field or name/sub (paths into the row; {path} interpolates), align num, sortable, hideBelow lg (hidden under 1400px), mobile a|b|c|d|hide (slot in the stacked phone row).",
+  "overview": {
+    "stats": [
+      { "label": "Awaiting review", "value": "totals.waiting", "icon": "hourglass-split", "tone": "rev", "href": "submissions.html?status=rev", "note": "Oldest waiting {oldest}" },
+      { "label": "Approved this week", "value": "totals.approvedThisWeek", "icon": "check2-circle", "tone": "apv", "href": "submissions.html?status=apv&sort=submitted", "note": "Since Monday" },
+      { "label": "Average score", "value": "totals.avgScore", "suffix": "/ 10", "icon": "star", "tone": "chg", "href": "interns.html?sort=score&dir=desc", "note": "Across every reviewed hand-in" },
+      { "label": "Overdue", "value": "totals.overdue", "icon": "exclamation-circle", "tone": "due", "href": "submissions.html?status=due", "note": "Past the deadline, nothing handed in" }
+    ]
+  },
+  "tables": {
+    "queue": [
+      { "key": "intern", "label": "Intern", "cell": "person", "name": "intern.name", "sub": "{id}", "mobile": "a" },
+      { "key": "task", "label": "Task", "cell": "text", "field": "task.title", "mobile": "c" },
+      { "key": "submitted", "label": "Submitted", "cell": "when", "field": "submittedAt", "hideBelow": "lg", "mobile": "hide" },
+      { "key": "wait", "label": "Waiting", "cell": "wait", "align": "num", "mobile": "d" },
+      { "key": "status", "label": "Status", "cell": "status", "field": "status", "mobile": "b" }
+    ],
+    "submissions": [
+      { "key": "intern", "label": "Intern", "cell": "person", "name": "intern.name", "sub": "{id}", "sortable": true, "mobile": "a" },
+      { "key": "task", "label": "Task", "cell": "text", "field": "task.title", "sortable": true, "mobile": "c" },
+      { "key": "mentor", "label": "Mentor", "cell": "text", "field": "mentor", "hideBelow": "lg", "mobile": "hide" },
+      { "key": "submitted", "label": "Submitted", "cell": "when", "field": "submittedAt", "sortable": true, "mobile": "hide" },
+      { "key": "score", "label": "Score", "cell": "number", "field": "score", "align": "num", "sortable": true, "mobile": "hide" },
+      { "key": "wait", "label": "Waiting", "cell": "wait", "align": "num", "sortable": true, "mobile": "d" },
+      { "key": "status", "label": "Status", "cell": "status", "field": "status", "sortable": true, "mobile": "b" }
+    ],
+    "interns": [
+      { "key": "name", "label": "Intern", "cell": "person", "name": "name", "sub": "{college}", "sortable": true, "mobile": "a" },
+      { "key": "mentor", "label": "Mentor", "cell": "text", "field": "mentor", "sortable": true, "hideBelow": "lg", "mobile": "hide" },
+      { "key": "progress", "label": "Tasks T1–T6", "cell": "berths", "field": "progress", "mobile": "c" },
+      { "key": "approved", "label": "Approved", "cell": "number", "field": "approved", "align": "num", "sortable": true, "mobile": "hide" },
+      { "key": "overdue", "label": "Overdue", "cell": "number", "field": "overdue", "align": "num", "sortable": true, "tone": "late", "mobile": "hide" },
+      { "key": "score", "label": "Average", "cell": "number", "field": "avgScore", "align": "num", "sortable": true, "mobile": "b" },
+      { "key": "passOut", "label": "Pass-out", "cell": "text", "field": "passOut", "hideBelow": "lg", "mobile": "hide" }
+    ],
+    "tasks": [
+      { "key": "task", "label": "Task", "cell": "title", "name": "title", "prefix": "id", "sub": "Week {week}, {skill}", "mobile": "a" },
+      { "key": "deadline", "label": "Deadline", "cell": "date", "field": "deadline", "openFlag": "open", "mobile": "c" },
+      { "key": "submitted", "label": "Handed in", "cell": "fraction", "field": "submitted", "of": "interns", "align": "num", "mobile": "hide" },
+      { "key": "waiting", "label": "Waiting", "cell": "number", "field": "counts.rev", "align": "num", "mobile": "hide" },
+      { "key": "overdue", "label": "Overdue", "cell": "number", "field": "counts.due", "align": "num", "tone": "late", "mobile": "hide" },
+      { "key": "passRate", "label": "Pass rate", "cell": "percent", "field": "passRate", "align": "num", "mobile": "b" },
+      { "key": "avg", "label": "Average", "cell": "number", "field": "avgScore", "align": "num", "mobile": "d" }
+    ]
+  }
+}

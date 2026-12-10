@@ -1,39 +1,29 @@
-// Tasks: the programme catalogue with results. Data from GET /tasks.
+// Tasks: the programme catalogue with results. Data from GET /tasks; columns from ui.json.
 import { api } from '../api/client.js'
-import { $, html, setHTML } from '../core/dom.js'
-import { shortDate } from '../core/format.js'
+import { $, setHTML } from '../core/dom.js'
 import { ready } from '../core/boot.js'
+import { loadSpec, renderHead, renderRows } from '../core/spec.js'
 import { skeletonRows, errorRow } from '../components/states.js'
 import { bindRowKeys } from '../components/rows.js'
 
 const rows = $('#rows')
-const COLS = 8
+let cols = []
 const go = (tr) => { location.href = `submissions.html?task=${encodeURIComponent(tr.dataset.id)}` }
 
 async function load() {
-  setHTML(rows, skeletonRows(6, COLS))
+  setHTML(rows, skeletonRows(6, cols.length))
   try {
     const { items } = await api.get('/tasks')
     const open = items.filter((t) => t.open).length
     $('#task-summary').textContent = `${items.length} tasks, ${items.length - open} closed, ${open} still open`
-    setHTML(rows, html`${items.map((t, i) => html`<tr data-id="${t.id}" tabindex="${i === 0 ? 0 : -1}">
-      <td class="cc-m-a"><a class="cc-row-link who" href="submissions.html?task=${t.id}" tabindex="-1"><span class="id me-2">${t.id}</span>${t.title}</a><span class="d-block small text-body-secondary">Week ${t.week}</span></td>
-      <td class="muted cc-hide-lg cc-m-hide">${t.skill}</td>
-      <td class="muted cc-m-c">${shortDate(t.deadline)}${t.open ? ', open' : ''}</td>
-      <td class="num cc-m-hide">${t.submitted} / ${t.interns}</td>
-      <td class="num cc-m-hide">${t.counts.rev || '–'}</td>
-      <td class="num cc-m-hide ${t.counts.due ? 'late' : ''}">${t.counts.due || '–'}</td>
-      <td class="num cc-m-b">${t.passRate != null ? `${t.passRate}%` : '–'}</td>
-      <td class="num cc-m-d">${t.avgScore ?? '–'}</td>
-    </tr>`)}`)
+    setHTML(rows, renderRows(cols, items))
   } catch (err) {
-    setHTML(rows, errorRow(COLS, err.message))
+    setHTML(rows, errorRow(cols.length, err.message))
   }
 }
 
 rows.addEventListener('click', (e) => {
   if (e.target.closest('[data-action="retry"]')) return load()
-  if (e.target.closest('a')) return
   const tr = e.target.closest('tr[data-id]')
   if (tr) go(tr)
 })
@@ -42,5 +32,12 @@ bindRowKeys(rows, go)
 // Start-up (wrapped: the Mazer build targets browsers without top-level await)
 ;(async () => {
   await ready
+  try {
+    cols = (await loadSpec()).tables.tasks
+    setHTML($('#head'), renderHead(cols))
+  } catch (err) {
+    setHTML(rows, errorRow(1, err.message))
+    return
+  }
   load()
 })()
