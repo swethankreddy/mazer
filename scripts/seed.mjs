@@ -90,7 +90,7 @@ for (const task of tasks.slice(0, 5)) {
       let sub = new Date(+dl + lateness * H)
       if (sub > asOf) sub = new Date(+asOf - between(2, 30) * H)
       rec.submittedAt = iso(sub)
-      const reviewed = rand() < p.reviewed && +sub < +asOf - 6 * H
+      const reviewed = +sub < +asOf - 5 * 24 * H || (rand() < p.reviewed && +sub < +asOf - 6 * H)
       if (!reviewed) rec.status = 'rev'
       else {
         const scores = Object.fromEntries(CRITERIA.map((c) => [c, clamp(Math.round(0.6 + s * 1.8 + between(-0.8, 0.5)), 0, 2)]))
