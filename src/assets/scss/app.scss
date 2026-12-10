@@ -19,3 +19,6 @@ body .bi::before, [class^=bi-]::before, [class*=" bi-"]::before {
 
 // Mazer CSS
 @import "./mazer";
+
+// Cohort Console product styles (built on the tokens above)
+@import "./cohort/cohort";

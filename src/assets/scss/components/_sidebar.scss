@@ -42,10 +42,11 @@
     overflow-y: auto;
     background-color: $sidebar-bg;
     bottom: 0;
-    transition: left .7s cubic-bezier(0.22, 1, 0.36, 1);
+    border-right: 1px solid $sidebar-border-color;
+    transition: left .28s cubic-bezier(0.32, 0.72, 0, 1);
     .sidebar-header {
-        padding: 2rem 2rem 1rem;
-        font-size: 2rem;
+        padding: 1.5rem 1.25rem 1rem;
+        font-size: 1rem;
         font-weight: bold;
 
         img {
@@ -61,36 +62,36 @@
 
     .menu {
         padding-left: 0;
-        margin-top: 2rem;
-        padding: 0 2rem;
+        margin-top: .5rem;
+        padding: 0 1rem;
         font-weight: 600;
         .sidebar-title {
-            padding: 0 1rem;
-            margin: 1.5rem 0 1rem;
-            font-size: 1rem;
+            padding: 0 .75rem;
+            margin: 1.5rem 0 .5rem;
+            font-size: .75rem;
             list-style: none;
             font-weight: 600;
-            color:  $sidebar-link-color;
+            color:  $sidebar-title-color;
         }
         
         .sidebar-link {
             display: block;
-            padding: .7rem 1rem;
-            font-size: 1rem;
+            padding: .55rem .75rem;
+            font-size: .9375rem;
             display: flex;
             align-items: center;
-            border-radius: .5rem;
-            transition: all .5s;
+            border-radius: .25rem;
+            transition: background-color 150ms ease, color 150ms ease;
             text-decoration: none;
             color: $sidebar-link-color;
             svg,i {
-                color:#7c8db5;
+                color: inherit;
             }
             i:before {
                 vertical-align: top;
             }
             span {
-                margin-left: 1rem;
+                margin-left: .75rem;
             }
             &:hover {
                 background-color: $sidebar-link-hover-bg;
@@ -98,27 +99,28 @@
         }
         .sidebar-item {
             list-style: none;
-            margin-top: .5rem;
+            margin-top: 2px;
             position: relative;
             
             &.active {
                 &.has-sub {
                     .sidebar-link:after {
-                        content: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-down"><polyline points="6 9 12 15 18 9" style="fill:none;stroke:white;stroke-width:1"></polyline></svg>');
+                        content: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-down"><polyline points="6 9 12 15 18 9" style="fill:none;stroke:gray;stroke-width:1"></polyline></svg>');
                     }
                 }
                 >.sidebar-link {
-                    background-color: $primary;
+                    background-color: $body-bg;
+                    box-shadow: inset 0 0 0 1px $sidebar-border-color;
+                    color: $body-color;
                     span {
-                        color: #fff;
+                        color: $body-color;
                     }
                     svg,i {
-                        fill: white;
-                        color:white;
+                        color: $primary;
                     }
 
                     &.has-sub:after {
-                        content: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-down"><polyline points="6 9 12 15 18 9" style="fill:none;stroke:white;stroke-width:1"></polyline></svg>');
+                        content: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-down"><polyline points="6 9 12 15 18 9" style="fill:none;stroke:gray;stroke-width:1"></polyline></svg>');
                     }
                 }
             }
@@ -154,9 +156,8 @@
                     font-size: .85rem;
                     font-weight: 600;
                     letter-spacing: .5px;
-                    transition: all .3s;
+                    transition: color 150ms ease;
                     &:hover {
-                        margin-left: .3rem;
                         color: $sidebar-submenu-hover-color;
                     }
                 }

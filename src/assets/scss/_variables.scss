@@ -95,8 +95,8 @@ $btn-colors: (
 //
 // Settings for the `<body>` element.
 
-$body-bg: #f2f7ff !default;
-$body-color: #607080 !default;
+$body-bg: #FBFBF8 !default; // chart paper (Cohort Console)
+$body-color: #1B1E24 !default;
 $body-text-align: null !default;
 
 // Bootstrap Variables
@@ -157,24 +157,26 @@ $colors: (
 ) !default;
 // scss-docs-end colors-map
 
-$primary:       $blue !default;
+$primary:       #24478F !default; // coach blue
 $secondary:     $gray-600 !default;
-$success:       $green !default;
+$success:       #2E7D4F !default;
 $info:          $cyan !default;
-$warning:       $yellow !default;
-$danger:        $red !default;
+$warning:       #B7791F !default;
+$danger:        #B42318 !default;
 $light:         $gray-400 !default;
 $dark:          $body-bg;
 
 
 // Mazer Variables
 
-$sidebar-bg: #fff !default;
-$sidebar-link-color: #25396f !default;
-$sidebar-link-hover-bg:         rgb(240, 241, 245) !default;
-$sidebar-link-hover-color:      #25396f !default;
+$sidebar-bg: #F1F1EC !default;
+$sidebar-link-color: #4B515C !default;
+$sidebar-link-hover-bg:         #E6E6DF !default;
+$sidebar-link-hover-color:      #1B1E24 !default;
 $sidebar-submenu-color:         $sidebar-link-color !default;
 $sidebar-submenu-hover-color:   $primary !default;
+$sidebar-border-color:          #D8D9D2 !default;
+$sidebar-title-color:           #626873 !default;
 
 // Pages
 $page-auth-bg:   $white !default;
@@ -597,7 +599,7 @@ $aspect-ratios: (
 $font-family-sans-serif:      system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji" !default;
 $font-family-monospace:       SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !default;
 // stylelint-enable value-keyword-case
-$font-family-base:            "Nunito" !default;
+$font-family-base:            "Public Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif !default;
 $font-family-code:            var(--#{$variable-prefix}font-monospace) !default;
 
 // $font-size-root effects the value of `rem`, which is used for as well font sizes, paddings and margins
