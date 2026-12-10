@@ -10,7 +10,8 @@
     "rtl": "rtlcss -d \"dist/assets/compiled/css\" -e \".rtl.css\" && find . -type f -name '*.rtl.rtl.css' -delete",
     "prettify": "prettier --write 'dist/*.html'",
     "zip": "bestzip template.zip dist/*",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "seed": "node scripts/seed.mjs"
   },
   "author": "zuramai",
   "license": "MIT",
@@ -31,6 +32,7 @@
   },
   "dependencies": {
     "@ckeditor/ckeditor5-build-classic": "^32.0.0",
+    "@fontsource-variable/public-sans": "^5.3.1",
     "@fontsource/nunito": "^4.5.11",
     "@fortawesome/fontawesome-free": "^5.15.4",
     "@icon/dripicons": "^2.0.0-alpha.3",
