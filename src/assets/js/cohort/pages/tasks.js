@@ -39,5 +39,8 @@ rows.addEventListener('click', (e) => {
 })
 bindRowKeys(rows, go)
 
-await ready
-load()
+// Start-up (wrapped: the Mazer build targets browsers without top-level await)
+;(async () => {
+  await ready
+  load()
+})()

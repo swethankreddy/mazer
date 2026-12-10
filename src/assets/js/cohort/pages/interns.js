@@ -70,11 +70,14 @@ rows.addEventListener('click', (e) => {
 })
 bindRowKeys(rows, open)
 
-await ready
-try {
-  const meta = await api.get('/meta')
-  setHTML($('#f-mentor'), html`<option value="">All mentors</option>${meta.mentors.map((m) => html`<option value="${m.id}">${m.name}</option>`)}`)
-  $('#int-summary').textContent = `${meta.cohort.batch} batch, ${meta.mentors.length} mentors, week ${meta.cohort.currentWeek} of ${meta.cohort.weeks}`
-} catch { /* the list shows its own error */ }
-load()
-if (deep) openProfile(deep, { onChange: load })
+// Start-up (wrapped: the Mazer build targets browsers without top-level await)
+;(async () => {
+  await ready
+  try {
+    const meta = await api.get('/meta')
+    setHTML($('#f-mentor'), html`<option value="">All mentors</option>${meta.mentors.map((m) => html`<option value="${m.id}">${m.name}</option>`)}`)
+    $('#int-summary').textContent = `${meta.cohort.batch} batch, ${meta.mentors.length} mentors, week ${meta.cohort.currentWeek} of ${meta.cohort.weeks}`
+  } catch { /* the list shows its own error */ }
+  load()
+  if (deep) openProfile(deep, { onChange: load })
+})()

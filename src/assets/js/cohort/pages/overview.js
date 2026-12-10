@@ -106,9 +106,12 @@ document.addEventListener('keydown', (e) => {
   reviewNext({ onChange: refresh, trigger: $('#review-next') })
 })
 
-await ready
-refresh()
+// Start-up (wrapped: the Mazer build targets browsers without top-level await)
+;(async () => {
+  await ready
+  refresh()
 
-// Deep link: index.html?review=T3-014 opens that review straight away.
-const deep = new URLSearchParams(location.search).get('review')
-if (deep) openReview(deep, { onChange: refresh })
+  // Deep link: index.html?review=T3-014 opens that review straight away.
+  const deep = new URLSearchParams(location.search).get('review')
+  if (deep) openReview(deep, { onChange: refresh })
+})()

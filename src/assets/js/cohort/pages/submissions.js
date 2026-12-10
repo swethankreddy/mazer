@@ -132,12 +132,15 @@ rows.addEventListener('click', (e) => {
 bindRowKeys(rows, (tr) => openReview(tr.dataset.id, { onChange: load, trigger: tr }))
 $('#export').addEventListener('click', exportCsv)
 
-await ready
-try {
-  const meta = await api.get('/meta')
-  setHTML($('#f-task'), html`<option value="">All tasks</option>${meta.tasks.map((t) => html`<option value="${t.id}">${t.id} ${t.title}</option>`)}`)
-  setHTML($('#f-mentor'), html`<option value="">All mentors</option>${meta.mentors.map((m) => html`<option value="${m.id}">${m.name}</option>`)}`)
-  $('#sub-summary').textContent = `${meta.cohort.batch} batch, ${plural(meta.counts.all, 'hand-in')} across ${meta.tasks.length} tasks`
-} catch { /* filters stay at "All"; the list below shows its own error */ }
-load()
-if (deep) openReview(deep, { onChange: load })
+// Start-up (wrapped: the Mazer build targets browsers without top-level await)
+;(async () => {
+  await ready
+  try {
+    const meta = await api.get('/meta')
+    setHTML($('#f-task'), html`<option value="">All tasks</option>${meta.tasks.map((t) => html`<option value="${t.id}">${t.id} ${t.title}</option>`)}`)
+    setHTML($('#f-mentor'), html`<option value="">All mentors</option>${meta.mentors.map((m) => html`<option value="${m.id}">${m.name}</option>`)}`)
+    $('#sub-summary').textContent = `${meta.cohort.batch} batch, ${plural(meta.counts.all, 'hand-in')} across ${meta.tasks.length} tasks`
+  } catch { /* filters stay at "All"; the list below shows its own error */ }
+  load()
+  if (deep) openReview(deep, { onChange: load })
+})()
