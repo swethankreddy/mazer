@@ -1,0 +1,19 @@
+{# Shared overlays: the review drawer, the intern profile drawer and the toast stack.
+   Filled in by assets/js/cohort/components/*.js #}
+<div class="offcanvas offcanvas-end cc-drawer" tabindex="-1" id="cc-review" aria-labelledby="cc-review-title">
+    <div class="offcanvas-header">
+        <h2 class="offcanvas-title" id="cc-review-title">Review<small>&nbsp;</small></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close review"></button>
+    </div>
+    <div class="offcanvas-body p-0 d-flex flex-column" id="cc-review-body"></div>
+</div>
+
+<div class="offcanvas offcanvas-end cc-drawer" tabindex="-1" id="cc-profile" aria-labelledby="cc-profile-title">
+    <div class="offcanvas-header">
+        <h2 class="offcanvas-title" id="cc-profile-title">Intern<small>&nbsp;</small></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close profile"></button>
+    </div>
+    <div class="offcanvas-body p-0 d-flex flex-column" id="cc-profile-body"></div>
+</div>
+
+<div class="cc-toasts" id="cc-toasts" aria-live="polite"></div>

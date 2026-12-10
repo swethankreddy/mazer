@@ -1,12 +1,42 @@
 [
   {
-    "name": "Menu",
+    "name": "Cohort",
     "isTitle": true
   },
   {
-    "name": "Dashboard",
+    "name": "Overview",
     "url": "index.html",
-    "icon": "grid-fill"
+    "icon": "grid-1x2"
+  },
+  {
+    "name": "Submissions",
+    "url": "submissions.html",
+    "icon": "inboxes",
+    "count": "waiting"
+  },
+  {
+    "name": "Interns",
+    "url": "interns.html",
+    "icon": "people"
+  },
+  {
+    "name": "Tasks",
+    "url": "tasks.html",
+    "icon": "list-check"
+  },
+  {
+    "name": "Settings",
+    "url": "settings.html",
+    "icon": "sliders2"
+  },
+  {
+    "name": "Template reference",
+    "isTitle": true
+  },
+  {
+    "name": "Original dashboard",
+    "url": "template-dashboard.html",
+    "icon": "layout-wtf"
   },
   {
     "name": "Components",
@@ -158,10 +188,6 @@
     ]
   },
   {
-    "name": "Forms & Tables",
-    "isTitle": true
-  },
-  {
     "name": "Form Elements",
     "key": "form-element",
     "icon": "hexagon-fill",
@@ -252,10 +278,6 @@
     ]
   },
   {
-    "name": "Extra UI",
-    "isTitle": true
-  },
-  {
     "name": "Widgets",
     "key": "ui-widgets",
     "icon": "pentagon-fill",
@@ -327,14 +349,14 @@
         "name": "JS Vector Map",
         "url": "ui-map-jsvectormap.html"
       },
-			{
-				"name": "Leaflet Map",
-				"url": "ui-map-leaflet.html"
-			},
-			{
-				"name": "OpenLayers Map",
-				"url": "ui-map-openlayers.html"
-			}
+      {
+        "name": "Leaflet Map",
+        "url": "ui-map-leaflet.html"
+      },
+      {
+        "name": "OpenLayers Map",
+        "url": "ui-map-openlayers.html"
+      }
     ]
   },
   {
@@ -368,10 +390,6 @@
         ]
       }
     ]
-  },
-  {
-    "name": "Pages",
-    "isTitle": true
   },
   {
     "name": "Email Application",
@@ -449,10 +467,6 @@
         "url": "error-500.html"
       }
     ]
-  },
-  {
-    "name": "Raise Support",
-    "isTitle": true
   },
   {
     "name": "Documentation",

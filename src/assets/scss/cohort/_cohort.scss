@@ -58,8 +58,8 @@ a { text-underline-offset: 3px; }
 .cc-brand:hover { color: var(--cc-ink); }
 .cc-brand-mark { width: 28px; height: 28px; border-radius: 4px; background: var(--cc-coach); color: #fff; display: grid; place-items: center; font-size: .875rem; }
 .cc-brand small { display: block; font-size: .75rem; font-weight: 500; color: var(--cc-ink-3); letter-spacing: 0; }
-.sidebar-link .cc-count { margin-left: auto; font-size: .75rem; font-weight: 600; color: var(--cc-ink-2); border: 1px solid var(--cc-rule); border-radius: 3px; padding: 0 6px; min-width: 24px; text-align: center; }
-.sidebar-link .cc-count:empty { display: none; }
+.sidebar-wrapper .menu .sidebar-link .cc-count { margin-left: auto; font-size: .75rem; font-weight: 600; color: var(--cc-ink-2); border: 1px solid var(--cc-rule); border-radius: 3px; padding: 0 6px; min-width: 24px; text-align: center; }
+.sidebar-wrapper .menu .sidebar-link .cc-count:empty { display: none; }
 
 // ---------- Sheet + grid ----------
 .cc-sheet { --cc-in: 16px; --cc-grid: minmax(0, 2fr) minmax(320px, 1fr); border: 1px solid var(--cc-rule-strong); border-radius: 4px; background: var(--cc-paper); color: var(--cc-ink); overflow: hidden; }
@@ -312,3 +312,10 @@ a { text-underline-offset: 3px; }
   .cc-form-row { grid-template-columns: 1fr; }
   .cc-toasts { left: 16px; right: 16px; bottom: 16px; }
 }
+
+// ---------- Page furniture ----------
+.cc-stack { display: flex; flex-direction: column; }
+.cc-grow { flex: 1 1 auto; }
+#main footer .footer { margin-top: 16px; padding-top: 0; color: var(--cc-ink-3) !important; font-size: .75rem; }
+#main footer .footer p { margin-bottom: 4px; }
+#main footer .footer a { color: var(--cc-link); }
