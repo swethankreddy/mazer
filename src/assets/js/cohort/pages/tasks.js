@@ -24,6 +24,7 @@ async function load() {
   }
 }
 
+document.addEventListener('cc:changed', () => load())
 rows.addEventListener('click', (e) => {
   if (e.target.closest('[data-action="retry"]')) return load()
   const tr = e.target.closest('tr[data-id]')

@@ -43,6 +43,7 @@ form.addEventListener('submit', async (e) => {
     return
   }
   saveSettings({ source, baseURL, latency: +$('#latency').value, failRate: +$('#failRate').value })
+  document.dispatchEvent(new Event('cc:settings')) // the top bar's data-source pill updates at once
   await refreshCounts()
   toast(source === 'remote' ? `Saved. Screens now read from ${baseURL}.` : 'Saved. Screens read the sample data.')
 })

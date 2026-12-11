@@ -2,6 +2,7 @@
 import { api } from '../api/client.js'
 import { $$ } from './dom.js'
 import { setAsOf } from './format.js'
+import { initTopbar } from '../components/topbar.js'
 
 const themeListeners = new Set()
 export const onThemeChange = (fn) => themeListeners.add(fn)
@@ -23,3 +24,4 @@ export async function refreshCounts() {
 }
 
 export const ready = refreshCounts()
+initTopbar()

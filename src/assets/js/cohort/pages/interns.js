@@ -72,6 +72,7 @@ rows.addEventListener('click', (e) => {
   if (tr) open(tr)
 })
 bindRowKeys(rows, open)
+document.addEventListener('cc:changed', () => load())
 
 // Start-up (wrapped: the Mazer build targets browsers without top-level await)
 ;(async () => {
@@ -89,4 +90,6 @@ bindRowKeys(rows, open)
   }
   load()
   if (deep) openProfile(deep, { onChange: load })
+  // From the command palette on another page: "Add intern".
+  if (new URLSearchParams(location.search).has('add')) window.bootstrap.Offcanvas.getOrCreateInstance('#cc-add').show()
 })()

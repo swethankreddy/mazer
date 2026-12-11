@@ -121,6 +121,7 @@ rows.addEventListener('click', (e) => {
   const tr = e.target.closest('tr[data-id]')
   if (tr) openReview(tr.dataset.id, { onChange: load, trigger: tr })
 })
+document.addEventListener('cc:changed', () => load())
 bindRowKeys(rows, (tr) => openReview(tr.dataset.id, { onChange: load, trigger: tr }))
 $('#export').addEventListener('click', exportCsv)
 
@@ -137,6 +138,8 @@ $('#export').addEventListener('click', exportCsv)
     setHTML(rows, errorRow(document.querySelectorAll('#head th').length || 1, err.message)); settle()
     return
   }
-  load()
+  await load()
   if (deep) openReview(deep, { onChange: load })
+  // From the command palette on another page: "Export submissions as CSV".
+  if (new URLSearchParams(location.search).has('export')) $('#export').click()
 })()

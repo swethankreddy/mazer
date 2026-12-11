@@ -71,6 +71,7 @@ async function loadQueue() {
 }
 
 const refresh = () => Promise.allSettled([loadOverview(), loadQueue()]).then(() => settle())
+document.addEventListener('cc:changed', () => refresh())
 
 // ---- Events --------------------------------------------------------------
 $$('input[name="qf"]').forEach((r) => r.addEventListener('change', () => { filter = r.value; loadQueue() }))

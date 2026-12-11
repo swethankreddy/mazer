@@ -9,6 +9,9 @@
 //   POST  /interns             { name, mentorId, college, branch, year, passOut } -> 201-style intern | 400/409
 //   GET   /tasks
 //   GET   /meta
+//   GET   /search?q=           { interns, submissions, tasks } (5 each), for the top bar and command palette
+//   GET   /notifications       { items: [{ id, kind, title, body, at, href }] }, newest first
+//   GET   /me                  the signed-in mentor and their workload
 // Reviews you make are stored in localStorage ("cc:patches") and interns you add
 // in "cc:interns", both layered on top of the file, which is never modified.
 
@@ -276,6 +279,64 @@ function createIntern(d, body) {
   return intern
 }
 
+// ---- Top bar: search, notifications, signed-in mentor -----------------------
+const ME = 'M1' // reviews made in this demo are recorded as this mentor (see patchSubmission)
+
+function search(m, q) {
+  const text = (q.get('q') || '').trim().toLowerCase()
+  if (!text) return { interns: [], submissions: [], tasks: [] }
+  const has = (...xs) => xs.some((x) => String(x || '').toLowerCase().includes(text))
+  // Names match on any word start ("zo" finds Zoya Qureshi), IDs anywhere ("031" finds T4-031).
+  const starts = (name) => String(name).toLowerCase().split(/\s+/).some((w) => w.startsWith(text)) || String(name).toLowerCase().startsWith(text)
+  // Rank: name starts with the query, then any name word does, then college matches.
+  const rank = (i) => (String(i.name).toLowerCase().startsWith(text) ? 0 : starts(i.name) ? 1 : 2)
+  const interns = m.d.interns.filter((i) => starts(i.name) || has(i.college)).sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name)).slice(0, 5)
+    .map((i) => ({ id: i.id, name: i.name, college: i.college, mentor: m.mentorById.get(i.mentorId)?.name }))
+  const submissions = sortBy(m.subs.filter((x) => has(x.id) || starts(x.intern.name)), 'wait', 'desc').slice(0, 5)
+    .map((x) => ({ id: x.id, status: x.status, intern: x.intern.name, task: x.task.title }))
+  const tasks = m.d.tasks.filter((t) => has(t.id, t.title, t.skill)).slice(0, 5)
+    .map((t) => ({ id: t.id, title: t.title, skill: t.skill, week: t.week }))
+  return { interns, submissions, tasks }
+}
+
+// Events derived from the data, as a real backend would log them: hand-ins in the last
+// three days, tasks that went overdue in the last week, and reviews by the other mentors.
+function notifications(m) {
+  const { asOf } = m
+  const since = (iso, days) => iso && asOf - new Date(iso) <= days * DAY && asOf - new Date(iso) >= 0
+  const items = []
+  for (const s of m.subs) {
+    if (s.submittedAt && s.status === 'rev' && since(s.submittedAt, 3)) {
+      items.push({ id: `sub:${s.id}`, kind: 'submitted', title: `${s.intern.name} handed in ${s.task.title}`, body: `${s.id}${s.attempt > 1 ? `, attempt ${s.attempt}` : ''}, waiting for review`, at: s.submittedAt, href: `submissions.html?review=${s.id}` })
+    }
+    const deadline = m.taskById.get(s.taskId).deadline
+    if (s.status === 'due' && since(deadline, 7)) {
+      items.push({ id: `due:${s.id}`, kind: 'overdue', title: `${s.intern.name} missed ${s.task.title}`, body: `${s.id}, nothing handed in`, at: deadline, href: `interns.html?intern=${s.internId}` })
+    }
+    if (s.reviewedAt && s.reviewerId && s.reviewerId !== ME && since(s.reviewedAt, 2)) {
+      const who = m.mentorById.get(s.reviewerId)?.name
+      items.push({ id: `rev:${s.id}`, kind: s.status === 'apv' ? 'approved' : 'changes', title: `${who} ${s.status === 'apv' ? 'approved' : 'requested changes on'} ${s.id}`, body: `${s.intern.name}, ${s.task.title}${s.score != null ? `, ${s.score}/10` : ''}`, at: s.reviewedAt, href: `submissions.html?review=${s.id}` })
+    }
+  }
+  items.sort((a, b) => new Date(b.at) - new Date(a.at))
+  return { items: items.slice(0, 20), asOf: asOf.toISOString() }
+}
+
+function me(m) {
+  const mentor = m.mentorById.get(ME)
+  const mine = m.d.interns.filter((i) => i.mentorId === ME).map((i) => i.id)
+  const subs = m.subs.filter((s) => mine.includes(s.internId))
+  return {
+    id: mentor.id,
+    name: mentor.name,
+    role: 'Mentor',
+    email: `${mentor.name.toLowerCase().replace(/\s+/g, '.')}@example.org`,
+    interns: mine.length,
+    waiting: subs.filter((s) => s.status === 'rev').length,
+    reviewed: m.subs.filter((s) => s.reviewerId === ME).length,
+  }
+}
+
 function notFound(what) { const e = new Error(`${what} was not found.`); e.status = 404; return e }
 
 export async function handle(method, path, body) {
@@ -301,5 +362,8 @@ export async function handle(method, path, body) {
     return { ...internSummary(m, i), submissions: sortBy(m.subs.filter((s) => s.internId === i.id), 'task', 'asc') }
   }
   if (method === 'GET' && parts[0] === 'tasks') return listTasks(m)
+  if (method === 'GET' && parts[0] === 'search') return search(m, q)
+  if (method === 'GET' && parts[0] === 'notifications') return notifications(m)
+  if (method === 'GET' && parts[0] === 'me') return me(m)
   throw notFound(`${method} ${url.pathname}`)
 }

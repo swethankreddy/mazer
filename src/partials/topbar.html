@@ -1,0 +1,129 @@
+{#
+  Top bar for the product pages (Mazer's own navbar pattern from layouts/vertical-navbar.html,
+  rebuilt for Cohort Console). Every part is bound to the API through components/topbar.js:
+  search -> GET /search, bell -> GET /notifications, user -> GET /me, pill -> data-source settings.
+#}
+<header class="cc-top" id="cc-top">
+    <a href="#" class="burger-btn cc-top-icon d-xl-none" aria-label="Open menu"><i class="bi bi-list" aria-hidden="true"></i></a>
+
+    {# Global search: an ARIA combobox with grouped results #}
+    <div class="cc-gsearch" id="cc-gsearch">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <label class="visually-hidden" for="cc-q">Search interns, submissions and tasks</label>
+        <input type="search" id="cc-q" class="form-control" placeholder="Search interns, submissions, tasks" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="cc-q-list" aria-autocomplete="list">
+        <kbd class="cc-key" aria-hidden="true">/</kbd>
+        <div class="cc-pop cc-results" id="cc-q-pop" hidden>
+            <div role="listbox" id="cc-q-list" aria-label="Search results"></div>
+        </div>
+    </div>
+
+    <div class="cc-top-end">
+        <a href="settings.html" class="cc-source" id="cc-source" title="Data source">
+            <span class="cc-source-dot" aria-hidden="true"></span><span class="cc-source-label">Sample data</span>
+        </a>
+
+        <button type="button" class="cc-top-btn cc-cmd" id="cc-cmd-open" aria-label="Open command palette" aria-keyshortcuts="Control+K Meta+K">
+            <i class="bi bi-command" aria-hidden="true"></i><span>Commands</span><kbd class="cc-key" data-mod>Ctrl K</kbd>
+        </button>
+        <button type="button" class="cc-top-icon cc-search-icon" id="cc-search-open" aria-label="Search"><i class="bi bi-search" aria-hidden="true"></i></button>
+
+        {# Notifications: Bootstrap dropdown #}
+        <div class="dropdown">
+            <button type="button" class="cc-top-icon cc-bell" id="cc-bell" data-bs-toggle="dropdown" data-bs-auto-close="outside" data-bs-offset="0,10" aria-expanded="false" aria-label="Notifications">
+                <i class="bi bi-bell" aria-hidden="true"></i><span class="cc-bell-badge" id="cc-bell-n" hidden></span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end cc-pop cc-notes" aria-labelledby="cc-bell">
+                <div class="cc-pop-head">
+                    <h2>Notifications</h2>
+                    <button type="button" class="cc-link" id="cc-read-all" disabled>Mark all as read</button>
+                </div>
+                <div class="cc-seg cc-note-tabs" role="tablist" aria-label="Show">
+                    <input type="radio" name="cc-nf" id="cc-nf-all" value="all" checked><label for="cc-nf-all">All</label>
+                    <input type="radio" name="cc-nf" id="cc-nf-unread" value="unread"><label for="cc-nf-unread">Unread</label>
+                </div>
+                <ul class="cc-note-list" id="cc-note-list" aria-live="polite">
+                    {% for i in range(4) %}<li class="cc-note-item" aria-hidden="true"><i class="cc-sk cc-sk-av"></i><span><i class="cc-sk" style="width:{{ [190, 150, 170, 130][i] }}px"></i><i class="cc-sk is-sm" style="width:{{ [110, 140, 90, 120][i] }}px"></i></span></li>{% endfor %}
+                </ul>
+                <a class="cc-pop-foot" href="submissions.html?status=rev">Open the review queue</a>
+            </div>
+        </div>
+
+        {# Signed-in mentor: Bootstrap dropdown #}
+        <div class="dropdown">
+            <button type="button" class="cc-user" id="cc-user" data-bs-toggle="dropdown" data-bs-offset="0,10" aria-expanded="false" aria-label="Account menu">
+                <span class="cc-av cc-av-2" id="cc-user-av" aria-hidden="true">RK</span>
+                <span class="cc-user-name"><b id="cc-user-name">Rohan Kulkarni</b><small id="cc-user-role">Mentor</small></span>
+                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end cc-pop cc-menu" aria-labelledby="cc-user">
+                <div class="cc-menu-who">
+                    <span class="cc-av cc-av-2 is-lg" aria-hidden="true">RK</span>
+                    <span><b data-me="name">Rohan Kulkarni</b><small data-me="email">&nbsp;</small></span>
+                </div>
+                <dl class="cc-menu-stats">
+                    <div><dt>My interns</dt><dd data-me="interns">–</dd></div>
+                    <div><dt>To review</dt><dd data-me="waiting">–</dd></div>
+                    <div><dt>Reviewed</dt><dd data-me="reviewed">–</dd></div>
+                </dl>
+                <a class="dropdown-item" href="interns.html?mentor=M1" id="cc-my-interns"><i class="bi bi-people" aria-hidden="true"></i>My interns</a>
+                <a class="dropdown-item" href="submissions.html?mentor=M1&amp;status=rev" id="cc-my-queue"><i class="bi bi-inboxes" aria-hidden="true"></i>My review queue</a>
+                <a class="dropdown-item" href="settings.html"><i class="bi bi-sliders2" aria-hidden="true"></i>Settings</a>
+                <div class="dropdown-divider"></div>
+                <div class="cc-menu-row">
+                    <span id="cc-theme-label">Appearance</span>
+                    <div class="cc-seg" role="radiogroup" aria-labelledby="cc-theme-label">
+                        <input type="radio" name="cc-theme" id="cc-theme-light" value="light"><label for="cc-theme-light"><i class="bi bi-sun" aria-hidden="true"></i>Light</label>
+                        <input type="radio" name="cc-theme" id="cc-theme-dark" value="dark"><label for="cc-theme-dark"><i class="bi bi-moon" aria-hidden="true"></i>Dark</label>
+                    </div>
+                </div>
+                <button type="button" class="dropdown-item" data-cc-action="shortcuts"><i class="bi bi-keyboard" aria-hidden="true"></i>Keyboard shortcuts<kbd class="cc-key ms-auto">?</kbd></button>
+                <div class="dropdown-divider"></div>
+                <button type="button" class="dropdown-item" data-cc-action="signout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i>Sign out</button>
+            </div>
+        </div>
+    </div>
+</header>
+
+{# Command palette: Bootstrap modal with an ARIA combobox #}
+<div class="modal cc-modal" id="cc-palette" tabindex="-1" aria-labelledby="cc-palette-title" aria-hidden="true">
+    <div class="modal-dialog cc-palette-dialog">
+        <div class="modal-content">
+            <h2 class="visually-hidden" id="cc-palette-title">Command palette</h2>
+            <div class="cc-palette-input">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <label class="visually-hidden" for="cc-pq">Type a command or search</label>
+                <input type="text" id="cc-pq" placeholder="Type a command or search" autocomplete="off" spellcheck="false"
+                       role="combobox" aria-expanded="true" aria-controls="cc-plist" aria-autocomplete="list">
+                <kbd class="cc-key">Esc</kbd>
+            </div>
+            <div class="cc-plist" role="listbox" id="cc-plist" aria-label="Commands and results"></div>
+            <div class="cc-palette-foot" aria-hidden="true">
+                <span><kbd class="cc-key">↑</kbd><kbd class="cc-key">↓</kbd> move</span>
+                <span><kbd class="cc-key">↵</kbd> open</span>
+                <span><kbd class="cc-key">Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# Keyboard shortcuts: Bootstrap modal #}
+<div class="modal cc-modal" id="cc-keys" tabindex="-1" aria-labelledby="cc-keys-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered cc-keys-dialog">
+        <div class="modal-content">
+            <div class="cc-pop-head">
+                <h2 id="cc-keys-title">Keyboard shortcuts</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <dl class="cc-keys">
+                <div><dt>Search</dt><dd><kbd class="cc-key">/</kbd></dd></div>
+                <div><dt>Command palette</dt><dd><kbd class="cc-key" data-mod>Ctrl</kbd><kbd class="cc-key">K</kbd></dd></div>
+                <div><dt>Review the next submission</dt><dd><kbd class="cc-key">N</kbd></dd></div>
+                <div><dt>Move through table rows</dt><dd><kbd class="cc-key">↑</kbd><kbd class="cc-key">↓</kbd></dd></div>
+                <div><dt>Open the selected row</dt><dd><kbd class="cc-key">↵</kbd></dd></div>
+                <div><dt>Close a drawer or dialog</dt><dd><kbd class="cc-key">Esc</kbd></dd></div>
+                <div><dt>Show this list</dt><dd><kbd class="cc-key">?</kbd></dd></div>
+            </dl>
+        </div>
+    </div>
+</div>

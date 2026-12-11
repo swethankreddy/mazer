@@ -50,6 +50,17 @@ npm run seed         # optional: regenerate data.json (same seed gives the same 
 
 The sidebar lists only these five screens. Mazer's demo pages (components, forms, charts, maps and so on) are still in `src/` and still build, so the starting point stays visible in the repository, but they are not in the product menu. Mazer's original dashboard is at `template-dashboard.html`.
 
+### Top bar
+
+Built from Mazer's own navbar pattern (`layouts/vertical-navbar.html`) as `partials/topbar.html` + `components/topbar.js`, on every product page:
+
+- **Search** (press `/`): grouped results for interns, submissions and tasks from `GET /search`, arrow keys and Enter, opens the matching drawer in place.
+- **Data source**: shows Sample data, a remote API host, or a warning when slow or failing requests are being simulated; opens Settings.
+- **Command palette** (`⌘K` / `Ctrl K`): go to any screen, review next, add intern, export CSV, switch theme, keyboard shortcuts, plus live search results.
+- **Notifications**: unread badge, All / Unread, mark all as read (remembered in this browser), each item opens the submission or intern.
+- **Account**: Rohan Kulkarni, the mentor every review in this demo is recorded as, with his interns, queue and review count from `GET /me`, appearance switch, shortcuts. Sign-in is not part of the demo, and Sign out says so.
+- On tablets Commands and the data label shrink to icons; on phones search opens the palette and the menus become sheets.
+
 ### Reviewing
 
 1. Open a row, or press **N**, or select **Review next**.
@@ -100,6 +111,9 @@ All endpoints return JSON. A backend serving these replaces the mock with no fro
 | GET | `/interns/:id` | intern plus their submissions |
 | GET | `/tasks` | tasks with counts, passRate, avgScore |
 | GET | `/meta` | cohort, mentors, tasks, criteria, colleges, status counts |
+| GET | `/search?q` | `{ interns, submissions, tasks }`, up to 5 each; names ranked before colleges |
+| GET | `/notifications` | `{ items: [{ id, kind, title, body, at, href }] }`: hand-ins in the last 3 days, tasks overdue in the last week, reviews by other mentors |
+| GET | `/me` | the signed-in mentor: name, role, email, interns, waiting, reviewed |
 
 ### data.json
 

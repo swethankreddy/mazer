@@ -58,4 +58,5 @@ html[data-bs-theme="dark"] {
 
     // Cohort Console rules again, at the same specificity as the dark Bootstrap copy above
     @import "../../cohort/cohort";
+    @import "../../cohort/topbar";
 }
