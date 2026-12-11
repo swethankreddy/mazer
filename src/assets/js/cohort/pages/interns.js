@@ -8,6 +8,7 @@ import { loadSpec, renderHead, renderRows } from '../core/spec.js'
 import { skeletonRows, emptyRow, errorRow } from '../components/states.js'
 import { openProfile } from '../components/profile.js'
 import { bindRowKeys } from '../components/rows.js'
+import { initAddIntern } from '../components/add-intern.js'
 
 const DEFAULTS = { q: '', mentor: '', college: '', sort: 'name', dir: 'asc' }
 const NUMERIC = ['approved', 'overdue', 'score']
@@ -40,6 +41,14 @@ async function load() {
   }
 }
 
+// After POST /interns: clear filters so the new row is visible, then point at it.
+async function showAdded(intern) {
+  state = { ...DEFAULTS, q: intern.name }
+  await load()
+  const tr = $(`tr[data-id="${intern.id}"]`, rows)
+  if (tr) { tr.classList.add('cc-new'); tr.focus({ preventScroll: true }); tr.scrollIntoView({ block: 'nearest' }) }
+}
+
 const set = (patch) => { state = { ...state, ...patch }; load() }
 const open = (tr) => openProfile(tr.dataset.id, { trigger: tr, onChange: load })
 
@@ -70,6 +79,7 @@ bindRowKeys(rows, open)
     cols = spec.tables.interns
     setHTML($('#f-mentor'), html`<option value="">All mentors</option>${meta.mentors.map((m) => html`<option value="${m.id}">${m.name}</option>`)}`)
     setHTML($('#f-college'), html`<option value="">All colleges</option>${meta.colleges.map((c) => html`<option value="${c}">${c}</option>`)}`)
+    initAddIntern({ mentors: meta.mentors, colleges: meta.colleges, onAdded: showAdded })
     $('#int-summary').textContent = `${meta.cohort.batch} batch, ${meta.colleges.length} colleges, ${meta.mentors.length} mentors, week ${meta.cohort.currentWeek} of ${meta.cohort.weeks}`
   } catch (err) {
     setHTML(rows, errorRow(1, err.message))

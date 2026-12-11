@@ -28,7 +28,11 @@ async function request(method, path, body) {
     } catch {
       throw new ApiError(`Couldn't reach ${baseURL}. Check the address in Settings.`)
     }
-    if (!res.ok) throw new ApiError(`The server answered ${res.status} for ${method} ${path}.`, res.status)
+    if (!res.ok) {
+      const err = new ApiError(`The server answered ${res.status} for ${method} ${path}.`, res.status)
+      try { const j = await res.json(); if (j.message) err.message = j.message; err.fields = j.fields } catch { /* not JSON */ }
+      throw err
+    }
     return res.json()
   }
 
@@ -43,4 +47,5 @@ async function request(method, path, body) {
 export const api = {
   get: (path) => request('GET', path),
   patch: (path, body) => request('PATCH', path, body),
+  post: (path, body) => request('POST', path, body),
 }

@@ -207,6 +207,19 @@ a { color: var(--cc-accent-text); text-underline-offset: 3px; }
 .cc-score strong small { font-size: .9375rem; font-weight: 500; opacity: .75; }
 .cc-drawer .form-label { font-weight: 600; font-size: .875rem; margin: 16px 0 6px; }
 .cc-drawer textarea { border-color: var(--cc-border); background: var(--cc-surface); color: var(--cc-text); font-size: .875rem; border-radius: 10px; }
+// Add-intern form (Bootstrap validation states, retinted to the cohort tokens)
+.cc-fields { padding: 4px var(--cc-in) 24px; }
+.cc-fields .form-control, .cc-fields .form-select { min-height: 42px; font-size: .875rem; background-color: var(--cc-surface); border-color: var(--cc-border); color: var(--cc-text); border-radius: 10px; }
+.cc-fields .form-control:focus, .cc-fields .form-select:focus { border-color: var(--cc-accent); box-shadow: var(--cc-ring); }
+.cc-fields .form-control.is-invalid, .cc-fields .form-select.is-invalid { border-color: var(--cc-due); --bs-form-invalid-border-color: var(--cc-due); }
+.cc-fields .form-control.is-invalid:focus, .cc-fields .form-select.is-invalid:focus { box-shadow: 0 0 0 3px color-mix(in oklab, var(--cc-due) 22%, transparent); }
+.cc-fields .invalid-feedback { color: var(--cc-due); font-size: .8125rem; }
+.cc-fields .cc-hint { margin-top: 20px; }
+.cc-fields code { font-size: .8125rem; color: var(--cc-text-2); }
+.cc-alert { margin: 16px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--cc-due-bg); color: var(--cc-due); font-size: .875rem; font-weight: 500; }
+.cc-chart tr.cc-new td { animation: cc-new 2.4s var(--cc-ease-out) both; }
+@keyframes cc-new { from { background-color: var(--cc-accent-soft); } to { background-color: transparent; } }
+@media (prefers-reduced-motion: reduce) { .cc-chart tr.cc-new td { animation: none; background-color: var(--cc-accent-soft); } }
 .cc-hint { font-size: .8125rem; color: var(--cc-text-3); margin: 6px 0 0; }
 .cc-hint.is-error { color: var(--cc-due); }
 .cc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 16px var(--cc-in); border-top: 1px solid var(--cc-border); margin-top: auto; background: var(--cc-surface); position: sticky; bottom: 0; }

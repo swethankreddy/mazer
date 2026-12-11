@@ -6,12 +6,15 @@
 //   PATCH /submissions/:id      { status, scores, feedback } | any subset (used by Undo)
 //   GET   /interns?q=&mentor=&sort=&dir=
 //   GET   /interns/:id
+//   POST  /interns             { name, mentorId, college, branch, year, passOut } -> 201-style intern | 400/409
 //   GET   /tasks
 //   GET   /meta
-// Reviews you make are stored in localStorage ("cc:patches") on top of the file.
+// Reviews you make are stored in localStorage ("cc:patches") and interns you add
+// in "cc:interns", both layered on top of the file, which is never modified.
 
 const DATA_URL = new URL('assets/static/data/data.json', document.baseURI).href
 const PATCH_KEY = 'cc:patches'
+const ADDED_KEY = 'cc:interns'
 const H = 3600e3
 const DAY = 24 * H
 const TZ = 'Asia/Kolkata'
@@ -29,8 +32,14 @@ async function load() {
 
 const readPatches = () => { try { return JSON.parse(localStorage.getItem(PATCH_KEY) || '{}') } catch { return {} } }
 const writePatches = (p) => localStorage.setItem(PATCH_KEY, JSON.stringify(p))
-export const resetData = () => localStorage.removeItem(PATCH_KEY)
+const readAdded = () => { try { return JSON.parse(localStorage.getItem(ADDED_KEY) || '[]') } catch { return [] } }
+const writeAdded = (list) => localStorage.setItem(ADDED_KEY, JSON.stringify(list))
+export const resetData = () => { localStorage.removeItem(PATCH_KEY); localStorage.removeItem(ADDED_KEY) }
 export const patchCount = () => Object.keys(readPatches()).length
+export const addedCount = () => readAdded().length
+
+// The file plus anything added in this browser, so every route sees one data set.
+const withAdded = (d) => ({ ...d, interns: [...d.interns, ...readAdded()] })
 
 // ---- Tables ----------------------------------------------------------------
 // Each top-level array in data.json is a table, read with the same verbs as
@@ -229,10 +238,48 @@ function patchSubmission(m, id, body) {
   return model(m.d).subs.find((s) => s.id === id)
 }
 
+const BRANCHES = ['CSE', 'ECE', 'EEE', 'IT', 'MECH', 'CIVIL', 'AI&DS']
+const YEARS = ['1st year', '2nd year', '3rd year', '4th year']
+
+// Same checks the form runs, repeated here because a server must never trust the client.
+function createIntern(d, body) {
+  const clean = (v) => (typeof v === 'string' ? v.trim().replace(/\s+/g, ' ') : '')
+  const intern = {
+    name: clean(body.name),
+    mentorId: clean(body.mentorId),
+    year: clean(body.year),
+    branch: clean(body.branch),
+    college: clean(body.college),
+    passOut: Number(body.passOut),
+  }
+  const errors = {}
+  const duplicate = d.interns.find((i) => i.name.toLowerCase() === intern.name.toLowerCase())
+  if (intern.name.length < 3 || intern.name.length > 60) errors.name = 'Enter the full name (3 to 60 characters).'
+  else if (!/^[\p{L} .'-]+$/u.test(intern.name)) errors.name = 'Use letters, spaces, dots, apostrophes or hyphens only.'
+  else if (duplicate) errors.name = `${duplicate.name} is already in this batch.`
+  if (!d.mentors.some((m) => m.id === intern.mentorId)) errors.mentorId = 'Choose a mentor.'
+  if (!YEARS.includes(intern.year)) errors.year = 'Choose a year.'
+  if (!BRANCHES.includes(intern.branch)) errors.branch = 'Choose a branch.'
+  if (intern.college.length < 3 || intern.college.length > 80) errors.college = 'Enter the college name.'
+  const now = new Date(d.cohort.asOf).getFullYear()
+  if (!Number.isInteger(intern.passOut) || intern.passOut < now || intern.passOut > now + 5) errors.passOut = `Enter a year from ${now} to ${now + 5}.`
+  if (Object.keys(errors).length) {
+    const e = new Error(duplicate && errors.name ? errors.name : 'Some fields need attention.')
+    e.status = duplicate && errors.name ? 409 : 400
+    e.fields = errors
+    throw e
+  }
+  const next = Math.max(...d.interns.map((i) => +i.id.slice(1))) + 1
+  intern.id = 'I' + String(next).padStart(2, '0')
+  intern.handle = intern.name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  writeAdded([...readAdded(), intern])
+  return intern
+}
+
 function notFound(what) { const e = new Error(`${what} was not found.`); e.status = 404; return e }
 
 export async function handle(method, path, body) {
-  const d = await load()
+  const d = withAdded(await load())
   const url = new URL(path, 'http://mock.local')
   const parts = url.pathname.split('/').filter(Boolean)
   const m = model(d)
@@ -246,6 +293,7 @@ export async function handle(method, path, body) {
     if (method === 'GET') { if (!s) throw notFound(`Submission ${parts[1]}`); return { ...s, criteria: d.criteria } }
     if (method === 'PATCH') return patchSubmission(m, parts[1], body || {})
   }
+  if (method === 'POST' && parts[0] === 'interns' && !parts[1]) return createIntern(d, body || {})
   if (method === 'GET' && parts[0] === 'interns') {
     if (!parts[1]) return listInterns(m, q)
     const i = m.internById.get(parts[1])

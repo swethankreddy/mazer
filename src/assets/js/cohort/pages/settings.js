@@ -1,7 +1,7 @@
 // Settings: data source, network simulation, local reviews.
 import { $, $$ } from '../core/dom.js'
 import { getSettings, saveSettings } from '../api/settings.js'
-import { resetData, patchCount } from '../api/mock.js'
+import { resetData, patchCount, addedCount } from '../api/mock.js'
 import { refreshCounts } from '../core/boot.js'
 import { plural } from '../core/format.js'
 import { toast } from '../components/toast.js'
@@ -16,9 +16,10 @@ function fill() {
   $('#latency').value = String(s.latency)
   $('#failRate').value = String(s.failRate)
   toggle()
-  const n = patchCount()
-  $('#patch-count').textContent = n ? `${plural(n, 'submission')} changed in this browser.` : 'Nothing changed in this browser yet.'
-  $('#reset').disabled = !n
+  const n = patchCount(), a = addedCount()
+  const parts = [n && `${plural(n, 'submission')} reviewed`, a && `${plural(a, 'intern')} added`].filter(Boolean)
+  $('#patch-count').textContent = parts.length ? `${parts.join(', ')} in this browser.` : 'Nothing changed in this browser yet.'
+  $('#reset').disabled = !(n || a)
 }
 
 function toggle() {
@@ -50,7 +51,7 @@ $('#reset').addEventListener('click', async () => {
   resetData()
   fill()
   await refreshCounts()
-  toast('Local reviews discarded. The sample data is back to its original state.')
+  toast('Local changes discarded. The sample data is back to its original state.')
 })
 
 fill()
