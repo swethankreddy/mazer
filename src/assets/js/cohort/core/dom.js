@@ -24,8 +24,12 @@ export function setHTML(el, frag) {
   el.innerHTML = String(frag)
   if (el.hasAttribute('data-sk')) {
     el.removeAttribute('data-sk')
-    el.classList.add('cc-in')
-    el.addEventListener('animationend', () => el.classList.remove('cc-in'), { once: true })
+    // Safari (WebKit) leaves table rows unpainted after an opacity animation on <tbody>/<thead>
+    // until something forces a repaint (e.g. hovering a row). So never animate table parts:
+    // fade the block that wraps the table instead.
+    const target = /^(TBODY|THEAD|TFOOT|TR|TABLE)$/.test(el.tagName) ? el.closest('.table-responsive') || el.closest('table').parentElement : el
+    target.classList.add('cc-in')
+    target.addEventListener('animationend', () => target.classList.remove('cc-in'), { once: true })
   }
 }
 
