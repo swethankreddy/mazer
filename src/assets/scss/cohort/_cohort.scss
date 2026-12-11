@@ -15,11 +15,11 @@ a { color: var(--cc-accent-text); text-underline-offset: 3px; }
 // ---------- Sidebar ----------
 .cc-brand { display: flex; align-items: center; gap: 10px; color: var(--cc-text); text-decoration: none; font-weight: 650; font-size: 1rem; letter-spacing: -0.015em; }
 .cc-brand:hover { color: var(--cc-text); }
-.cc-brand-mark { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(145deg, var(--cc-rev-dot), var(--cc-accent)); color: #fff; display: grid; place-items: center; font-size: .9375rem; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25); }
+.cc-brand-mark { width: 32px; height: 32px; border-radius: 10px; background: var(--cc-accent); color: var(--cc-on-accent); display: grid; place-items: center; font-size: .9375rem; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--cc-chart) 55%, transparent); }
 .cc-brand small { display: block; font-size: .75rem; font-weight: 500; color: var(--cc-text-3); letter-spacing: 0; }
 .sidebar-wrapper .menu .sidebar-link { border-radius: 10px; font-weight: 500; }
-.sidebar-wrapper .menu .sidebar-item.active > .sidebar-link { background: var(--cc-accent-soft); box-shadow: none; color: var(--cc-accent-text); }
-.sidebar-wrapper .menu .sidebar-item.active > .sidebar-link span { color: var(--cc-accent-text); font-weight: 600; }
+.sidebar-wrapper .menu .sidebar-item.active > .sidebar-link { background: var(--cc-fill); box-shadow: inset 0 0 0 1px var(--cc-border); color: var(--cc-text); }
+.sidebar-wrapper .menu .sidebar-item.active > .sidebar-link span { color: var(--cc-text); font-weight: 600; }
 .sidebar-wrapper .menu .sidebar-item.active > .sidebar-link i { color: var(--cc-accent-text); }
 .sidebar-wrapper .menu .sidebar-link .cc-count { margin-left: auto; font-size: .75rem; font-weight: 600; color: var(--cc-on-accent); background: var(--cc-accent); border-radius: 999px; padding: 1px 8px; min-width: 24px; text-align: center; }
 .sidebar-wrapper .menu .sidebar-link .cc-count:empty { display: none; }
@@ -39,7 +39,7 @@ a { color: var(--cc-accent-text); text-underline-offset: 3px; }
 .cc-btn:focus-visible { outline: 0; box-shadow: var(--cc-ring); }
 .cc-btn-primary { background: var(--cc-accent); color: var(--cc-on-accent); box-shadow: var(--cc-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, .14); }
 .cc-btn-secondary { background: var(--cc-surface); color: var(--cc-text); border-color: var(--cc-border); box-shadow: var(--cc-shadow-sm); }
-.cc-btn kbd { font: inherit; font-size: .6875rem; font-weight: 600; padding: 1px 6px; border-radius: 5px; background: rgba(16, 18, 60, .28); color: inherit; box-shadow: none; }
+.cc-btn kbd { font: inherit; font-size: .6875rem; font-weight: 600; padding: 1px 6px; border-radius: 5px; background: color-mix(in oklab, var(--cc-on-accent) 16%, transparent); color: inherit; box-shadow: none; }
 @media (hover: hover) and (pointer: fine) {
   .cc-btn-primary:not(:disabled):hover { background: var(--cc-accent-hover); color: var(--cc-on-accent); }
   .cc-btn-secondary:not(:disabled):hover { background: var(--cc-fill); color: var(--cc-text); }
@@ -233,7 +233,7 @@ a { color: var(--cc-accent-text); text-underline-offset: 3px; }
 .cc-options { display: grid; gap: 8px; max-width: 520px; }
 .cc-option { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--cc-border); border-radius: 12px; padding: 14px 16px; cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease; }
 .cc-option input { margin-top: 3px; accent-color: var(--cc-accent); }
-.cc-option:has(input:checked) { border-color: var(--cc-accent); background: var(--cc-accent-soft); box-shadow: 0 0 0 1px var(--cc-accent); }
+.cc-option:has(input:checked) { border-color: var(--cc-accent); background: var(--cc-surface); box-shadow: 0 0 0 1px var(--cc-accent); }
 .cc-option strong { display: block; font-size: .875rem; }
 .cc-option span { font-size: .8125rem; color: var(--cc-text-2); }
 .cc-endpoints { margin: 0; font-size: .8125rem; color: var(--cc-text-2); }
@@ -312,3 +312,4 @@ a { color: var(--cc-accent-text); text-underline-offset: 3px; }
 .cc-st i, .cc-stat-icon i { display: inline-flex; line-height: 1; }
 .offcanvas.cc-drawer.offcanvas-end { border-left: 1px solid var(--cc-border); }
 .offcanvas:focus-visible, .offcanvas:focus { outline: 0; }
+.sidebar-wrapper .menu .sidebar-item.active > .sidebar-link span.cc-count { color: var(--cc-on-accent); font-weight: 600; }

@@ -110,42 +110,42 @@ $accordion-button-active-icon-dark:  url("data:image/svg+xml,<svg xmlns='http://
 // scss-docs-end sass-dark-mode-vars
 
 
-$sidebar-bg:                #14171E;
-$sidebar-link-color:        #B6BAC5;
-$sidebar-link-hover-bg:         #1B1E25;
+$sidebar-bg:                #171513;
+$sidebar-link-color:        #BDBAB6;
+$sidebar-link-hover-bg:         #1F1D1A;
 $sidebar-link-hover-color:      #fff;
 $sidebar-submenu-color:         $sidebar-link-color;
 $sidebar-submenu-hover-color:   $white;
-$sidebar-border-color:          #272A32;
-$sidebar-title-color:           #9A9EA9;
+$sidebar-border-color:          #2B2826;
+$sidebar-title-color:           #A19E99;
 
 $card-box-shadow:                   -8px 12px 18px 0 rgba(25,42,70,.13);
 
 // Body
-$body-bg:                   #0C0E14;
-$body-color:                #EFF0F4;
+$body-bg:                   #0F0D0B;
+$body-color:                #F1F0ED;
 
 // Pages
-$page-auth-bg:          #0C0E14;
-$page-auth-right-bg:    linear-gradient(90deg, #15171B, #15171B) !default;
+$page-auth-bg:          #0F0D0B;
+$page-auth-right-bg:    linear-gradient(90deg, #171513, #171513) !default;
 $page-error-bg:         $body-bg;
 
 
-$link-color:                              $primary;
+$link-color:                              #E6BD77; // brass, readable on dark
 $link-shade-percentage:                   -20%;
 $link-hover-color:                        shift-color($link-color, $link-shade-percentage);
 
-$component-active-color:      #9899ac;
-$component-active-bg:         $primary;
+$component-active-color:      #181613; // dark ink on brass, 6.65:1
+$component-active-bg:         #C49548; // brass
 
 $headings-color:              #fff;
-$text-muted:                  #7c8db5;
+$text-muted:                  #A19E99;
 $mark-bg:                     #fcf8e3;
 
 $table-color:                 $body-color;
 $table-border-color:          rgb(63, 63, 63);
 $table-striped-bg:            rgba(170, 168, 168, 0.05);
-$table-striped-color:            #c2c2d9;
+$table-striped-color:            #BDBAB6;
 $table-active-bg:             rgba($black, $table-active-bg-factor);
 $table-hover-color:           $white;
 $table-hover-bg:              rgba($white, $table-hover-bg-factor);
@@ -169,27 +169,27 @@ $btn-link-disabled-color:     $gray-600;
 $divider-bg:    $gray-800;
 $divider-text-bg: $body-bg;
 
-$input-bg:                              #1b1b29;
+$input-bg:                              #1F1D1A;
 $input-btn-focus-color                  : $primary;
-$input-disabled-bg:                     #40404d;
+$input-disabled-bg:                     #383633;
 $input-disabled-border-color:           null !default;
 $input-placeholder-color:               $gray-500;
 $input-plaintext-color:                 $body-color;
 $input-color:                           $body-color;
-$input-border-color:                    #35354f;
+$input-border-color:                    #383633;
 
 $input-focus-bg:                        $input-bg ;
-$input-focus-border-color:              #4b4b68;
+$input-focus-border-color:              #56524D;
 $input-focus-color:                     $input-color;
 
 $input-group-addon-color:               #526e8a ;
 $input-group-addon-bg:                  lighten($input-bg, 5%);
 $input-group-addon-border-color:        $input-border-color;
 
-$form-check-input-bg:               #20202d;
-$form-check-input-border:           3px solid #393b42;
+$form-check-input-bg:               #1F1D1A;
+$form-check-input-border:           3px solid #383633;
 $form-label-color:                  $body-color;
-$form-switch-color:                 $component-active-color;
+$form-switch-color:                 #A19E99;
 $form-switch-bg-image:              url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'><circle r='3' fill='#{$form-switch-color}'/></svg>") ;
 $form-select-color:                 $input-color;
 $form-select-border-color:          $input-border-color;
@@ -207,8 +207,8 @@ $nav-tabs-link-active-bg:           rgba(44, 44, 58, 0.85);
 $nav-tabs-link-active-border-color: $gray-300 $gray-300 $nav-tabs-link-active-bg;
 
 
-$dropdown-color:                    #92929F;
-$dropdown-bg:                       #2d2d40;
+$dropdown-color:                    #BDBAB6;
+$dropdown-bg:                       #24221F;
 $dropdown-border-color:             rgba($black, .15);
 $dropdown-divider-bg:               rgb(189, 199, 209);
 $dropdown-box-shadow:               1px 4px 15px #f4f5f9;
@@ -224,11 +224,11 @@ $dropdown-dark-link-hover-bg:       rgba($white, .15);
 $dropdown-dark-link-disabled-color: $gray-500;
 $dropdown-dark-header-color:        $gray-500;
 
-$pagination-color:                  #92929F;
+$pagination-color:                  #BDBAB6;
 $pagination-border-color:           transparent;
 $pagination-bg:                     $body-bg;
 $pagination-border-color:           $body-bg;
-$pagination-focus-bg:               #212E48;
+$pagination-focus-bg:               #2B2826;
 $pagination-hover-color:            $white;
 $pagination-hover-bg:               tint-color($body-bg, 5%);
 $pagination-hover-border-color:     $body-bg;
@@ -241,8 +241,8 @@ $pagination-active-bg:              #3699FF !default;
 $pagination-active-border-color:    #3699FF !default;
 
 $card-border-color:                 rgba($black, .125);
-$card-bg:                           #1e1e2d;
-$card-cap-bg:                       #1e1e2d;
+$card-bg:                           #171513;
+$card-cap-bg:                       #171513;
 
 $accordion-color:                         $body-color;
 $accordion-bg:                            transparent;
@@ -270,11 +270,11 @@ $progress-bar-bg:                   $primary;
 
 $list-group-color:                  #afb0be !default;
 $list-group-action-hover-color:     $list-group-color;
-$list-group-bg:                     #151521;
+$list-group-bg:                     #171513;
 $list-group-hover-bg:               #101113;
 $list-group-border-color:           rgba($black, .125);
 $list-group-active-color:           $white;
-$list-group-active-bg:              #435ebe;
+$list-group-active-bg:              #383633;
 $list-group-active-border-color:    $list-group-active-bg;
 $list-group-disabled-color:         $black;
 $list-group-action-color:           $gray-700;
@@ -297,7 +297,7 @@ $toast-color:                       $body-color ;
 $toast-background-color:            rgba(44, 46, 66, .85) ;
 $toast-border-color:                rgba(0, 0, 0, .1);
 $toast-header-color:                $white;
-$toast-header-background-color:     #35354d;
+$toast-header-background-color:     #2B2826;
 
 
 
@@ -308,11 +308,11 @@ $kbd-bg:                            $gray-900;
 $pre-color:                         null;
 
 // Layout Horizontal
-$horizontal-header-bg: #171722;
-$horizontal-navbar-bg: #22223c;
-$horizontal-submenu-bg: #191926;
-$horizontal-submenu-link-color: #9899ac;
-$horizontal-submenu-link-hover-bg: #1b1b28;
+$horizontal-header-bg: #171513;
+$horizontal-navbar-bg: #1F1D1A;
+$horizontal-submenu-bg: #171513;
+$horizontal-submenu-link-color: #A19E99;
+$horizontal-submenu-link-hover-bg: #1F1D1A;
 $horizontal-submenu-link-hover-color: #187de4;
 $horizontal-submenu-shadow-color: rgba(27, 27, 27, 0.1);
 

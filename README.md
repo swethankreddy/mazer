@@ -92,7 +92,7 @@ Each top-level array (`interns`, `mentors`, `tasks`, `submissions`) is treated a
 
 | File | Change |
 |---|---|
-| `src/assets/scss/_variables.scss` | Palette (canvas `#F8F9FD`, text `#1A1F2B`, iris accent `#5454DE`, status colours), Geist, 10px radius, white sidebar |
+| `src/assets/scss/_variables.scss` | Palette "Graphite & Brass" (stone canvas `#FAF7F4`, text `#1E1A14`, graphite primary `#24211D`, status colours), Geist, 10px radius, white sidebar |
 | `src/assets/scss/themes/dark/_variables-dark.scss` | Matching dark values |
 | `src/assets/scss/themes/dark/app-dark.scss` | Imports the product rules again inside `html[data-bs-theme="dark"]`, because Mazer re-emits Bootstrap there with higher specificity |
 | `src/assets/scss/_fonts.scss` | Nunito replaced by self-hosted Geist (variable woff2) |
@@ -114,8 +114,8 @@ Mazer's own JavaScript, build and demo pages are unchanged.
 
 ## Decisions
 
-- **Calm, light and current.** A slightly cool canvas, white cards, one iris accent and soft status pills. Titles sit on the page rather than in a coloured band, so the eye goes straight to the numbers and the queue.
-- **Colour built, not picked.** The palette was generated in OKLCH so lightness steps look even across hues, and greys are tinted toward the accent. Every text and background pair passes WCAG AA in both themes (lowest 4.5:1, most above 5:1), and the four status colours pass a colour-blind separation check (deuteranopia ΔE 13.7 light, 10.0 dark).
+- **Graphite & Brass.** A warm stone canvas, white cards, near-black graphite for actions and a brass tone only where the eye should go (links, selection, the chart). No purple anywhere. With the brand this quiet, the status pills carry most of the colour on screen, so state is what stands out. Titles sit on the page rather than in a coloured band.
+- **Colour built, not picked.** The palette was generated in OKLCH so lightness steps look even across hues, and greys are tinted toward the accent. Every text and background pair passes WCAG AA in both themes (lowest 4.66:1 light, 6.3:1 dark), and the four status colours pass a colour-blind separation check (deuteranopia ΔE 10.9 light, 12.1 dark). Three directions were compared before this one was chosen.
 - **Status is never colour alone.** Every pill carries an icon and a word. Initials avatars use six identity tints that are separate from the status colours.
 - **Hard to make a mistake.** Approve is disabled until the rubric is complete. Request changes asks for a note. Every decision can be undone from the toast.
 - **Plain ES modules, no framework.** The brief is about Bootstrap 5 and ES6, so the product code is small modules over Mazer's existing Bootstrap bundle. `html\`\`` escapes every value, so names and feedback can't inject markup.

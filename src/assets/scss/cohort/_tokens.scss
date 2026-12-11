@@ -1,87 +1,89 @@
-// Cohort Console tokens. Generated in OKLCH (scratch palette.mjs) and checked:
-// every text/background pair is WCAG AA or better in both themes, and the four status
-// dots pass the dataviz colour-blind separation check. Neutrals are tinted toward the
-// iris accent (hue 268-277) so the greys feel part of the palette.
-// Status: rev = in review (iris), chg = changes requested (amber), due = overdue (crimson),
-// apv = approved (teal). Each status always ships with an icon and a word.
+// Cohort Console tokens: "Graphite & Brass". Generated in OKLCH (scratch dirs.mjs) and checked:
+// every text/background pair is WCAG AA or better in both themes (lowest 4.66:1 light, 6.3:1 dark),
+// and the four status dots pass the dataviz colour-blind separation check in both themes.
+// No hue sits in the purple band. Neutrals are warm stone (hue 75, very low chroma).
+// Accent = near-black graphite for actions (light ink in dark mode); brass for links, selection and the chart.
+// Status: rev = in review (slate blue), chg = changes requested (amber), due = overdue (red),
+// apv = approved (green). Each status always ships with an icon and a word.
+// Avatars: six muted identity tints (stone, slate, sage, clay, steel, olive), never status colours.
 
 :root,
 [data-bs-theme="light"] {
-  --cc-canvas: #F8F9FD;
+  --cc-canvas: #FAF7F4;
   --cc-surface: #FFFFFF;
-  --cc-fill: #F1F3F9;
-  --cc-border: #E1E4EB;
-  --cc-border-strong: #CDD1DA;
-  --cc-text: #1A1F2B;
-  --cc-text-2: #535865;
-  --cc-text-3: #6A6F7B;
-  --cc-accent: #5454DE;
-  --cc-accent-hover: #4641C7;
-  --cc-accent-soft: #ECEFFF;
-  --cc-accent-text: #4644C2;
-  --cc-apv: #007255;
-  --cc-apv-bg: #D7F9EB;
-  --cc-apv-dot: #00B793;
-  --cc-rev: #4644C2;
-  --cc-rev-bg: #ECEFFF;
-  --cc-rev-dot: #676CF4;
-  --cc-chg: #8D5406;
-  --cc-chg-bg: #FFF0D7;
-  --cc-chg-dot: #ED9E2F;
-  --cc-due: #B3203A;
-  --cc-due-bg: #FFEBEA;
-  --cc-due-dot: #CF2845;
-  --cc-chart: #686EEE;
-  --cc-chart-soft: #C5CEFF;
+  --cc-fill: #F5F2EE;
+  --cc-border: #E5E1DD;
+  --cc-border-strong: #D3CFC9;
+  --cc-text: #1E1A14;
+  --cc-text-2: #59544E;
+  --cc-text-3: #716C66;
+  --cc-accent: #24211D;
+  --cc-accent-hover: #383531;
+  --cc-accent-soft: #F9EDD8;
+  --cc-accent-text: #78521C;
+  --cc-chart: #C49548;
+  --cc-chart-soft: #EBDCC1;
   --cc-on-accent: #FFFFFF;
-  --cc-shadow-sm: 0 1px 2px rgba(26, 31, 43, .04), 0 1px 3px rgba(26, 31, 43, .04);
-  --cc-shadow-lg: 0 12px 32px -8px rgba(26, 31, 43, .18), 0 4px 8px -4px rgba(26, 31, 43, .08);
-  --cc-ring: 0 0 0 3px color-mix(in oklab, var(--cc-accent) 28%, transparent);
+  --cc-apv: #1C6E47;
+  --cc-apv-bg: #DEF8E7;
+  --cc-apv-dot: #2EB27A;
+  --cc-rev: #255C87;
+  --cc-rev-bg: #E4F1FE;
+  --cc-rev-dot: #3786C3;
+  --cc-chg: #8F520D;
+  --cc-chg-bg: #FFF0DA;
+  --cc-chg-dot: #EF9D32;
+  --cc-due: #B02A2F;
+  --cc-due-bg: #FFEBE9;
+  --cc-due-dot: #D0363B;
+  --cc-av-0: #F7E9D6; --cc-av-0-ink: #63471C;
+  --cc-av-1: #DAEEFE; --cc-av-1-ink: #25526F;
+  --cc-av-2: #DBF2E4; --cc-av-2-ink: #255940;
+  --cc-av-3: #FEE5DC; --cc-av-3-ink: #6D3F2F;
+  --cc-av-4: #D5F1F5; --cc-av-4-ink: #05585F;
+  --cc-av-5: #ECEDD7; --cc-av-5-ink: #4F501F;
+  --cc-shadow-sm: 0 1px 2px rgba(30, 26, 20, .05), 0 1px 3px rgba(30, 26, 20, .04);
+  --cc-shadow-lg: 0 12px 32px -8px rgba(30, 26, 20, .18), 0 4px 8px -4px rgba(30, 26, 20, .08);
+  --cc-ring: 0 0 0 3px color-mix(in oklab, var(--cc-accent-text) 40%, transparent);
   --cc-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --cc-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  // Initials avatars: six soft identity tints (not status colours)
-  --cc-av-0: #ECEFFF; --cc-av-0-ink: #4644C2;
-  --cc-av-1: #E3F2FF; --cc-av-1-ink: #1D5C99;
-  --cc-av-2: #F7E8FF; --cc-av-2-ink: #7A3AA6;
-  --cc-av-3: #FFEFE4; --cc-av-3-ink: #8F4A1A;
-  --cc-av-4: #E2F6F3; --cc-av-4-ink: #1E6A60;
-  --cc-av-5: #FDE8F1; --cc-av-5-ink: #9A2E5E;
 }
 
 [data-bs-theme="dark"] {
-  --cc-canvas: #0C0E14;
-  --cc-surface: #14171E;
-  --cc-fill: #1B1E25;
-  --cc-border: #272A32;
-  --cc-border-strong: #343842;
-  --cc-text: #EFF0F4;
-  --cc-text-2: #B6BAC5;
-  --cc-text-3: #9A9EA9;
-  --cc-accent: #585AE1;
-  --cc-accent-hover: #686EEE;
-  --cc-accent-soft: #242849;
-  --cc-accent-text: #ADB8FF;
-  --cc-apv: #6BDDB5;
-  --cc-apv-bg: #0B2D22;
-  --cc-apv-dot: #00B793;
-  --cc-rev: #ADB8FF;
-  --cc-rev-bg: #242849;
-  --cc-rev-dot: #808AFF;
-  --cc-chg: #F8BF6C;
-  --cc-chg-bg: #3A2710;
-  --cc-chg-dot: #D58800;
-  --cc-due: #FF9495;
-  --cc-due-bg: #451E1F;
-  --cc-due-dot: #DD3956;
-  --cc-chart: #818CF9;
-  --cc-chart-soft: #383D6C;
-  --cc-on-accent: #FFFFFF;
+  --cc-canvas: #0F0D0B;
+  --cc-surface: #171513;
+  --cc-fill: #1F1D1A;
+  --cc-border: #2B2826;
+  --cc-border-strong: #383633;
+  --cc-text: #F1F0ED;
+  --cc-text-2: #BDBAB6;
+  --cc-text-3: #A19E99;
+  --cc-accent: #EBE7E1;
+  --cc-accent-hover: #D5D0C8;
+  --cc-accent-soft: #352917;
+  --cc-accent-text: #E6BD77;
+  --cc-chart: #D6A95B;
+  --cc-chart-soft: #4B3A1D;
+  --cc-on-accent: #181613;
+  --cc-apv: #83DAA9;
+  --cc-apv-bg: #142C1F;
+  --cc-apv-dot: #23B189;
+  --cc-rev: #92C4EE;
+  --cc-rev-bg: #172B3B;
+  --cc-rev-dot: #5399D1;
+  --cc-chg: #F5C076;
+  --cc-chg-bg: #362512;
+  --cc-chg-dot: #CA8F12;
+  --cc-due: #FB9795;
+  --cc-due-bg: #431F1F;
+  --cc-due-dot: #CC3143;
+  --cc-av-0: #362917; --cc-av-0-ink: #E2C69F;
+  --cc-av-1: #1B2E3B; --cc-av-1-ink: #A8D1EE;
+  --cc-av-2: #1B3125; --cc-av-2-ink: #A9D7BD;
+  --cc-av-3: #3B251E; --cc-av-3-ink: #EEBEAE;
+  --cc-av-4: #143034; --cc-av-4-ink: #9CD6DD;
+  --cc-av-5: #2C2D18; --cc-av-5-ink: #CCCFA2;
   --cc-shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
   --cc-shadow-lg: 0 16px 40px -8px rgba(0, 0, 0, .6);
-  --cc-av-0: #242849; --cc-av-0-ink: #ADB8FF;
-  --cc-av-1: #142C42; --cc-av-1-ink: #8CC4F5;
-  --cc-av-2: #2E1D3D; --cc-av-2-ink: #D3A6F2;
-  --cc-av-3: #3A2516; --cc-av-3-ink: #F3B48A;
-  --cc-av-4: #11302C; --cc-av-4-ink: #7DD8C9;
-  --cc-av-5: #3A1A29; --cc-av-5-ink: #F4A3C6;
+  --cc-ring: 0 0 0 3px color-mix(in oklab, var(--cc-accent-text) 45%, transparent);
 }

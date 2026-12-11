@@ -95,8 +95,8 @@ $btn-colors: (
 //
 // Settings for the `<body>` element.
 
-$body-bg: #F8F9FD !default; // canvas
-$body-color: #1A1F2B !default;
+$body-bg: #FAF7F4 !default; // canvas (warm stone)
+$body-color: #1E1A14 !default;
 $body-text-align: null !default;
 
 // Bootstrap Variables
@@ -157,12 +157,12 @@ $colors: (
 ) !default;
 // scss-docs-end colors-map
 
-$primary:       #5454DE !default; // iris accent
+$primary:       #24211D !default; // graphite ink
 $secondary:     $gray-600 !default;
-$success:       #007255 !default;
+$success:       #1C6E47 !default;
 $info:          $cyan !default;
-$warning:       #ED9E2F !default;
-$danger:        #B3203A !default;
+$warning:       #EF9D32 !default;
+$danger:        #B02A2F !default;
 $light:         $gray-400 !default;
 $dark:          $body-bg;
 
@@ -170,13 +170,13 @@ $dark:          $body-bg;
 // Mazer Variables
 
 $sidebar-bg: #FFFFFF !default;
-$sidebar-link-color: #535865 !default;
-$sidebar-link-hover-bg:         #F1F3F9 !default;
-$sidebar-link-hover-color:      #1A1F2B !default;
+$sidebar-link-color: #59544E !default;
+$sidebar-link-hover-bg:         #F5F2EE !default;
+$sidebar-link-hover-color:      #1E1A14 !default;
 $sidebar-submenu-color:         $sidebar-link-color !default;
 $sidebar-submenu-hover-color:   $primary !default;
-$sidebar-border-color:          #E1E4EB !default;
-$sidebar-title-color:           #6A6F7B !default;
+$sidebar-border-color:          #E5E1DD !default;
+$sidebar-title-color:           #716C66 !default;
 
 // Pages
 $page-auth-bg:   $white !default;
