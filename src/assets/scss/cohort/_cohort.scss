@@ -331,3 +331,6 @@ a { color: var(--cc-accent-text); text-underline-offset: 3px; }
 @media (hover: hover) and (pointer: fine) { .sidebar-wrapper .sidebar-header .sidebar-toggler.x a:hover { background: var(--cc-fill); color: var(--cc-text); } }
 .sidebar-wrapper .sidebar-header > .d-flex { gap: 4px; }
 .sidebar-wrapper .sidebar-header .logo { margin-right: auto; }
+// Logo glyph: true centre. Bootstrap Icons shifts glyphs down .125em for inline text; inside the tile that sat the icon low.
+.cc-brand-mark i { display: block; line-height: 1; font-size: 1.0625rem; }
+.cc-brand-mark i::before { display: block; vertical-align: 0; }
