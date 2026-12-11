@@ -10,7 +10,7 @@
 .cc-top-end { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 
 // Shared controls
-.cc-top-icon, .cc-top-btn {
+.cc-top-icon {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   height: 40px; min-width: 40px; padding: 0; border-radius: 10px;
   border: 1px solid var(--cc-border); background: var(--cc-surface); color: var(--cc-text-2);
@@ -18,15 +18,12 @@
   transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 160ms var(--cc-ease-out);
 }
 .cc-top-icon { width: 40px; font-size: 1.125rem; }
-.cc-top-btn { padding: 0 6px 0 12px; }
-.cc-top-icon:active, .cc-top-btn:active, .cc-user:active { transform: scale(0.97); }
-.cc-top-icon:focus-visible, .cc-top-btn:focus-visible, .cc-user:focus-visible, .cc-source:focus-visible { outline: 0; box-shadow: var(--cc-ring); }
-.cc-top-icon i::before, .cc-top-btn i::before { vertical-align: 0; }
+.cc-top-icon:active { transform: scale(0.97); }
+.cc-top-icon:focus-visible { outline: 0; box-shadow: var(--cc-ring); }
+.cc-top-icon i::before { vertical-align: 0; }
 .cc-top-icon[aria-expanded="true"] { background: var(--cc-fill); color: var(--cc-text); }
 @media (hover: hover) and (pointer: fine) {
-  .cc-top-icon:hover, .cc-top-btn:hover { background: var(--cc-fill); color: var(--cc-text); border-color: var(--cc-border-strong); }
-  .cc-user:hover { background: var(--cc-fill); }
-  .cc-source:hover { border-color: var(--cc-border-strong); color: var(--cc-text); }
+  .cc-top-icon:hover { background: var(--cc-fill); color: var(--cc-text); border-color: var(--cc-border-strong); }
 }
 .cc-key {
   display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px;
@@ -35,30 +32,16 @@
 }
 .cc-key + .cc-key { margin-left: 4px; }
 
-// Global search
-.cc-gsearch { position: relative; flex: 0 1 440px; min-width: 0; }
-.cc-gsearch > i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--cc-text-3); pointer-events: none; }
-.cc-gsearch > i::before { vertical-align: 0; }
-.cc-gsearch .form-control {
-  height: 40px; padding: 0 40px 0 38px; border-radius: 10px; font-size: .875rem;
-  background: var(--cc-surface); border-color: var(--cc-border); color: var(--cc-text);
-}
-.cc-gsearch .form-control::placeholder { color: var(--cc-text-3); }
-.cc-gsearch .form-control:focus { border-color: var(--cc-accent); box-shadow: var(--cc-ring); }
-.cc-gsearch .form-control::-webkit-search-cancel-button { display: none; }
-.cc-gsearch > .cc-key { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); pointer-events: none; transition: opacity 120ms ease; }
-.cc-gsearch .form-control:focus ~ .cc-key, .cc-gsearch .form-control:not(:placeholder-shown) ~ .cc-key { opacity: 0; }
-
 // Popovers (search results, notifications, account): one surface style, scale in from their trigger
 .cc-pop {
   background: var(--cc-surface); color: var(--cc-text); border: 1px solid var(--cc-border);
   border-radius: 14px; box-shadow: var(--cc-shadow-lg); padding: 6px;
   --bs-dropdown-link-active-bg: var(--cc-fill); --bs-dropdown-link-active-color: var(--cc-text);
 }
-.cc-pop.dropdown-menu.show, .cc-results:not([hidden]) { animation: cc-pop-in 160ms var(--cc-ease-out); }
+.cc-pop.dropdown-menu.show { animation: cc-pop-in 160ms var(--cc-ease-out); }
 .cc-pop.dropdown-menu-end { transform-origin: top right; }
-.cc-results { position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 1030; max-height: min(460px, 70vh); overflow: auto; transform-origin: top center; }
-@keyframes cc-pop-in { from { opacity: 0; transform: scale(0.97) translateY(-4px); } }
+.dropup .cc-pop { transform-origin: bottom left; }
+@keyframes cc-pop-in { from { opacity: 0; transform: scale(0.97); } }
 .cc-pop-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 8px; }
 .cc-pop-head h2 { font-size: .9375rem; font-weight: 650; margin: 0; color: var(--cc-text); }
 .cc-pop-foot { display: block; text-align: center; padding: 10px; margin-top: 4px; border-top: 1px solid var(--cc-border); font-size: .8125rem; font-weight: 600; color: var(--cc-accent-text); text-decoration: none; }
@@ -80,16 +63,6 @@
 .cc-opt-empty { padding: 28px 16px; text-align: center; font-size: .8125rem; color: var(--cc-text-3); }
 .cc-opt-empty strong { display: block; color: var(--cc-text); font-size: .875rem; margin-bottom: 2px; }
 .cc-opt-empty.is-error strong { color: var(--cc-due); }
-
-// Data-source pill
-.cc-source {
-  display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 10px; border-radius: 999px;
-  border: 1px solid var(--cc-border); background: var(--cc-surface); color: var(--cc-text-2);
-  font-size: .8125rem; font-weight: 600; text-decoration: none; white-space: nowrap;
-  transition: border-color 150ms ease, color 150ms ease;
-}
-.cc-source-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--cc-apv-dot); box-shadow: 0 0 0 3px var(--cc-apv-bg); }
-.cc-source[data-tone="warn"] .cc-source-dot { background: var(--cc-chg-dot); box-shadow: 0 0 0 3px var(--cc-chg-bg); }
 
 // Notifications
 .cc-bell { position: relative; }
@@ -125,19 +98,7 @@ li.cc-note-item { align-items: center; }
 .cc-note-empty strong { display: block; color: var(--cc-text); font-size: .875rem; margin-bottom: 2px; }
 .cc-note-empty.is-error strong { color: var(--cc-due); }
 
-// Account
-.cc-user {
-  display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 8px 0 4px; margin-left: 4px;
-  border: 0; border-radius: 12px; background: transparent; color: var(--cc-text); text-align: left;
-  transition: background-color 150ms ease, transform 160ms var(--cc-ease-out);
-}
-.cc-user .cc-av { width: 34px; height: 34px; }
-.cc-user-name { white-space: nowrap; }
-.cc-user-name b { display: block; font-size: .875rem; font-weight: 600; line-height: 1.2; }
-.cc-user-name small { display: block; font-size: .75rem; color: var(--cc-text-3); }
-.cc-user > i { font-size: .75rem; color: var(--cc-text-3); transition: transform 200ms var(--cc-ease-out); }
-.cc-user[aria-expanded="true"] > i { transform: rotate(180deg); }
-.cc-menu { width: 300px; }
+.cc-menu { width: 268px; }
 .cc-menu-who { display: flex; align-items: center; gap: 12px; padding: 10px; }
 .cc-menu-who b { display: block; font-size: .9375rem; font-weight: 650; }
 .cc-menu-who small { display: block; font-size: .75rem; color: var(--cc-text-3); }
@@ -150,8 +111,6 @@ li.cc-note-item { align-items: center; }
 .cc-menu .dropdown-item i::before { vertical-align: 0; }
 .cc-menu .dropdown-item:focus-visible { outline: 0; box-shadow: var(--cc-ring); }
 .cc-menu .dropdown-divider { border-color: var(--cc-border); margin: 6px 4px; opacity: 1; }
-.cc-menu-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 4px 4px 10px; font-size: .875rem; }
-.cc-menu-row .cc-seg label { min-width: 0; padding: 0 10px; gap: 6px; display: inline-flex; }
 
 // Modals: command palette and shortcuts
 .cc-modal { --bs-modal-bg: var(--cc-surface); --bs-modal-color: var(--cc-text); --bs-modal-border-color: var(--cc-border); --bs-modal-border-radius: 16px; --bs-backdrop-opacity: .4; }
@@ -175,30 +134,100 @@ li.cc-note-item { align-items: center; }
 .cc-keys dd { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  .cc-pop.dropdown-menu.show, .cc-results:not([hidden]) { animation: cc-in 120ms ease; }
+  .cc-pop.dropdown-menu.show { animation: cc-in 120ms ease; }
   .cc-modal.fade .modal-dialog { transform: none; }
-  .cc-top-icon:active, .cc-top-btn:active, .cc-user:active { transform: none; }
+  .cc-top-icon:active, .cc-find:active, .cc-user:active, .cc-mode button:active { transform: none; }
+  .cc-week-bar i { transition: none; }
 }
 
-// Tablet: sidebar collapses behind the burger; Commands becomes an icon
-@media (max-width: 1199.98px) {
-  .cc-cmd span, .cc-cmd .cc-key { display: none; }
-  .cc-cmd { width: 40px; padding: 0; }
-  .cc-gsearch { flex-basis: 360px; }
-  .cc-source { width: 32px; padding: 0; justify-content: center; } // dot only; the label is in its tooltip
-  .cc-source-label { display: none; }
+
+// ---------- Top bar parts (own layout: find field, batch progress, bell) ----------
+.cc-find {
+  flex: 0 1 460px; min-width: 0; height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 8px 0 13px;
+  border: 1px solid var(--cc-border); border-radius: 10px; background: var(--cc-surface); color: var(--cc-text-3);
+  font-size: .875rem; text-align: left; cursor: text;
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 160ms var(--cc-ease-out);
 }
-.cc-search-icon { display: none; }
-// Phone: search turns into an icon that opens the palette; avatar only
+.cc-find i::before { vertical-align: 0; }
+.cc-find-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cc-find-text { color: var(--cc-text-2); }
+.cc-find-hint { color: var(--cc-text-3); }
+.cc-find:active { transform: scale(0.99); }
+.cc-find:focus-visible { outline: 0; border-color: var(--cc-accent); box-shadow: var(--cc-ring); }
+@media (hover: hover) and (pointer: fine) { .cc-find:hover { border-color: var(--cc-border-strong); } }
+
+// Batch progress: where the cohort is, at a glance
+.cc-week { display: flex; flex-direction: column; justify-content: center; gap: 6px; width: 148px; height: 40px; padding: 0 2px; text-decoration: none; color: var(--cc-text); }
+.cc-week-text { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; line-height: 1; white-space: nowrap; }
+.cc-week-text b { font-size: .8125rem; font-weight: 650; }
+.cc-week-text small { font-size: .6875rem; color: var(--cc-text-3); }
+.cc-week-bar { display: block; height: 4px; border-radius: 999px; background: var(--cc-fill); overflow: hidden; }
+.cc-week-bar i { display: block; height: 100%; background: var(--cc-accent); border-radius: inherit; transform: scaleX(0); transform-origin: left; transition: transform 600ms var(--cc-ease-out); }
+.cc-week:focus-visible { outline: 0; box-shadow: var(--cc-ring); border-radius: 8px; }
+@media (hover: hover) and (pointer: fine) { .cc-week:hover .cc-week-text b { color: var(--cc-accent-text); } }
+.cc-top-end > .dropdown { margin-left: 8px; padding-left: 16px; border-left: 1px solid var(--cc-border); }
+
+// ---------- Sidebar footer: data source, theme, account (fills the empty lower-left) ----------
+#sidebar .sidebar-wrapper { display: flex; flex-direction: column; }
+#sidebar .sidebar-menu { flex: 1 0 auto; }
+.cc-side-foot { position: sticky; bottom: 0; margin-top: auto; padding: 12px 16px 16px; background: inherit; border-top: 1px solid var(--cc-border); display: grid; gap: 10px; }
+.cc-side-row { display: flex; align-items: center; gap: 8px; }
+
+.cc-source { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 6px 8px; margin-left: -8px; border-radius: 10px; color: var(--cc-text); text-decoration: none; transition: background-color 150ms ease; }
+.cc-source-dot { flex: none; width: 8px; height: 8px; margin: 0 3px; border-radius: 999px; background: var(--cc-apv-dot); box-shadow: 0 0 0 3px var(--cc-apv-bg); }
+.cc-source[data-tone="warn"] .cc-source-dot { background: var(--cc-chg-dot); box-shadow: 0 0 0 3px var(--cc-chg-bg); }
+.cc-source-text { min-width: 0; line-height: 1.25; }
+.cc-source-text b { display: block; font-size: .8125rem; font-weight: 600; }
+.cc-source-text small { display: block; font-size: .6875rem; color: var(--cc-text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cc-source:focus-visible { outline: 0; box-shadow: var(--cc-ring); }
+
+// Theme: two icon buttons in one track, both perfectly centred
+.cc-mode { flex: none; display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--cc-fill); }
+.cc-mode button {
+  width: 30px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 7px;
+  background: transparent; color: var(--cc-text-3); font-size: .875rem; line-height: 1;
+  transition: background-color 150ms ease, color 150ms ease, transform 160ms var(--cc-ease-out);
+}
+.cc-mode button i { line-height: 1; }
+.cc-mode button i::before { vertical-align: 0; display: block; }
+.cc-mode button[aria-pressed="true"] { background: var(--cc-surface); color: var(--cc-text); box-shadow: var(--cc-shadow-sm), 0 0 0 1px var(--cc-border); }
+.cc-mode button:active { transform: scale(0.94); }
+.cc-mode button:focus-visible { outline: 0; box-shadow: var(--cc-ring); }
+@media (hover: hover) and (pointer: fine) { .cc-mode button[aria-pressed="false"]:hover { color: var(--cc-text); } }
+
+// Account card
+.cc-account { position: relative; }
+.cc-user {
+  width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px; border: 1px solid var(--cc-border); border-radius: 12px;
+  background: var(--cc-surface); color: var(--cc-text); text-align: left;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 160ms var(--cc-ease-out);
+}
+.cc-user .cc-av { width: 34px; height: 34px; }
+.cc-user-name { flex: 1; min-width: 0; line-height: 1.25; }
+.cc-user-name b { display: block; font-size: .875rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cc-user-name small { display: block; font-size: .75rem; color: var(--cc-text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cc-user > i { color: var(--cc-text-3); font-size: .875rem; }
+.cc-user > i::before { vertical-align: 0; }
+.cc-user:active { transform: scale(0.98); }
+.cc-user:focus-visible { outline: 0; box-shadow: var(--cc-ring); }
+.cc-user[aria-expanded="true"] { border-color: var(--cc-border-strong); background: var(--cc-fill); }
+@media (hover: hover) and (pointer: fine) {
+  .cc-user:hover { border-color: var(--cc-border-strong); }
+  .cc-source:hover { background: var(--cc-fill); }
+}
+
+// Tablet: the sidebar slides away behind the burger; drop the find hint
+@media (max-width: 1199.98px) { .cc-find-hint { display: none; } }
+// Phone: the find field becomes an icon button; the week bar hides (the page subtitle says it)
 @media (max-width: 767.98px) {
   #main > .cc-top { margin: -12px -16px 16px; padding: 0 16px; height: 56px; gap: 8px; }
-  .cc-gsearch, .cc-cmd { display: none; }
-  .cc-search-icon { display: inline-flex; }
-  .cc-source { width: 32px; padding: 0; justify-content: center; }
-  .cc-source-label, .cc-user-name, .cc-user > i { display: none; }
-  .cc-user { padding: 0; margin-left: 0; }
-  .cc-top-end { gap: 6px; }
-  // Panels become sheets under the bar with even 12px margins (Popper's inline position is overridden).
-  .cc-notes.show, .cc-menu.show { position: fixed !important; inset: 64px 12px auto 12px !important; transform: none !important; width: auto; max-width: none; }
+  .cc-find { flex: none; width: 40px; padding: 0; justify-content: center; }
+  .cc-find-text, .cc-find .cc-key, .cc-week { display: none; }
+  .cc-top-end > .dropdown { border: 0; padding: 0; margin: 0; }
+  .cc-notes.show { position: fixed !important; inset: 64px 12px auto 12px !important; transform: none !important; width: auto; max-width: none; }
   .cc-note-list { max-height: 60vh; }
 }
+
+// The slide-in sidebar sits above the sticky top bar (below xl it overlays the page)
+@media (max-width: 1199.98px) { #sidebar .sidebar-wrapper { z-index: 1040; } }
+.cc-week { width: 168px; }

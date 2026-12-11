@@ -50,16 +50,15 @@ npm run seed         # optional: regenerate data.json (same seed gives the same 
 
 The sidebar lists only these five screens. Mazer's demo pages (components, forms, charts, maps and so on) are still in `src/` and still build, so the starting point stays visible in the repository, but they are not in the product menu. Mazer's original dashboard is at `template-dashboard.html`.
 
-### Top bar
+### Top bar and sidebar footer
 
-Built from Mazer's own navbar pattern (`layouts/vertical-navbar.html`) as `partials/topbar.html` + `components/topbar.js`, on every product page:
+Started from Mazer's navbar pattern (`layouts/vertical-navbar.html`) and laid out for this product: `partials/topbar.html`, the footer in `layouts/sidebar.html`, behaviour in `components/topbar.js`.
 
-- **Search** (press `/`): grouped results for interns, submissions and tasks from `GET /search`, arrow keys and Enter, opens the matching drawer in place.
-- **Data source**: shows Sample data, a remote API host, or a warning when slow or failing requests are being simulated; opens Settings.
-- **Command palette** (`⌘K` / `Ctrl K`): go to any screen, review next, add intern, export CSV, switch theme, keyboard shortcuts, plus live search results.
-- **Notifications**: unread badge, All / Unread, mark all as read (remembered in this browser), each item opens the submission or intern.
-- **Account**: Rohan Kulkarni, the mentor every review in this demo is recorded as, with his interns, queue and review count from `GET /me`, appearance switch, shortcuts. Sign-in is not part of the demo, and Sign out says so.
-- On tablets Commands and the data label shrink to icons; on phones search opens the palette and the menus become sheets.
+- **Search or run a command** (`⌘K`, `Ctrl K` or `/`): one field instead of a separate search box and Commands button. It opens a palette with grouped interns, submissions and tasks from `GET /search`, plus actions: go to any screen, review next, add intern, export CSV, switch theme, keyboard shortcuts.
+- **Batch progress**: "Week 6 of 10" with a bar, from `GET /meta`; opens Tasks.
+- **Notifications**: unread badge, All / Unread, mark all as read (remembered in this browser); each item opens the submission or intern.
+- **Sidebar footer** (the lower-left corner): the data source (Sample data with latency, a live API host, or a warning when failures or slow requests are simulated), a light/dark switch, and the signed-in mentor. Rohan Kulkarni is the mentor every review in this demo is recorded as; his menu shows his interns, queue and review count from `GET /me`. Sign-in is not part of the demo, and Sign out says so.
+- Phones: the field becomes a search icon and the footer travels with the slide-in sidebar.
 
 ### Reviewing
 

@@ -4,10 +4,7 @@
             <div class="logo">
                 <a href="index.html" class="cc-brand"><span class="cc-brand-mark" aria-hidden="true"><i class="bi bi-journal-check"></i></span><span>Cohort Console<small>Front-end internship</small></span></a>
             </div>
-            <label class="cc-theme" for="toggle-dark" title="Switch light or dark theme">
-                <input class="visually-hidden" type="checkbox" id="toggle-dark" aria-label="Dark theme">
-                <i class="bi bi-moon" aria-hidden="true"></i><i class="bi bi-sun" aria-hidden="true"></i>
-            </label>
+            {% if not product %}<label class="cc-theme" for="toggle-dark" title="Switch light or dark theme"><i class="bi bi-moon" aria-hidden="true"></i><i class="bi bi-sun" aria-hidden="true"></i></label>{% endif %}
             <div class="sidebar-toggler  x">
                 <a href="#" class="sidebar-hide d-xl-none d-block"><i class="bi bi-x bi-middle"></i></a>
             </div>
@@ -49,4 +46,46 @@
             {% endif %}{% endfor %}
         </ul>
     </div>
+    {# Mazer's dark.js listens to this checkbox; the switch below drives it #}
+    <input class="visually-hidden" type="checkbox" id="toggle-dark" aria-hidden="true" tabindex="-1">
+    {% if product %}
+    <div class="cc-side-foot">
+        <div class="cc-side-row">
+            <a href="settings.html" class="cc-source" id="cc-source">
+                <span class="cc-source-dot" aria-hidden="true"></span>
+                <span class="cc-source-text"><b class="cc-source-label">Sample data</b><small class="cc-source-sub">Mock API</small></span>
+            </a>
+            <div class="cc-mode" role="group" aria-label="Theme">
+                <button type="button" data-theme="light" aria-pressed="false" aria-label="Light theme" title="Light"><i class="bi bi-sun" aria-hidden="true"></i></button>
+                <button type="button" data-theme="dark" aria-pressed="false" aria-label="Dark theme" title="Dark"><i class="bi bi-moon" aria-hidden="true"></i></button>
+            </div>
+        </div>
+
+        {# Signed-in mentor: opens upward #}
+        <div class="dropup cc-account">
+            <button type="button" class="cc-user" id="cc-user" data-bs-toggle="dropdown" data-bs-offset="0,8"
+                    data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Account menu">
+                <span class="cc-av cc-av-2" aria-hidden="true">RK</span>
+                <span class="cc-user-name"><b id="cc-user-name">Rohan Kulkarni</b><small id="cc-user-role">Mentor</small></span>
+                <i class="bi bi-chevron-expand" aria-hidden="true"></i>
+            </button>
+            <div class="dropdown-menu cc-pop cc-menu" aria-labelledby="cc-user">
+                <div class="cc-menu-who">
+                    <span class="cc-av cc-av-2 is-lg" aria-hidden="true">RK</span>
+                    <span><b data-me="name">Rohan Kulkarni</b><small data-me="email">&nbsp;</small></span>
+                </div>
+                <dl class="cc-menu-stats">
+                    <div><dt>Interns</dt><dd data-me="interns">–</dd></div>
+                    <div><dt>To review</dt><dd data-me="waiting">–</dd></div>
+                    <div><dt>Reviewed</dt><dd data-me="reviewed">–</dd></div>
+                </dl>
+                <a class="dropdown-item" href="interns.html?mentor=M1" id="cc-my-interns"><i class="bi bi-people" aria-hidden="true"></i>My interns</a>
+                <a class="dropdown-item" href="submissions.html?mentor=M1&amp;status=rev" id="cc-my-queue"><i class="bi bi-inboxes" aria-hidden="true"></i>My review queue</a>
+                <button type="button" class="dropdown-item" data-cc-action="shortcuts"><i class="bi bi-keyboard" aria-hidden="true"></i>Keyboard shortcuts<kbd class="cc-key ms-auto">?</kbd></button>
+                <div class="dropdown-divider"></div>
+                <button type="button" class="dropdown-item" data-cc-action="signout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i>Sign out</button>
+            </div>
+        </div>
+    </div>
+    {% endif %}
 </div>

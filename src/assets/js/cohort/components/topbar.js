@@ -1,6 +1,7 @@
-// Top bar: global search, data-source pill, command palette, notifications, account menu.
-// Every list here comes from the API client (GET /search, /notifications, /me), so it works the
-// same against the mock or a real backend. Markup: partials/topbar.html.
+// App chrome: the top bar (find -> command palette, batch progress, notifications) and the
+// sidebar footer (data source, theme, signed-in mentor). Every list comes from the API client
+// (GET /search, /meta, /notifications, /me), so it works the same against the mock or a real
+// backend. Markup: partials/topbar.html and layouts/sidebar.html.
 import { api } from '../api/client.js'
 import { getSettings } from '../api/settings.js'
 import { $, $$, html, raw, setHTML, debounce } from '../core/dom.js'
@@ -64,68 +65,37 @@ function comboKeys(input, getItems, getActive, setActive, run, close) {
   })
 }
 
-// ---------------------------------------------------------------- data-source pill
+// ---------------------------------------------------------------- data source (sidebar footer)
 function renderSource() {
   const s = getSettings()
   const el = $('#cc-source')
-  let label = 'Sample data', tone = 'ok', title = 'Reading data.json through the mock API. Change it in Settings.'
+  if (!el) return
+  let label = 'Sample data', sub = `Mock API · ${s.latency} ms`, tone = 'ok'
   if (s.source === 'remote') {
     let host = s.baseURL
     try { host = new URL(s.baseURL).host } catch { /* keep raw */ }
-    label = host ? `API · ${host}` : 'Remote API'
-    title = `Reading from ${s.baseURL || 'a remote API (no address set)'}`
+    label = 'Live API'; sub = host || 'No address set'; tone = host ? 'ok' : 'warn'
   } else if (s.failRate > 0) {
-    label = 'Sample data · errors on'; tone = 'warn'; title = `Simulating failures on ${Math.round(s.failRate * 100)}% of requests`
+    tone = 'warn'; sub = `${Math.round(s.failRate * 100)}% of requests fail`
   } else if (s.latency >= 800) {
-    label = 'Sample data · slow'; tone = 'warn'; title = `Every request is delayed by ${s.latency} ms`
+    tone = 'warn'; sub = `Slow · ${s.latency} ms per request`
   }
   el.dataset.tone = tone
-  el.title = title
-  el.setAttribute('aria-label', `Data source: ${label}. Open settings`)
+  el.setAttribute('aria-label', `Data source: ${label}, ${sub}. Open settings`)
   $('.cc-source-label', el).textContent = label
+  $('.cc-source-sub', el).textContent = sub
 }
 
-// ---------------------------------------------------------------- global search (top bar)
-function initSearch() {
-  const box = $('#cc-gsearch'), input = $('#cc-q'), pop = $('#cc-q-pop'), list = $('#cc-q-list')
-  let items = [], active = -1, seq = 0
-
-  const setActive = (n) => {
-    active = n
-    $$('.cc-opt', list).forEach((o) => o.setAttribute('aria-selected', String(+o.dataset.n === n)))
-    const el = $(`#cc-q-${n}`)
-    input.setAttribute('aria-activedescendant', el ? el.id : '')
-    el?.scrollIntoView({ block: 'nearest' })
-  }
-  const open = () => { pop.hidden = false; input.setAttribute('aria-expanded', 'true') }
-  const close = () => { pop.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant') }
-  const run = (it) => { close(); input.blur(); openTarget(it.kind, it.id) }
-
-  const query = debounce(async () => {
-    const q = input.value.trim()
-    const mine = ++seq
-    if (!q) { close(); return }
-    open()
-    if (!items.length) setHTML(list, html`<div class="cc-opt-empty">Searching…</div>`)
-    try {
-      const res = await api.get(`/search?q=${encodeURIComponent(q)}`)
-      if (mine !== seq) return
-      items = resultItems(res)
-      if (!items.length) { setHTML(list, html`<div class="cc-opt-empty"><strong>No match for “${q}”</strong>Try a first name, a submission ID like T4-031, or a task.</div>`); active = -1; return }
-      renderOptions(list, items, 'cc-q', 0)
-      setActive(0)
-    } catch (err) {
-      if (mine === seq) setHTML(list, html`<div class="cc-opt-empty is-error"><strong>Search failed</strong>${err.message}</div>`)
-    }
-  }, 120)
-
-  input.addEventListener('input', () => { items = []; query() })
-  input.addEventListener('focus', () => { if (input.value.trim()) { open(); query() } })
-  comboKeys(input, () => items, () => active, setActive, run, () => { if (!pop.hidden) close(); else input.blur() })
-  list.addEventListener('mousedown', (e) => e.preventDefault()) // keep focus in the input
-  list.addEventListener('click', (e) => { const o = e.target.closest('.cc-opt'); if (o) run(items[+o.dataset.n]) })
-  list.addEventListener('mousemove', (e) => { const o = e.target.closest('.cc-opt'); if (o && +o.dataset.n !== active) setActive(+o.dataset.n) })
-  document.addEventListener('click', (e) => { if (!box.contains(e.target)) close() })
+// ---------------------------------------------------------------- batch progress (top bar)
+async function renderWeek(ready) {
+  const el = $('#cc-week')
+  const meta = await ready
+  if (!meta) { el.hidden = true; return }
+  const { currentWeek: w, weeks, batch } = meta.cohort
+  $('[data-week="label"]', el).textContent = `Week ${w} of ${weeks}`
+  $('[data-week="batch"]', el).textContent = `${batch} batch`
+  $('#cc-week-fill').style.transform = `scaleX(${Math.min(1, w / weeks)})`
+  el.title = `${weeks - w} ${weeks - w === 1 ? 'week' : 'weeks'} left in the ${batch} batch`
 }
 
 // ---------------------------------------------------------------- command palette
@@ -253,29 +223,32 @@ function initNotes() {
   return { reload: load }
 }
 
-// ---------------------------------------------------------------- account menu
+// ---------------------------------------------------------------- theme + account (sidebar footer)
 function setTheme(theme) {
-  // Drive Mazer's own switch (dark.js listens to #toggle-dark), so both controls stay in step.
+  // Drive Mazer's own checkbox: dark.js listens to it, saves the choice and sets data-bs-theme.
   const t = $('#toggle-dark')
   if (t) { t.checked = theme === 'dark'; t.dispatchEvent(new Event('input', { bubbles: true })) }
   else document.documentElement.setAttribute('data-bs-theme', theme)
 }
 
-async function initMe() {
-  const syncTheme = () => {
-    const dark = document.documentElement.getAttribute('data-bs-theme') === 'dark'
-    $('#cc-theme-dark').checked = dark
-    $('#cc-theme-light').checked = !dark
+function initTheme() {
+  const buttons = $$('.cc-mode button')
+  const sync = () => {
+    const now = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'dark' : 'light'
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.theme === now)))
   }
-  syncTheme()
-  new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-bs-theme'] })
-  $$('input[name="cc-theme"]').forEach((r) => r.addEventListener('change', () => setTheme(r.value)))
+  sync()
+  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-bs-theme'] })
+  buttons.forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.theme)))
+}
 
+async function initMe() {
+  if (!$('#cc-user')) return
   try {
     const me = await api.get('/me')
-    for (const el of $$('#cc-user .cc-av, .cc-menu-who .cc-av')) { const big = el.classList.contains('is-lg'); el.outerHTML = String(avatar(me.name, big ? 'is-lg' : '')) }
+    for (const el of $$('.cc-account .cc-av')) el.outerHTML = String(avatar(me.name, el.classList.contains('is-lg') ? 'is-lg' : ''))
     $('#cc-user-name').textContent = me.name
-    $('#cc-user-role').textContent = me.role
+    $('#cc-user-role').textContent = `${me.role} · ${me.waiting} to review`
     $$('[data-me]').forEach((el) => { el.textContent = me[el.dataset.me] })
     $('#cc-my-interns').href = `interns.html?mentor=${me.id}`
     $('#cc-my-queue').href = `submissions.html?mentor=${me.id}&status=rev`
@@ -286,22 +259,21 @@ async function initMe() {
 let keysModal
 function showKeys() { keysModal ??= window.bootstrap.Modal.getOrCreateInstance($('#cc-keys')); keysModal.show() }
 
-export function initTopbar() {
+export function initTopbar(ready) {
   if (!$('#cc-top')) return
   // Show ⌘ on Apple keyboards, Ctrl elsewhere.
   $$('[data-mod]').forEach((el) => { el.textContent = el.textContent.replace('Ctrl', isMac ? '⌘' : 'Ctrl') })
-  $('#cc-cmd-open').setAttribute('aria-keyshortcuts', isMac ? 'Meta+K' : 'Control+K')
 
   renderSource()
   window.addEventListener('storage', (e) => { if (e.key === 'cc:settings') renderSource() })
   document.addEventListener('cc:settings', renderSource)
-  initSearch()
+  renderWeek(ready)
   const palette = initPalette()
   const notes = initNotes()
+  initTheme()
   initMe()
 
-  $('#cc-cmd-open').addEventListener('click', () => palette.open())
-  $('#cc-search-open').addEventListener('click', () => palette.open())
+  $('#cc-find').addEventListener('click', () => palette.open())
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-cc-action]')?.dataset.ccAction
     if (a === 'shortcuts') showKeys()
@@ -310,14 +282,9 @@ export function initTopbar() {
   document.addEventListener('cc:changed', () => notes.reload())
 
   document.addEventListener('keydown', (e) => {
-    const modalOpen = document.querySelector('.modal.show, .offcanvas.show')
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (!$('#cc-palette').classList.contains('show')) palette.open(); return }
-    if (modalOpen || typing(e.target) || e.metaKey || e.ctrlKey || e.altKey) return
-    if (e.key === '/') {
-      e.preventDefault()
-      const q = $('#cc-q')
-      if (q.offsetParent) q.focus(); else palette.open()
-    } else if (e.key === '?') { e.preventDefault(); showKeys() }
+    if (document.querySelector('.modal.show, .offcanvas.show') || typing(e.target) || e.metaKey || e.ctrlKey || e.altKey) return
+    if (e.key === '/') { e.preventDefault(); palette.open() }
+    else if (e.key === '?') { e.preventDefault(); showKeys() }
   })
-
 }

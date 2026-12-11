@@ -24,4 +24,4 @@ export async function refreshCounts() {
 }
 
 export const ready = refreshCounts()
-initTopbar()
+initTopbar(ready)
