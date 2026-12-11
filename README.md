@@ -81,6 +81,8 @@ Pages never know which source they are using.
 
 The layout is data too. `assets/static/data/ui.json` lists the stat cards and every table's columns (label, cell type, field path, sort key, where it goes on a phone). `core/spec.js` renders them. Adding, removing or reordering a column is a JSON edit. This follows the same idea as KeshavSoft's own `json-to-dom` packages: describe the UI in JSON, render it in one place. Every list has a loading skeleton, an empty state and an error state with **Try again**. To see them, set a delay or a failure rate in Settings.
 
+**Loading.** Skeletons are part of the HTML (`partials/skeletons.html`, rendered at build time from the same `ui.json`), so a fresh page paints its real headings, stat labels, icons and column headers at once, with grey shapes only where data will go. Each shape matches its content: bars sit inside the real text line boxes, rows keep their 60 px height and the chart keeps its 180 px box, so nothing moves when data arrives (measured: no layout shift on any screen). The shimmer starts only after 300 ms, so a fast load never flashes. The first fill fades in once in 200 ms; filter and sort reloads stay instant. If a request fails, its placeholders are cleared and the error is shown in their place.
+
 Times are computed against `cohort.asOf` in the data (11 Dec 2026, 09:40 IST), so the sample reads the same whenever it is opened.
 
 ### API contract
