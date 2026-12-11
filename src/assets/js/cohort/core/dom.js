@@ -18,7 +18,25 @@ export function html(strings, ...values) {
   return raw(out)
 }
 
-export const setHTML = (el, frag) => { el.innerHTML = String(frag) }
+// Containers that start with a first-paint skeleton carry data-sk (see partials/skeletons.html).
+// The first real fill removes it and fades the content in once; later fills are instant.
+export function setHTML(el, frag) {
+  el.innerHTML = String(frag)
+  if (el.hasAttribute('data-sk')) {
+    el.removeAttribute('data-sk')
+    el.classList.add('cc-in')
+    el.addEventListener('animationend', () => el.classList.remove('cc-in'), { once: true })
+  }
+}
+
+// After a load finishes (or fails), clear any inline placeholder that nothing filled,
+// so an error never leaves grey bars shimmering forever.
+export function settle(root = document) {
+  root.querySelectorAll('.cc-sk-text').forEach((el) => el.remove())
+  // A block that never received data (its request failed): empty it rather than leave it pulsing.
+  // The error message itself is shown by the page, next to the part that failed.
+  root.querySelectorAll('[data-sk]').forEach((el) => { el.removeAttribute('data-sk'); el.innerHTML = '' })
+}
 
 export function debounce(fn, ms = 200) {
   let t

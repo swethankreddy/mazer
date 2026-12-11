@@ -4,11 +4,12 @@
 {% extends 'src/layouts/master.html' %}
 
 {% block content %}
+{% import 'src/partials/skeletons.html' as sk %}
 <div class="page-content cc-page">
     <header class="cc-page-head">
         <div>
             <h1>Submissions</h1>
-            <p class="cc-sub" id="sub-summary">Every task hand-in this batch</p>
+            <p class="cc-sub" id="sub-summary">{{ sk.text(32) }}</p>
         </div>
         <div class="cc-head-actions">
             <button type="button" class="cc-btn cc-btn-secondary" id="export"><i class="bi bi-download" aria-hidden="true"></i>Export CSV</button>
@@ -18,11 +19,11 @@
     <section class="cc-card" aria-label="Submissions list">
         <div class="cc-card-head">
             <div class="btn-group cc-filters is-scroll" role="group" aria-label="Status">
-                <input type="radio" class="btn-check" name="status" id="s-all" value="all"><label class="btn" for="s-all">All<span class="n" data-c="all"></span></label>
-                <input type="radio" class="btn-check" name="status" id="s-rev" value="rev"><label class="btn" for="s-rev">Waiting<span class="n" data-c="rev"></span></label>
-                <input type="radio" class="btn-check" name="status" id="s-chg" value="chg"><label class="btn" for="s-chg">Changes<span class="n" data-c="chg"></span></label>
-                <input type="radio" class="btn-check" name="status" id="s-due" value="due"><label class="btn" for="s-due">Overdue<span class="n" data-c="due"></span></label>
-                <input type="radio" class="btn-check" name="status" id="s-apv" value="apv"><label class="btn" for="s-apv">Approved<span class="n" data-c="apv"></span></label>
+                <input type="radio" class="btn-check" name="status" id="s-all" value="all"><label class="btn" for="s-all">All<span class="n" data-c="all">{{ sk.text(3) }}</span></label>
+                <input type="radio" class="btn-check" name="status" id="s-rev" value="rev"><label class="btn" for="s-rev">Waiting<span class="n" data-c="rev">{{ sk.text(2) }}</span></label>
+                <input type="radio" class="btn-check" name="status" id="s-chg" value="chg"><label class="btn" for="s-chg">Changes<span class="n" data-c="chg">{{ sk.text(2) }}</span></label>
+                <input type="radio" class="btn-check" name="status" id="s-due" value="due"><label class="btn" for="s-due">Overdue<span class="n" data-c="due">{{ sk.text(1) }}</span></label>
+                <input type="radio" class="btn-check" name="status" id="s-apv" value="apv"><label class="btn" for="s-apv">Approved<span class="n" data-c="apv">{{ sk.text(2) }}</span></label>
             </div>
         </div>
         <form class="cc-toolbar" id="filters" role="search" onsubmit="return false">
@@ -35,16 +36,16 @@
             <select class="form-select" id="f-task" name="task"><option value="">All tasks</option></select>
             <label class="visually-hidden" for="f-mentor">Mentor</label>
             <select class="form-select" id="f-mentor" name="mentor"><option value="">All mentors</option></select>
-            <span class="cc-result" id="result" aria-live="polite"></span>
+            <span class="cc-result" id="result" aria-live="polite">{{ sk.text(14) }}</span>
         </form>
         <div class="table-responsive">
             <table class="cc-chart" aria-describedby="result">
                 <caption class="visually-hidden">Submissions. Column headers sort the list.</caption>
-                <thead id="head"></thead>
-                <tbody id="rows"></tbody>
+                <thead id="head">{{ sk.head(ui.tables.submissions) }}</thead>
+                <tbody id="rows" data-sk>{{ sk.rows(ui.tables.submissions, 10) }}</tbody>
             </table>
         </div>
-        <nav class="cc-pager" aria-label="Pages"><span id="range">&nbsp;</span><ul class="pagination" id="pages"></ul></nav>
+        <nav class="cc-pager" aria-label="Pages"><span id="range">{{ sk.text(18) }}</span><ul class="pagination" id="pages"></ul></nav>
     </section>
 </div>
 {% include 'src/partials/cohort-overlays.html' %}

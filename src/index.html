@@ -4,47 +4,48 @@
 {% extends 'src/layouts/master.html' %}
 
 {% block content %}
+{% import 'src/partials/skeletons.html' as sk %}
 <div class="page-content cc-page" id="overview" aria-busy="true">
     <header class="cc-page-head">
         <div>
             <h1>Review desk</h1>
-            <p class="cc-sub"><span data-bind="batch">…</span> batch, week <span data-bind="week">…</span>, <span data-bind="interns">…</span> interns</p>
+            <p class="cc-sub"><span data-bind="batch">{{ sk.text(8) }}</span> batch, week <span data-bind="week">{{ sk.text(6) }}</span>, <span data-bind="interns">{{ sk.text(2) }}</span> interns</p>
         </div>
         <div class="cc-head-actions">
-            <p class="cc-hint-inline" id="next-hint">&nbsp;</p>
+            <p class="cc-hint-inline" id="next-hint">{{ sk.text(26) }}</p>
             <button class="cc-btn cc-btn-primary" id="review-next" type="button">Review next <kbd>N</kbd></button>
         </div>
     </header>
 
-    <nav class="cc-stats" id="stats" aria-label="Totals"></nav>
+    <nav class="cc-stats" id="stats" aria-label="Totals" data-sk>{{ sk.stats(ui.overview.stats) }}</nav>
 
     <div class="cc-grid">
         <section class="cc-card cc-stack" aria-labelledby="q-title">
             <div class="cc-card-head">
                 <h2 id="q-title">Review queue</h2>
                 <div class="btn-group cc-filters" role="group" aria-label="Show">
-                    <input type="radio" class="btn-check" name="qf" id="qf-rev" value="rev" checked><label class="btn" for="qf-rev">Waiting<span class="n" data-bind="c-rev"></span></label>
-                    <input type="radio" class="btn-check" name="qf" id="qf-chg" value="chg"><label class="btn" for="qf-chg">Changes<span class="n" data-bind="c-chg"></span></label>
-                    <input type="radio" class="btn-check" name="qf" id="qf-due" value="due"><label class="btn" for="qf-due">Overdue<span class="n" data-bind="c-due"></span></label>
+                    <input type="radio" class="btn-check" name="qf" id="qf-rev" value="rev" checked><label class="btn" for="qf-rev">Waiting<span class="n" data-bind="c-rev">{{ sk.text(2) }}</span></label>
+                    <input type="radio" class="btn-check" name="qf" id="qf-chg" value="chg"><label class="btn" for="qf-chg">Changes<span class="n" data-bind="c-chg">{{ sk.text(2) }}</span></label>
+                    <input type="radio" class="btn-check" name="qf" id="qf-due" value="due"><label class="btn" for="qf-due">Overdue<span class="n" data-bind="c-due">{{ sk.text(1) }}</span></label>
                 </div>
             </div>
             <div class="table-responsive cc-grow">
                 <table class="cc-chart" aria-labelledby="q-title">
-                    <thead id="queue-head"></thead>
-                    <tbody id="queue-rows"></tbody>
+                    <thead id="queue-head">{{ sk.head(ui.tables.queue) }}</thead>
+                    <tbody id="queue-rows" data-sk>{{ sk.rows(ui.tables.queue, 8) }}</tbody>
                 </table>
             </div>
-            <div class="cc-card-foot"><span id="queue-more">&nbsp;</span><a href="submissions.html" id="queue-all">Open all submissions</a></div>
+            <div class="cc-card-foot"><span id="queue-more">{{ sk.text(16) }}</span><a href="submissions.html" id="queue-all">Open all submissions</a></div>
         </section>
 
         <div class="cc-col">
             <section class="cc-card" aria-labelledby="risk-title">
                 <div class="cc-card-head"><h2 id="risk-title">At risk</h2><p>Days past the deadline</p></div>
-                <ul class="cc-risk" id="risk"></ul>
+                <ul class="cc-risk" id="risk" data-sk>{{ sk.risk(5) }}</ul>
             </section>
             <section class="cc-card" aria-labelledby="w-title">
-                <div class="cc-card-head"><h2 id="w-title">Submissions, last 7 days</h2><p data-bind="week-total"></p></div>
-                <div class="cc-plot" id="week-plot" role="img" aria-label="Submissions per day for the last 7 days"></div>
+                <div class="cc-card-head"><h2 id="w-title">Submissions, last 7 days</h2><p data-bind="week-total">{{ sk.text(9) }}</p></div>
+                <div class="cc-plot" id="week-plot" role="img" aria-label="Submissions per day for the last 7 days" data-sk>{{ sk.plot() }}</div>
             </section>
         </div>
     </div>

@@ -1,6 +1,6 @@
 // Interns: roster with per-task progress. Data from GET /interns; columns from ui.json; profile from GET /interns/:id.
 import { api } from '../api/client.js'
-import { $, html, setHTML, debounce } from '../core/dom.js'
+import { $, html, setHTML, debounce, settle } from '../core/dom.js'
 import { plural } from '../core/format.js'
 import { readParams, writeParams, toQuery } from '../core/url.js'
 import { ready } from '../core/boot.js'
@@ -29,7 +29,7 @@ async function load() {
   const mine = ++seq
   writeParams(state, DEFAULTS)
   syncControls()
-  setHTML(rows, skeletonRows(10, cols.length))
+  if (!rows.hasAttribute('data-sk')) setHTML(rows, skeletonRows(10, cols)) // first load keeps the HTML skeleton
   try {
     const res = await api.get(`/interns?${toQuery(state)}`)
     if (mine !== seq) return
@@ -38,6 +38,8 @@ async function load() {
     setHTML(rows, renderRows(cols, res.items))
   } catch (err) {
     if (mine === seq) setHTML(rows, errorRow(cols.length, err.message))
+  } finally {
+    if (mine === seq) settle()
   }
 }
 
@@ -73,16 +75,16 @@ bindRowKeys(rows, open)
 
 // Start-up (wrapped: the Mazer build targets browsers without top-level await)
 ;(async () => {
-  await ready
   try {
-    const [spec, meta] = await Promise.all([loadSpec(), api.get('/meta')])
+    // Reuse the /meta answer boot.js already fetched for the sidebar: one round trip, not two.
+    const [spec, meta] = await Promise.all([loadSpec(), ready.then((m) => m || api.get('/meta'))])
     cols = spec.tables.interns
     setHTML($('#f-mentor'), html`<option value="">All mentors</option>${meta.mentors.map((m) => html`<option value="${m.id}">${m.name}</option>`)}`)
     setHTML($('#f-college'), html`<option value="">All colleges</option>${meta.colleges.map((c) => html`<option value="${c}">${c}</option>`)}`)
     initAddIntern({ mentors: meta.mentors, colleges: meta.colleges, onAdded: showAdded })
     $('#int-summary').textContent = `${meta.cohort.batch} batch, ${meta.colleges.length} colleges, ${meta.mentors.length} mentors, week ${meta.cohort.currentWeek} of ${meta.cohort.weeks}`
   } catch (err) {
-    setHTML(rows, errorRow(1, err.message))
+    setHTML(rows, errorRow(document.querySelectorAll('#head th').length || 1, err.message)); settle()
     return
   }
   load()

@@ -122,9 +122,43 @@ a { color: var(--cc-accent-text); text-underline-offset: 3px; }
 .cc-av.is-lg { width: 44px; height: 44px; font-size: .9375rem; }
 @for $i from 0 through 5 { .cc-av-#{$i} { background: var(--cc-av-#{$i}); color: var(--cc-av-#{$i}-ink); } }
 
-// states
-.cc-sk { display: inline-block; height: .75em; border-radius: 4px; background: var(--cc-fill); width: 70%; animation: cc-pulse 1.2s ease-in-out infinite; }
-@keyframes cc-pulse { 50% { opacity: .5; } }
+// ---------- Skeletons ----------
+// One grey shape per piece of content, same size as what replaces it (no layout shift).
+// The shimmer waits 300 ms before it starts: a fast load swaps straight to content and never
+// flashes a pulse; a slow one shows a calm, linear sweep (constant motion = linear easing).
+.cc-sk {
+  display: inline-block; vertical-align: middle; height: .75em; width: 70%; border-radius: 4px;
+  // Base tone is the text colour at 7% over the surface: visible on white and on graphite alike.
+  --cc-sk-base: color-mix(in oklab, var(--cc-text) 7%, var(--cc-surface));
+  background: var(--cc-sk-base) linear-gradient(90deg, transparent 0, color-mix(in oklab, var(--cc-surface) 60%, transparent) 50%, transparent 100%) no-repeat;
+  background-size: 200% 100%; background-position: 150% 0;
+  animation: cc-shimmer 1.6s linear 300ms infinite;
+}
+@keyframes cc-shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+.cc-sk.is-sm { height: .625em; }
+.cc-sk-text { width: 6ch; max-width: 100%; height: .8em; vertical-align: -0.05em; margin: 0; }
+.cc-sk-av { width: 32px; height: 32px; border-radius: 999px; flex: none; }
+.cc-sk-num { width: 2.2ch; height: .8em; vertical-align: 0; border-radius: 6px; }
+.cc-sk-pill { width: 92px; height: 24px; border-radius: 999px; }
+.cc-sk-pill.is-sm { width: 76px; height: 20px; }
+// Bars sit inside the real <b>/<small> of .cc-person, so each line keeps the text's own line-height.
+.cc-person .cc-sk { max-width: 100%; }
+.cc-days em.cc-sk-em { display: inline-block; width: 76px; height: auto; border-radius: 999px; }
+.cc-sk-berths { display: inline-flex; gap: 4px; }
+.cc-sk-berths .cc-sk { width: 22px; height: 22px; border-radius: 6px; }
+.cc-chart td.num .cc-sk { margin-left: auto; display: block; }
+.cc-chart th .cc-sort-static { display: inline-flex; align-items: center; gap: 4px; }
+.cc-chart th .cc-sort-static i { font-size: .75rem; opacity: .4; }
+// Bars sit on the chart's baseline inside the same 168 px box ApexCharts draws into.
+.cc-sk-plot { box-sizing: border-box; height: 168px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; padding: 18px var(--cc-in) 0; }
+.cc-sk-plot span { display: grid; grid-template-rows: 1fr auto; align-items: end; justify-items: center; gap: 10px; }
+.cc-sk-plot span .cc-sk:first-child { width: 22px; border-radius: 6px 6px 2px 2px; }
+.cc-sk-plot span .cc-sk.is-sm { width: 24px; }
+// First fill only (setHTML clears data-sk and adds cc-in): content fades in once, 200 ms ease-out,
+// opacity only so nothing moves. Later reloads from filters or sorting don't animate: they happen
+// many times a session and should feel instant.
+.cc-in { animation: cc-in 200ms var(--cc-ease-out) both; }
+@keyframes cc-in { from { opacity: 0; } }
 .cc-state { padding: 40px var(--cc-in); text-align: center; color: var(--cc-text-2); }
 .cc-state strong { display: block; color: var(--cc-text); font-weight: 600; margin-bottom: 4px; }
 .cc-state.is-error strong { color: var(--cc-due); }
@@ -171,7 +205,7 @@ a { color: var(--cc-accent-text); text-underline-offset: 3px; }
 .cc-days.is-warn .cc-track i { background: var(--cc-chg-dot); }
 .cc-days.is-due .cc-track i { background: var(--cc-due-dot); }
 @media (hover: hover) and (pointer: fine) { .cc-risk a:hover b { color: var(--cc-accent-text); } }
-.cc-plot { padding: 0 12px 12px; min-height: 196px; }
+.cc-plot { padding: 0 12px 12px; min-height: 180px; } // 168px chart + 12px padding, so the card is the same height before and after it draws
 .cc-plot .apexcharts-tooltip { border-radius: 10px !important; border: 1px solid var(--cc-border) !important; box-shadow: var(--cc-shadow-lg) !important; background: var(--cc-surface) !important; color: var(--cc-text) !important; }
 
 // ---------- Drawers ----------
@@ -270,7 +304,8 @@ a { color: var(--cc-accent-text); text-underline-offset: 3px; }
   .offcanvas.cc-drawer { --bs-offcanvas-transition: opacity 150ms ease; }
   .cc-note, .cc-btn, .cc-actions .btn { transition: opacity 150ms ease; }
   .cc-btn:active, .cc-actions .btn:active { transform: none; }
-  .cc-sk { animation: none; }
+  .cc-sk { animation: none; background-image: none; }
+  .cc-in { animation-duration: 120ms; }
 }
 
 // ---------- Responsive ----------

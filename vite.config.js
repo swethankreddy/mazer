@@ -6,6 +6,8 @@ import nunjucks from 'vite-plugin-nunjucks'
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 import sidebarItems from "./src/sidebar-items.json"
 import horizontalMenuItems from "./src/horizontal-menu-items.json"
+// Cohort Console screen spec: the same JSON the pages render from at runtime, used here for first-paint skeletons
+import ui from "./src/assets/static/data/ui.json"
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -33,6 +35,7 @@ const getVariables = (mode) => {
             web_title: "Mazer Admin Dashboard",
             sidebarItems,
             horizontalMenuItems,
+            ui,
             isDev: mode === 'development'
         }
     })

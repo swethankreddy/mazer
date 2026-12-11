@@ -4,11 +4,12 @@
 {% extends 'src/layouts/master.html' %}
 
 {% block content %}
+{% import 'src/partials/skeletons.html' as sk %}
 <div class="page-content cc-page">
     <header class="cc-page-head">
         <div>
             <h1>Tasks</h1>
-            <p class="cc-sub" id="task-summary">The programme, week by week</p>
+            <p class="cc-sub" id="task-summary">{{ sk.text(30) }}</p>
         </div>
     </header>
 
@@ -16,8 +17,8 @@
         <div class="table-responsive">
             <table class="cc-chart">
                 <caption class="visually-hidden">Tasks with hand-in counts and results</caption>
-                <thead id="head"></thead>
-                <tbody id="rows"></tbody>
+                <thead id="head">{{ sk.head(ui.tables.tasks) }}</thead>
+                <tbody id="rows" data-sk>{{ sk.rows(ui.tables.tasks, 6) }}</tbody>
             </table>
         </div>
         <div class="cc-card-foot"><span>Pass rate counts reviewed hand-ins only: approved out of approved plus changes requested.</span><span>Select a task to see its submissions.</span></div>

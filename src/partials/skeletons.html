@@ -1,0 +1,59 @@
+{#
+  First-paint skeletons. Rendered into the HTML at build time, so they show before any
+  JavaScript runs. Shapes come from the same ui.json the pages render with (column order,
+  cell type, phone placement), so swapping skeleton for data moves nothing.
+  components/states.js draws the same shapes for later reloads (filters, sorting).
+  Every container holding one carries data-sk; core/dom.js setHTML removes it on first fill.
+#}
+
+{% macro cls(c) -%}
+{{ 'num' if c.align == 'num' }} {{ 'cc-hide-lg' if c.hideBelow == 'lg' }} {{ ('cc-m-hide' if c.mobile == 'hide' else 'cc-m-' + c.mobile) if c.mobile }}
+{%- endmacro %}
+
+{% macro cell(c, i) -%}
+{%- set w = [14, 10, 16, 12, 9, 13][i % 6] -%}
+{%- if c.cell == 'person' -%}
+<span class="cc-person"><i class="cc-sk cc-sk-av"></i><span><b><i class="cc-sk" style="width:{{ 96 + (i * 17) % 40 }}px"></i></b><small><i class="cc-sk is-sm" style="width:{{ 56 + (i * 13) % 30 }}px"></i></small></span></span>
+{%- elif c.cell == 'title' -%}
+<span class="cc-person"><span><b><i class="cc-sk" style="width:{{ 120 + (i * 23) % 50 }}px"></i></b><small><i class="cc-sk is-sm" style="width:44px"></i></small></span></span>
+{%- elif c.cell == 'status' -%}
+<i class="cc-sk cc-sk-pill"></i>
+{%- elif c.cell == 'berths' -%}
+<span class="cc-sk-berths">{% for n in range(6) %}<i class="cc-sk"></i>{% endfor %}</span>
+{%- elif c.align == 'num' -%}
+<i class="cc-sk" style="width:28px"></i>
+{%- else -%}
+<i class="cc-sk" style="width:{{ w }}ch"></i>
+{%- endif -%}
+{%- endmacro %}
+
+{# Real column labels (they never change), so only the body is a placeholder. #}
+{% macro head(cols) -%}
+<tr>{% for c in cols %}<th scope="col" class="{{ cls(c) }}">{% if c.sortable %}<span class="cc-sort-static">{{ c.label }}<i class="bi bi-arrow-down-up" aria-hidden="true"></i></span>{% else %}{{ c.label }}{% endif %}</th>{% endfor %}</tr>
+{%- endmacro %}
+
+{% macro rows(cols, n) -%}
+{% for r in range(n) %}<tr class="cc-sk-row" aria-hidden="true">{% for c in cols %}<td class="{{ cls(c) }}">{{ cell(c, loop.index0 + r) }}</td>{% endfor %}</tr>{% endfor %}
+{%- endmacro %}
+
+{# Stat cards: label and icon are known up front; value and note load. #}
+{% macro stats(list) -%}
+{% for s in list %}<div class="cc-stat" aria-hidden="true">
+    <span class="cc-stat-label">{{ s.label }}</span>
+    <strong><i class="cc-sk cc-sk-num"></i></strong>
+    <span class="cc-stat-icon is-{{ s.tone }}"><i class="bi bi-{{ s.icon }}"></i></span>
+    {% if s.note %}<span class="cc-stat-note"><i class="cc-sk is-sm" style="width:{{ [120, 80, 150, 140][loop.index0 % 4] }}px"></i></span>{% endif %}
+</div>{% endfor %}
+{%- endmacro %}
+
+{% macro risk(n) -%}
+{% for r in range(n) %}<li aria-hidden="true"><span class="cc-person"><i class="cc-sk cc-sk-av"></i><span><b><i class="cc-sk" style="width:{{ 104 + (r * 19) % 36 }}px"></i></b><small><i class="cc-sk is-sm" style="width:{{ 150 + (r * 11) % 40 }}px"></i></small></span></span><span class="cc-days"><em class="cc-sk cc-sk-em">&nbsp;</em><span class="cc-track"></span></span></li>{% endfor %}
+{%- endmacro %}
+
+{# Seven bars of varied height on the chart's baseline, same 168px box as the chart. #}
+{% macro plot() -%}
+<div class="cc-sk-plot" aria-hidden="true">{% for h in [64, 52, 22, 38, 30, 18, 26] %}<span><i class="cc-sk" style="height:{{ h }}%"></i><i class="cc-sk is-sm"></i></span>{% endfor %}</div>
+{%- endmacro %}
+
+{# Inline text placeholder that sits on the text baseline, width in characters. #}
+{% macro text(ch) -%}<i class="cc-sk cc-sk-text" style="width:{{ ch }}ch" aria-hidden="true"></i>{%- endmacro %}

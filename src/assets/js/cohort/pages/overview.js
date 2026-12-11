@@ -1,6 +1,6 @@
 // Overview: the review desk. Data from GET /overview and GET /submissions; layout from ui.json.
 import { api } from '../api/client.js'
-import { $, $$, html, setHTML } from '../core/dom.js'
+import { $, $$, html, setHTML, settle } from '../core/dom.js'
 import { setAsOf, waitLong, plural } from '../core/format.js'
 import { ready } from '../core/boot.js'
 import { loadSpec, renderHead, renderRows, renderStats, avatar } from '../core/spec.js'
@@ -32,7 +32,7 @@ async function loadOverview() {
     $('#next-hint').textContent = old ? `Oldest: ${old.id}, waiting ${waitLong(old.waitH)}` : 'The queue is clear.'
     $('#review-next').disabled = !old
     renderRisk(o.atRisk)
-    if (!chartDrawn) { weekChart($('#week-plot'), o.daily); chartDrawn = true }
+    if (!chartDrawn) { setHTML($('#week-plot'), ''); weekChart($('#week-plot'), o.daily); chartDrawn = true }
   } catch (err) {
     setHTML($('#risk'), html`<li class="d-block p-0">${errorBlock(err.message)}</li>`)
   } finally {
@@ -54,7 +54,7 @@ function renderRisk(list) {
 
 async function loadQueue() {
   const cols = spec.tables.queue
-  setHTML(rows, skeletonRows(5, cols.length))
+  if (!rows.hasAttribute('data-sk')) setHTML(rows, skeletonRows(8, cols)) // first load keeps the HTML skeleton
   try {
     const list = await api.get(`/submissions?status=${filter}&sort=wait&dir=desc&per=8`)
     if (!list.items.length) {
@@ -70,7 +70,7 @@ async function loadQueue() {
   }
 }
 
-const refresh = () => { loadOverview(); loadQueue() }
+const refresh = () => Promise.allSettled([loadOverview(), loadQueue()]).then(() => settle())
 
 // ---- Events --------------------------------------------------------------
 $$('input[name="qf"]').forEach((r) => r.addEventListener('change', () => { filter = r.value; loadQueue() }))
@@ -95,11 +95,11 @@ document.addEventListener('keydown', (e) => {
 
 // Start-up (wrapped: the Mazer build targets browsers without top-level await)
 ;(async () => {
-  await ready
   try {
-    spec = await loadSpec()
+    spec = (await Promise.all([loadSpec(), ready]))[0]
   } catch (err) {
     setHTML($('#stats'), errorBlock(err.message))
+    settle()
     return
   }
   setHTML($('#queue-head'), renderHead(spec.tables.queue))

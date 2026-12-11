@@ -1,6 +1,6 @@
 // Submissions: the full list. State lives in the URL; data from GET /submissions; columns from ui.json.
 import { api } from '../api/client.js'
-import { $, $$, html, setHTML, debounce } from '../core/dom.js'
+import { $, $$, html, setHTML, debounce, settle } from '../core/dom.js'
 import { plural } from '../core/format.js'
 import { readParams, writeParams, toQuery } from '../core/url.js'
 import { ready } from '../core/boot.js'
@@ -30,7 +30,7 @@ async function load() {
   const mine = ++seq
   writeParams(state, DEFAULTS)
   syncControls()
-  setHTML(rows, skeletonRows(8, cols.length))
+  if (!rows.hasAttribute('data-sk')) setHTML(rows, skeletonRows(8, cols)) // first load keeps the HTML skeleton
   try {
     const res = await api.get(`/submissions?${toQuery({ ...state, per: 20 })}`)
     if (mine !== seq) return // a newer request superseded this one
@@ -46,6 +46,8 @@ async function load() {
     renderPager(res)
   } catch (err) {
     if (mine === seq) { setHTML(rows, errorRow(cols.length, err.message)); setHTML($('#pages'), ''); $('#range').textContent = '' }
+  } finally {
+    if (mine === seq) settle()
   }
 }
 
@@ -124,15 +126,15 @@ $('#export').addEventListener('click', exportCsv)
 
 // Start-up (wrapped: the Mazer build targets browsers without top-level await)
 ;(async () => {
-  await ready
   try {
-    const [spec, meta] = await Promise.all([loadSpec(), api.get('/meta')])
+    // Reuse the /meta answer boot.js already fetched for the sidebar: one round trip, not two.
+    const [spec, meta] = await Promise.all([loadSpec(), ready.then((m) => m || api.get('/meta'))])
     cols = spec.tables.submissions
     setHTML($('#f-task'), html`<option value="">All tasks</option>${meta.tasks.map((t) => html`<option value="${t.id}">${t.id} ${t.title}</option>`)}`)
     setHTML($('#f-mentor'), html`<option value="">All mentors</option>${meta.mentors.map((m) => html`<option value="${m.id}">${m.name}</option>`)}`)
     $('#sub-summary').textContent = `${meta.cohort.batch} batch, ${plural(meta.counts.all, 'hand-in')} across ${meta.tasks.length} tasks`
   } catch (err) {
-    setHTML(rows, errorRow(1, err.message))
+    setHTML(rows, errorRow(document.querySelectorAll('#head th').length || 1, err.message)); settle()
     return
   }
   load()

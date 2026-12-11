@@ -4,11 +4,12 @@
 {% extends 'src/layouts/master.html' %}
 
 {% block content %}
+{% import 'src/partials/skeletons.html' as sk %}
 <div class="page-content cc-page">
     <header class="cc-page-head">
         <div>
             <h1>Interns</h1>
-            <p class="cc-sub" id="int-summary">Everyone in this batch, task by task</p>
+            <p class="cc-sub" id="int-summary">{{ sk.text(32) }}</p>
         </div>
         <div class="cc-head-actions">
             <button class="cc-btn cc-btn-primary" id="add-intern" type="button" data-bs-toggle="offcanvas" data-bs-target="#cc-add" aria-controls="cc-add"><i class="bi bi-person-plus" aria-hidden="true"></i>Add intern</button>
@@ -35,13 +36,13 @@
             <select class="form-select" id="f-mentor"><option value="">All mentors</option></select>
             <label class="visually-hidden" for="f-college">College</label>
             <select class="form-select" id="f-college"><option value="">All colleges</option></select>
-            <span class="cc-result" id="result" aria-live="polite"></span>
+            <span class="cc-result" id="result" aria-live="polite">{{ sk.text(9) }}</span>
         </form>
         <div class="table-responsive">
             <table class="cc-chart" aria-describedby="result">
                 <caption class="visually-hidden">Interns. Column headers sort the list.</caption>
-                <thead id="head"></thead>
-                <tbody id="rows"></tbody>
+                <thead id="head">{{ sk.head(ui.tables.interns) }}</thead>
+                <tbody id="rows" data-sk>{{ sk.rows(ui.tables.interns, 10) }}</tbody>
             </table>
         </div>
     </section>

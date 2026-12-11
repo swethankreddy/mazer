@@ -11,7 +11,11 @@ export async function refreshCounts() {
   try {
     const meta = await api.get('/meta')
     setAsOf(meta.cohort.asOf)
-    $$('[data-count="waiting"]').forEach((el) => { el.textContent = meta.counts.rev || '' })
+    $$('[data-count="waiting"]').forEach((el) => {
+      const first = !el.textContent
+      el.textContent = meta.counts.rev || ''
+      if (first) el.classList.add('cc-in') // fades in with the page content, not a sudden pop
+    })
     return meta
   } catch {
     return null
