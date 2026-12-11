@@ -47,6 +47,8 @@
   --cc-ring: 0 0 0 3px color-mix(in oklab, var(--cc-accent-text) 40%, transparent);
   --cc-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --cc-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --cc-mark-bg: var(--cc-accent); --cc-mark-ink: var(--cc-on-accent); --cc-mark-ring: var(--cc-shadow-sm);
+  --cc-show-light: block; --cc-show-dark: none;
 }
 
 [data-bs-theme="dark"] {
@@ -86,4 +88,6 @@
   --cc-shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
   --cc-shadow-lg: 0 16px 40px -8px rgba(0, 0, 0, .6);
   --cc-ring: 0 0 0 3px color-mix(in oklab, var(--cc-accent-text) 45%, transparent);
+  --cc-mark-bg: var(--cc-fill); --cc-mark-ink: var(--cc-accent-text); --cc-mark-ring: inset 0 0 0 1px var(--cc-border-strong);
+  --cc-show-light: none; --cc-show-dark: block;
 }

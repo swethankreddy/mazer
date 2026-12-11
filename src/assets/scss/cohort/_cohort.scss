@@ -15,7 +15,7 @@ a { color: var(--cc-accent-text); text-underline-offset: 3px; }
 // ---------- Sidebar ----------
 .cc-brand { display: flex; align-items: center; gap: 10px; color: var(--cc-text); text-decoration: none; font-weight: 650; font-size: 1rem; letter-spacing: -0.015em; }
 .cc-brand:hover { color: var(--cc-text); }
-.cc-brand-mark { width: 32px; height: 32px; border-radius: 10px; background: var(--cc-accent); color: var(--cc-on-accent); display: grid; place-items: center; font-size: .9375rem; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--cc-chart) 55%, transparent); }
+.cc-brand-mark { width: 34px; height: 34px; flex: none; border-radius: 9px; background: var(--cc-mark-bg); color: var(--cc-mark-ink); display: grid; place-items: center; font-size: 1rem; box-shadow: var(--cc-mark-ring); }
 .cc-brand small { display: block; font-size: .75rem; font-weight: 500; color: var(--cc-text-3); letter-spacing: 0; }
 .sidebar-wrapper .menu .sidebar-link { border-radius: 10px; font-weight: 500; }
 .sidebar-wrapper .menu .sidebar-item.active > .sidebar-link { background: var(--cc-fill); box-shadow: inset 0 0 0 1px var(--cc-border); color: var(--cc-text); }
@@ -313,3 +313,21 @@ a { color: var(--cc-accent-text); text-underline-offset: 3px; }
 .offcanvas.cc-drawer.offcanvas-end { border-left: 1px solid var(--cc-border); }
 .offcanvas:focus-visible, .offcanvas:focus { outline: 0; }
 .sidebar-wrapper .menu .sidebar-item.active > .sidebar-link span.cc-count { color: var(--cc-on-accent); font-weight: 600; }
+
+// Theme switch (theme differences come from tokens, because this file is also compiled inside Mazer's dark wrapper): one quiet icon button over Mazer's own #toggle-dark checkbox (dark.js listens to it).
+.sidebar-header .logo { min-width: 0; }
+.cc-theme { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; color: var(--cc-text-2); cursor: pointer; margin: 0; transition: background-color 150ms ease, color 150ms ease, transform 160ms var(--cc-ease-out); }
+.cc-theme i { grid-area: 1 / 1; font-size: 1rem; line-height: 1; }
+.cc-theme i::before { vertical-align: 0; }
+.cc-theme .bi-moon { display: var(--cc-show-light); }
+.cc-theme .bi-sun { display: var(--cc-show-dark); }
+.cc-theme:active { transform: scale(.94); }
+.cc-theme:has(input:focus-visible) { box-shadow: var(--cc-ring); color: var(--cc-text); }
+@media (hover: hover) and (pointer: fine) { .cc-theme:hover { background: var(--cc-fill); color: var(--cc-text); } }
+// Phone/tablet close button: same quiet 34px button as the theme switch, in the header row.
+.sidebar-wrapper .sidebar-header .sidebar-toggler.x { position: static; display: flex; }
+.sidebar-wrapper .sidebar-header .sidebar-toggler.x a { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; color: var(--cc-text-2); font-size: 1.25rem; }
+.sidebar-wrapper .sidebar-header .sidebar-toggler.x a i::before { vertical-align: 0; }
+@media (hover: hover) and (pointer: fine) { .sidebar-wrapper .sidebar-header .sidebar-toggler.x a:hover { background: var(--cc-fill); color: var(--cc-text); } }
+.sidebar-wrapper .sidebar-header > .d-flex { gap: 4px; }
+.sidebar-wrapper .sidebar-header .logo { margin-right: auto; }
