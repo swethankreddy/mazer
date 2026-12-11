@@ -8,13 +8,21 @@ All names and data are fictional. Nothing here is an official KeshavSoft product
 
 **Live demo:** _to be added_
 
+| Overview | Submissions |
+|---|---|
+| ![Overview: totals, review queue, interns at risk, submissions per day](docs/screenshots/overview.png) | ![Submissions: filters, status tabs, sortable table](docs/screenshots/submissions.png) |
+
+| Interns | Interns on a phone |
+|---|---|
+| ![Interns roster with a cell per task](docs/screenshots/interns.png) | <img src="docs/screenshots/interns-phone.png" alt="Interns on a 390 px phone: rows become cards" width="260"> |
+
 ## What the brief asked for, and where it is
 
 | Brief | Where |
 |---|---|
 | Fork Mazer and customise the UI (theme, layout, new components) | Theme in Mazer's own SCSS variables; five new screens; review drawer, profile drawer, toast, status badges, task strip, lateness scale |
 | Bind components to `data.json` or API endpoints | `src/assets/static/data/data.json`, served through `api/client.js` and `api/mock.js` (REST routes), switchable to a remote URL. Table columns and stat cards are also bound to a JSON spec, `ui.json`. |
-| Bootstrap 5, ES6, responsive | Bootstrap offcanvas, btn-group, pagination and forms; ES modules with no framework; tested at 1440, 1280, 1024 and 390 px, light and dark |
+| Bootstrap 5, ES6, responsive | Bootstrap offcanvas, btn-group, pagination, grid and forms with Bootstrap validation states; ES modules with no framework; checked at 1440, 1280, 1024, 768, 390 and 360 px (no page scrolls sideways), light and dark |
 | README with changes, setup and logic | This file |
 
 No layout or sample `data.json` came with the brief, so both were designed here: the layout from a plan approved before building, and the data from a seeded generator (`npm run seed`).
@@ -36,10 +44,11 @@ npm run seed         # optional: regenerate data.json (same seed gives the same 
 |---|---|---|
 | `index.html` Overview | The review chart: totals, review queue, interns at risk on a 0–7 day scale, submissions per day. **N** opens the oldest waiting submission. | `GET /overview`, `GET /submissions` |
 | `submissions.html` | Every hand-in. Search, task and mentor filters, status tabs with counts, sortable columns, 20 per page, CSV export. Filters live in the URL, so a view can be shared. | `GET /submissions?…` |
-| `interns.html` | Roster with a cell per task (approved, in review, changes, overdue, not due), filtered by mentor or college. A row opens the intern's profile with their history and latest feedback. | `GET /interns`, `GET /interns/:id` |
+| `interns.html` | Roster with a cell per task (approved, in review, changes, overdue, not due), filtered by mentor or college. A row opens the intern's profile with their history and latest feedback. **Add intern** opens a validated form. | `GET /interns`, `GET /interns/:id`, `POST /interns` |
 | `tasks.html` | The six tasks with hand-ins, waiting, overdue, pass rate and average. A row opens its submissions. | `GET /tasks` |
-| `settings.html` | Data source (sample or remote URL), simulated delay and failures, discard local reviews, the API contract. | `localStorage` |
-| `template-dashboard.html` | Mazer's original dashboard, kept for reference. The rest of Mazer's demo pages are under "Template reference" in the sidebar. | — |
+| `settings.html` | Data source (sample or remote URL), simulated delay and failures, discard local changes, the API contract. | `localStorage` |
+
+The sidebar lists only these five screens. Mazer's demo pages (components, forms, charts, maps and so on) are still in `src/` and still build, so the starting point stays visible in the repository, but they are not in the product menu. Mazer's original dashboard is at `template-dashboard.html`.
 
 ### Reviewing
 
@@ -50,13 +59,20 @@ npm run seed         # optional: regenerate data.json (same seed gives the same 
 
 Keyboard: arrow keys move through rows, Enter opens one, Escape closes the drawer and returns focus to the row.
 
+### Adding an intern
+
+1. **Add intern** on the Interns page opens a form in a Bootstrap offcanvas: name, college (suggestions from the existing colleges), branch, year, pass-out year and mentor.
+2. The browser's own constraint validation runs first (`required`, `minlength`, `pattern`, `min`/`max`), each field shows its message under it with Bootstrap's `is-invalid` and `invalid-feedback`, and focus moves to the first problem. A field is checked when you leave it, then live while you fix it.
+3. The form sends `POST /interns`. The mock runs the same checks again, since a server should not trust the client, and also rejects a name already in the batch (409). Errors the API returns per field are shown on that field.
+4. On success the drawer closes, a toast confirms, and the roster filters to the new row and highlights it. The new intern also appears in the Overview totals and the Tasks counts, because every route reads the same merged data.
+
 ## How the data flows
 
 ```
 page module (pages/*.js)
    └─ api.get('/submissions?status=rev')          api/client.js
          ├─ source = mock   → wait(latency) → maybe fail → mock.js handle()
-         │                       reads data.json once, applies local reviews (localStorage "cc:patches"),
+         │                       reads data.json once, adds local interns ("cc:interns") and reviews ("cc:patches"),
          │                       derives waiting time, lateness, counts, pass rates
          └─ source = remote → fetch(baseURL + path), JSON, readable errors
 ```
@@ -77,6 +93,7 @@ All endpoints return JSON. A backend serving these replaces the mock with no fro
 | GET | `/submissions?q&status&task&mentor&sort&dir&page&per` | `{ items, total, page, pages, per, counts }` |
 | GET | `/submissions/:id` | one submission plus the rubric `criteria` |
 | PATCH | `/submissions/:id` | body `{ status, scores, feedback }`, returns the updated submission |
+| POST | `/interns` | body `{ name, college, branch, year, passOut, mentorId }`, returns the new intern with its `id`; 400 or 409 with `{ message, fields }` naming each invalid field |
 | GET | `/interns?q&mentor&college&sort&dir` | `{ items, total }` with per-task progress |
 | GET | `/interns/:id` | intern plus their submissions |
 | GET | `/tasks` | tasks with counts, passRate, avgScore |
@@ -100,7 +117,7 @@ Each top-level array (`interns`, `mentors`, `tasks`, `submissions`) is treated a
 | `src/assets/scss/cohort/_tokens.scss`, `_cohort.scss` | New: generated colour tokens for light and dark, and all product components (page heads, stat cards, cards, segmented filters, pills, avatars, drawers) |
 | `src/assets/scss/app.scss` | Imports the two files above |
 | `src/layouts/sidebar.html` | Text brand instead of the logo image; count badge for items with a `count` key; label on the theme switch |
-| `src/sidebar-items.json` | Product menu first; Mazer's demo menu kept under "Template reference" |
+| `src/sidebar-items.json` | Only the five product screens; Mazer's demo entries removed from the menu (the pages remain) |
 | `src/partials/footer.html` | Credits Mazer (MIT) and states the data is fictional |
 | `src/partials/cohort-overlays.html` | New: review drawer, profile drawer, toast stack |
 | `src/index.html` | Now the Overview; Mazer's dashboard moved to `template-dashboard.html` |
@@ -110,7 +127,7 @@ Each top-level array (`interns`, `mentors`, `tasks`, `submissions`) is treated a
 | `src/assets/static/data/ui.json` | New: JSON spec for stat cards and table columns |
 | `scripts/seed.mjs` | New data generator |
 
-Mazer's own JavaScript, build and demo pages are unchanged.
+Mazer's own JavaScript, build and demo pages are unchanged. To see the full diff against the template: `git diff upstream/main --stat`.
 
 ## Decisions
 
@@ -124,7 +141,7 @@ Mazer's own JavaScript, build and demo pages are unchanged.
 
 ### Trade-offs
 
-- Reviews made with sample data are stored in the browser (`localStorage`), not on a server. Settings can discard them.
+- Reviews and interns added with sample data are stored in the browser (`localStorage`), not on a server, and `data.json` itself is never modified. Settings can discard them.
 - The build keeps Mazer's old browser target, so page start-up avoids top-level `await`.
 - `package-lock.json` is ignored by Mazer (it ships `yarn.lock`), so installs resolve fresh. The install flags above are needed for Mazer's own dependencies.
 
