@@ -6,7 +6,7 @@ Mentors use it to see who is waiting for review, score a submission against a fi
 
 All names and data are fictional. Nothing here is an official KeshavSoft product.
 
-**Live demo:** _to be added_
+**Live demo:** https://dubi.swethank.com (mirror: https://cohort-console-liard.vercel.app) · **Repository:** https://github.com/swethankreddy/mazer (branch `cohort-console`)
 
 | Overview | Submissions |
 |---|---|
